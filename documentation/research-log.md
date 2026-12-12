@@ -76,3 +76,20 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 - **[V, from you]** The unlock attempt now reaches Transsion's server, which **refuses because the account was registered less than 2 weeks ago**. logcat shows `OemLock` reverting the bit to false again.
 - This is a **server-side anti-theft waiting period**, an access control. It must not be bypassed, and per the project rules we won't. Changing the phone's date cannot affect a server-side check.
 - **Plan:** retry OEM unlocking about 14 days after the account registration (around 2026-12-26 or later, depending on when the account was registered). Keep the phone signed in and online. Meanwhile, continue the userspace work and prepare the firmware backup and recovery plan.
+
+## 2026-12-12 — Toolchain + benchmark harness
+
+- **Android SDK (minimal)** in `tools/android-sdk`. Not committed; reproduce with `scripts/setup/install_sdk.sh`. Contents: build-tools 36.0.0 (aapt2 2.20, d8 8.10.9), platform android-36, platform-tools 37.0.3. All archives were verified against the SHA-1s in Google's `repository2-3.xml`. **No Gradle:** apps will be built with aapt2 + javac + d8 + apksigner to keep builds small and reproducible on a 15 GiB host.
+- **Benchmark harness:** `benchmarks/run_baseline.sh <label>` plus `benchmarks/summarize.py` (compare two runs with `summarize.py A B`). It measures:
+  - boot (wall clock plus `boot_progress_*` events)
+  - idle RAM/CPU after 180 s on the home screen
+  - process-cold launch of 7 apps × 5 runs
+  - Settings scroll jank (gfxinfo)
+  - sequential eMMC write/read
+
+  Side effects, all reverted: one normal reboot, the stay-awake setting (restored afterwards), and temp files in `/data/local/tmp`.
+- **Method limits [documented]:**
+  - Without root there is no `drop_caches` and toybox `dd` has no O_DIRECT, so the read test evicts the page cache by writing a 1.5 GB file. Launches are process-cold, not page-cache-cold.
+  - The idle measurement is taken with the screen on: with a secure lock, turning the screen off would need you to unlock again.
+- **Verified:** a launch while the keyguard is showing returns no `TotalTime`, so the harness waits until `isKeyguardShowing=false` and the phone reports Awake.
+- **Blocked:** battery at 17 %, and charging from the laptop USB port barely keeps up. The baseline needs ≥ 80 %.

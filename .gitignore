@@ -7,3 +7,4 @@ firmware/**/*.zip
 firmware/**/*.bin
 tools/
 *.apk
+benchmarks/results/**/swb_*
