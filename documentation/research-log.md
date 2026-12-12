@@ -59,3 +59,8 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
   - measured tuning within user/ADB permissions
 
   The system-level ROM track stays in research until an unlock and a recovery plan are verified.
+
+### Correction (same session)
+- **[V, from you]** The OEM unlocking switch **can be toggled**. The earlier "greyed out" report was wrong or has since changed. It is still **off** (`sys.oem_unlock_allowed=0`).
+- So the Transsion `oem_unlock_data` gate does not block the switch on this unit. The earlier "no official path" conclusion is withdrawn.
+- **[OPEN]** Whether bootloader-mode `fastboot flashing unlock` works, or whether Unisoc/Transsion requires a signed unlock token (Unisoc devices often use `fastboot oem get_identifier_token` plus a vendor-signed `unlock_bootloader` blob). This must be tested in fastboot mode before any plan relies on unlocking.
