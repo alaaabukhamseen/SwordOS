@@ -1,0 +1,9 @@
+backups/**
+!backups/README.md
+builds/**
+firmware/**/*.img
+firmware/**/*.pac
+firmware/**/*.zip
+firmware/**/*.bin
+tools/
+*.apk
