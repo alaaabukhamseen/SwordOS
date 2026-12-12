@@ -44,3 +44,18 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 3. **The bootloader is locked; AVB is green; OEM unlock is not allowed** in its current state. Every system-level change (debloat via partition edits, custom SystemUI, chroot Linux) depends on unlocking first. Without an unlock, SwordOS is limited to userspace: a launcher, `pm disable-user`/uninstall for user 0 via ADB, and proot Linux.
 4. **Storage is eMMC; the display is 60 Hz; the GPU is GE8322.** The UI budget must be conservative: no real-time blur and minimal overdraw.
 5. **No kernel source has been found.** A custom kernel is not feasible right now.
+
+## 2026-12-12 — OEM unlock state
+
+- **[V]** The "OEM unlocking" switch in Developer options is **greyed out** (you checked on the device).
+- **[V]** `sys.oem_unlock_allowed=0`. Services present: AOSP `oem_lock`, `persistent_data_block` (on `persist`, 2 MiB), and a **Transsion-specific `oem_unlock_data` service** (`com.transsion.service.oemunlockdata.IOemUnlockDataService`). The props `ro.os_oem_unlock_data_support=1`, `ro.os_oemunlock_abnormal=1` and `ro.os_oemunlock_install_verify=1` are set.
+- **[V]** This is not a financed or locked device: `com.google.android.devicelockcontroller` is installed but disabled (`enabled=2`), there are no device admins, and there is no device owner.
+- **Interpretation [ASSUMPTION, to verify]:** Transsion gates OEM unlocking behind its own `oem_unlock_data` authorisation, which ordinary users cannot get. The AOSP switch stays greyed until that service permits it. No official itel unlock programme is known.
+- **Consequence:** there is no official unlock path. The only known route is the unofficial BootROM method (CVE-2022-38694), which is unverified for the A669L, high risk, and needs a verified full firmware backup plus your explicit approval.
+- **Path forward:** SwordOS v1 is designed as a **non-destructive userspace layer on the locked stock system** (works with the bootloader locked, keeps Play certification and OTA updates):
+  - custom launcher/home app
+  - ADB-applied, reversible debloat profiles
+  - an armhf proot Linux environment
+  - measured tuning within user/ADB permissions
+
+  The system-level ROM track stays in research until an unlock and a recovery plan are verified.

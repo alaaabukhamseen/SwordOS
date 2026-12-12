@@ -146,7 +146,7 @@ The heaviest processes at capture (PSS):
 - Package-level debloat analysis (with a reason for each removal and a restore path) happens in Phase 4/5.
 
 ## 11. Open questions (next actions)
-1. Does Developer options show an "OEM unlocking" toggle, and can it be turned on? You can check this on screen; it does not unlock anything by itself.
+1. ~~OEM unlocking toggle~~: **greyed out**. Transsion `oem_unlock_data` gate (see research log).
 2. Fastboot: what does `adb reboot bootloader` lead to? Needs your OK, though it is non-destructive.
 3. Find which maintained GSIs still ship `arm32_binder64` builds (TrebleDroid, LineageOS GSI forks, and others).
 4. Obtain and verify stock firmware for **exactly** `A669L-OP-F1 260320V1338`, or the nearest build.
