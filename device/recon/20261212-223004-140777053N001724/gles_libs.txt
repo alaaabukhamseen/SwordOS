@@ -1,0 +1,10 @@
+# $ adb shell ls -l /vendor/lib64/egl /vendor/lib/egl /vendor/lib64/hw 2>&1
+
+ls: /vendor/lib64/egl: No such file or directory
+ls: /vendor/lib64/hw: No such file or directory
+total 1464
+-rw-r--r-- 1 root root    8520 2026-03-20 11:00 libEGL_powervr.so
+-rw-r--r-- 1 root root  577812 2026-03-20 11:00 libGLESv1_CM_powervr.so
+-rw-r--r-- 1 root root 1444932 2026-03-20 11:00 libGLESv2_powervr.so
+
+# exit=1

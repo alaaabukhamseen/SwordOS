@@ -1,0 +1,7 @@
+# $ adb shell cat /proc/pressure/memory /proc/pressure/cpu /proc/pressure/io 2>&1
+
+cat: /proc/pressure/memory: Permission denied
+cat: /proc/pressure/cpu: Permission denied
+cat: /proc/pressure/io: Permission denied
+
+# exit=1

@@ -1,0 +1,13 @@
+# $ adb shell for b in /sys/block/mmcblk0 /sys/block/sda /sys/block/sdc; do [ -d $b ] || continue; echo "== $b"; for f in queue/scheduler queue/read_ahead_kb queue/rotational queue/nr_requests device/type device/name device/manfid device/model; do printf "%s: " $f; cat $b/$f 2>&1; done; done
+
+== /sys/block/mmcblk0
+queue/scheduler: cat: /sys/block/mmcblk0/queue/scheduler: Permission denied
+queue/read_ahead_kb: cat: /sys/block/mmcblk0/queue/read_ahead_kb: Permission denied
+queue/rotational: cat: /sys/block/mmcblk0/queue/rotational: Permission denied
+queue/nr_requests: cat: /sys/block/mmcblk0/queue/nr_requests: Permission denied
+device/type: cat: /sys/block/mmcblk0/device/type: Permission denied
+device/name: cat: /sys/block/mmcblk0/device/name: Permission denied
+device/manfid: cat: /sys/block/mmcblk0/device/manfid: Permission denied
+device/model: cat: /sys/block/mmcblk0/device/model: No such file or directory
+
+# exit=0

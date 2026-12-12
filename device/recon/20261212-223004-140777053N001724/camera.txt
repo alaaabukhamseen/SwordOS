@@ -1,0 +1,84 @@
+# $ adb shell dumpsys media.camera 2>&1 | head -80
+
+
+== Service global info: ==
+
+Number of camera devices: 11
+Number of normal camera devices: 11
+Number of public camera devices visible to API1: 11
+    Device 0 maps to "0"
+    Device 1 maps to "1"
+    Device 2 maps to "21"
+    Device 3 maps to "24"
+    Device 4 maps to "30"
+    Device 5 maps to "31"
+    Device 6 maps to "32"
+    Device 7 maps to "37"
+    Device 8 maps to "38"
+    Device 9 maps to "39"
+    Device 10 maps to "42"
+Active Camera Clients:
+[]
+Allowed user IDs: 0
+
+== Camera service events log (most recent at top): ==
+  03-20 11:55:39 : USER_SWITCH previous allowed user IDs: <None>, current allowed user IDs: 0
+  03-20 11:55:19 : ADD device 0, reason: (Device added)
+  03-20 11:55:19 : ADD device 21, reason: (Device added)
+  03-20 11:55:19 : ADD device 1, reason: (Device added)
+  03-20 11:55:19 : ADD device 24, reason: (Device added)
+  03-20 11:55:19 : ADD device 30, reason: (Device added)
+  03-20 11:55:19 : ADD device 31, reason: (Device added)
+  03-20 11:55:19 : ADD device 38, reason: (Device added)
+  03-20 11:55:19 : ADD device 32, reason: (Device added)
+  03-20 11:55:19 : ADD device 39, reason: (Device added)
+  03-20 11:55:19 : ADD device 42, reason: (Device added)
+  03-20 11:55:19 : ADD device 37, reason: (Device added)
+
+== Camera device 0 dynamic info: ==
+  Device 0 is closed, no client instance
+== Camera device 1 dynamic info: ==
+  Device 1 is closed, no client instance
+== Camera device 21 dynamic info: ==
+  Device 21 is closed, no client instance
+== Camera device 24 dynamic info: ==
+  Device 24 is closed, no client instance
+== Camera device 30 dynamic info: ==
+  Device 30 is closed, no client instance
+== Camera device 31 dynamic info: ==
+  Device 31 is closed, no client instance
+== Camera device 32 dynamic info: ==
+  Device 32 is closed, no client instance
+== Camera device 37 dynamic info: ==
+  Device 37 is closed, no client instance
+== Camera device 38 dynamic info: ==
+  Device 38 is closed, no client instance
+== Camera device 39 dynamic info: ==
+  Device 39 is closed, no client instance
+== Camera device 42 dynamic info: ==
+  Device 42 is closed, no client instance
+== Camera Provider HAL legacy/0-0 (v2.5, remote) static info: 11 devices: ==
+== Camera HAL device device@3.5/legacy/0 (v3.5) static information: ==
+  Resource cost: 50
+  Conflicting devices: None
+  API1 info:
+    Has a flash unit: true
+    Facing: Back
+    Orientation: 90
+  API2 camera characteristics:
+    Dumping camera metadata array: 133 / 133 entries, 9288 / 9288 bytes of extra data.
+      Version: 1, Flags: 00000000
+      android.info.supportedHardwareLevel (150000): byte[1]
+        [LIMITED ]
+      android.colorCorrection.availableAberrationModes (00004): byte[2]
+        [1 2 ]
+      android.edge.availableEdgeModes (30002): byte[3]
+        [0 1 2 ]
+      android.lens.info.minimumFocusDistance (90005): float[1]
+        [10.00000000 ]
+      android.lens.info.hyperfocalDistance (90004): float[1]
+        [0.64874101 ]
+      android.lens.info.availableFocalLengths (90002): float[1]
+        [2.33999991 ]
+
+# exit=0

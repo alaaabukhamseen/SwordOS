@@ -1,0 +1,28 @@
+# $ adb shell getprop | grep -iE "gsm|ril|radio|modem|sim|baseband"
+
+[gsm.current.phone-type]: [1,1]
+[gsm.network.type]: [LTE,Unknown]
+[gsm.operator.alpha]: [STC,]
+[gsm.operator.iso-country]: [sa,]
+[gsm.operator.isroaming]: [false,false]
+[gsm.operator.numeric]: [42001,]
+[gsm.sim.state]: [ABSENT,ABSENT]
+[gsm.sys.sim.volte.allowedplmn]: [0,0]
+[gsm.sys.volte.state]: [0,0]
+[gsm.sys.vowifi.state]: [0,0]
+[gsm.version.baseband]: [4G_MODEM_22B_W24.17.3|sc9863A_modem,4G_MODEM_22B_W24.17.3|sc9863A_modem]
+[gsm.version.ril-impl]: [android reference-ril 1.0]
+[init.svc.slogmodem]: [running]
+[persist.radio.multisim.config]: [dsds]
+[persist.radio.psregstate]: [0,0]
+[persist.sys.gsm.serial]: [A669L_SQ375_H1_64G+2G_V1.0]
+[persist.sys.sim_locked]: [false]
+[persist.sys.wfc.supp_dual_sim]: [true]
+[ril.data.radio.power.state]: [1]
+[ro.baseband]: [unknown]
+[ro.product.ab_ota_partitions]: [boot,dtbo,init_boot,l_deltanv,l_fixnv1,l_fixnv2,l_gdsp,l_ldsp,l_modem,mmcblk0boot1,odm,pm_sys,product,sml,system,system_dlkm,system_ext,teecfg,trustos,uboot,vbmeta,vbmeta_odm,vbmeta_product,vbmeta_system,vbmeta_system_ext,vbmeta_vendor,vendor,vendor_boot,vendor_dlkm]
+[ro.simlock.onekey.lock]: [0]
+[ro.simlock.unlock.autoshow]: [1]
+[ro.simlock.unlock.bynv]: [0]
+
+# exit=0

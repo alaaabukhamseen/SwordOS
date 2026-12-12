@@ -1,0 +1,57 @@
+# $ adb shell for z in /sys/class/thermal/thermal_zone*; do printf "%s %s %s\n" $z "$(cat $z/type 2>&1)" "$(cat $z/temp 2>&1)"; done; dumpsys thermalservice 2>&1 | head -60
+
+/sys/class/thermal/thermal_zone0 cat: /sys/class/thermal/thermal_zone0/type: Permission denied cat: /sys/class/thermal/thermal_zone0/temp: Permission denied
+/sys/class/thermal/thermal_zone1 cat: /sys/class/thermal/thermal_zone1/type: Permission denied cat: /sys/class/thermal/thermal_zone1/temp: Permission denied
+/sys/class/thermal/thermal_zone2 cat: /sys/class/thermal/thermal_zone2/type: Permission denied cat: /sys/class/thermal/thermal_zone2/temp: Permission denied
+/sys/class/thermal/thermal_zone3 cat: /sys/class/thermal/thermal_zone3/type: Permission denied cat: /sys/class/thermal/thermal_zone3/temp: Permission denied
+/sys/class/thermal/thermal_zone4 cat: /sys/class/thermal/thermal_zone4/type: Permission denied cat: /sys/class/thermal/thermal_zone4/temp: Permission denied
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 2
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 2
+	killed: false
+	broadcasts count: -1
+Thermal Status: 0
+Cached temperatures:
+	Temperature{mValue=5.3, mType=-1, mName=battery
+, mStatus=0}
+	Temperature{mValue=32.734, mType=-1, mName=board-thmzone
+, mStatus=0}
+	Temperature{mValue=33.903, mType=-1, mName=chg-thmzone
+, mStatus=0}
+	Temperature{mValue=44.197, mType=0, mName=cpu-thmzone
+, mStatus=0}
+	Temperature{mValue=37.346, mType=1, mName=gpu-thmzone
+, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL 2.0 connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=27.976, mType=-1, mName=chg-thmzone
+, mStatus=0}
+	Temperature{mValue=35.167, mType=0, mName=cpu-thmzone
+, mStatus=0}
+	Temperature{mValue=17.0, mType=-1, mName=battery
+, mStatus=0}
+	Temperature{mValue=29.98, mType=-1, mName=board-thmzone
+, mStatus=0}
+	Temperature{mValue=32.831, mType=1, mName=gpu-thmzone
+, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=100, mType=0, mName=test cooling device}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=-1, mName=chg-thmzone
+, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=0, mName=cpu-thmzone
+, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=-1, mName=battery
+, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=-1, mName=board-thmzone
+, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=gpu-thmzone
+, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+
+# exit=0

@@ -1,0 +1,10 @@
+# $ adb shell for f in swappiness vfs_cache_pressure min_free_kbytes watermark_scale_factor extra_free_kbytes page-cluster; do printf "%s: " $f; cat /proc/sys/vm/$f 2>&1; done
+
+swappiness: cat: /proc/sys/vm/swappiness: Permission denied
+vfs_cache_pressure: cat: /proc/sys/vm/vfs_cache_pressure: Permission denied
+min_free_kbytes: cat: /proc/sys/vm/min_free_kbytes: Permission denied
+watermark_scale_factor: cat: /proc/sys/vm/watermark_scale_factor: Permission denied
+extra_free_kbytes: cat: /proc/sys/vm/extra_free_kbytes: No such file or directory
+page-cluster: cat: /proc/sys/vm/page-cluster: Permission denied
+
+# exit=1

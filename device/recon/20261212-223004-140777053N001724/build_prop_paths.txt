@@ -1,0 +1,9 @@
+# $ adb shell ls -l /system/build.prop /vendor/build.prop /product/etc/build.prop /odm/etc/build.prop /system_ext/etc/build.prop 2>&1
+
+-rw------- 1 root root  2420 2026-03-20 11:30 /odm/etc/build.prop
+-rw-r--r-- 1 root root 12604 2026-03-20 11:08 /product/etc/build.prop
+-rw------- 1 root root  7414 2026-03-20 11:07 /system/build.prop
+-rw-r--r-- 1 root root  2099 2026-03-20 11:07 /system_ext/etc/build.prop
+-rw------- 1 root root 12587 2026-03-20 11:00 /vendor/build.prop
+
+# exit=0

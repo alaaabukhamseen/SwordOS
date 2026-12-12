@@ -1,0 +1,36 @@
+# $ adb shell for c in /sys/devices/system/cpu/cpu[0-9]*; do echo "== $c"; cat $c/topology/cluster_id $c/topology/physical_package_id $c/cpu_capacity 2>&1; done
+
+== /sys/devices/system/cpu/cpu0
+cat: /sys/devices/system/cpu/cpu0/topology/cluster_id: No such file or directory
+0
+682
+== /sys/devices/system/cpu/cpu1
+cat: /sys/devices/system/cpu/cpu1/topology/cluster_id: No such file or directory
+0
+682
+== /sys/devices/system/cpu/cpu2
+cat: /sys/devices/system/cpu/cpu2/topology/cluster_id: No such file or directory
+0
+682
+== /sys/devices/system/cpu/cpu3
+cat: /sys/devices/system/cpu/cpu3/topology/cluster_id: No such file or directory
+0
+682
+== /sys/devices/system/cpu/cpu4
+cat: /sys/devices/system/cpu/cpu4/topology/cluster_id: No such file or directory
+0
+1024
+== /sys/devices/system/cpu/cpu5
+cat: /sys/devices/system/cpu/cpu5/topology/cluster_id: No such file or directory
+0
+1024
+== /sys/devices/system/cpu/cpu6
+cat: /sys/devices/system/cpu/cpu6/topology/cluster_id: No such file or directory
+0
+1024
+== /sys/devices/system/cpu/cpu7
+cat: /sys/devices/system/cpu/cpu7/topology/cluster_id: No such file or directory
+0
+1024
+
+# exit=1

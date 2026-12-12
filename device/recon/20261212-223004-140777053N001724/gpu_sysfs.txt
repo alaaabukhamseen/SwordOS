@@ -1,0 +1,17 @@
+# $ adb shell ls -l /sys/class/devfreq/ 2>&1; for d in /sys/class/devfreq/*; do echo "== $d"; cat $d/governor $d/available_frequencies $d/cur_freq $d/max_freq 2>&1; done
+
+total 0
+lrwxrwxrwx 1 root root 0 2026-03-20 12:27 60000000.gpu -> ../../devices/platform/soc/soc:mm/60000000.gpu/devfreq/60000000.gpu
+lrwxrwxrwx 1 root root 0 2026-03-20 12:26 scene-frequency -> ../../devices/platform/scene-frequency/devfreq/scene-frequency
+== /sys/class/devfreq/60000000.gpu
+cat: /sys/class/devfreq/60000000.gpu/governor: Permission denied
+cat: /sys/class/devfreq/60000000.gpu/available_frequencies: Permission denied
+cat: /sys/class/devfreq/60000000.gpu/cur_freq: Permission denied
+cat: /sys/class/devfreq/60000000.gpu/max_freq: Permission denied
+== /sys/class/devfreq/scene-frequency
+cat: /sys/class/devfreq/scene-frequency/governor: Permission denied
+cat: /sys/class/devfreq/scene-frequency/available_frequencies: Permission denied
+cat: /sys/class/devfreq/scene-frequency/cur_freq: Permission denied
+cat: /sys/class/devfreq/scene-frequency/max_freq: Permission denied
+
+# exit=1

@@ -1,0 +1,490 @@
+# $ adb shell lshal 2>&1 | head -200; service list 2>&1
+
+Warning: Skipping "android.frameworks.cameraservice.service@2.0::ICameraService/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.frameworks.cameraservice.service@2.1::ICameraService/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.frameworks.cameraservice.service@2.2::ICameraService/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.frameworks.sensorservice@1.0::ISensorManager/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.audio.effect@7.0::IEffectsFactory/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.audio@7.0::IDevicesFactory/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.audio@7.1::IDevicesFactory/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.bluetooth@1.0::IBluetoothHci/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.bluetooth@1.1::IBluetoothHci/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.boot@1.0::IBootControl/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.boot@1.1::IBootControl/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.boot@1.2::IBootControl/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.broadcastradio@2.0::IBroadcastRadio/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.camera.provider@2.4::ICameraProvider/legacy/0": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.gatekeeper@1.0::IGatekeeper/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.graphics.allocator@4.0::IAllocator/default": no information for PID 537, are you root?
+Warning: Skipping "android.hardware.graphics.composer@2.1::IComposer/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.graphics.composer@2.2::IComposer/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.graphics.composer@2.3::IComposer/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.graphics.composer@2.4::IComposer/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.media.c2@1.0::IComponentStore/default": no information for PID 544, are you root?
+Warning: Skipping "android.hardware.media.c2@1.0::IComponentStore/software": no information for PID 831, are you root?
+Warning: Skipping "android.hardware.media.omx@1.0::IOmx/default": no information for PID 778, are you root?
+Warning: Skipping "android.hardware.secure_element@1.0::ISecureElement/SIM1": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.secure_element@1.0::ISecureElement/SIM2": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.thermal@1.0::IThermal/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.thermal@2.0::IThermal/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.wifi@1.0::IWifi/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.wifi@1.1::IWifi/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.wifi@1.2::IWifi/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.wifi@1.3::IWifi/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.wifi@1.4::IWifi/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.wifi@1.5::IWifi/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hardware.wifi@1.6::IWifi/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hidl.allocator@1.0::IAllocator/ashmem": no information for PID 527, are you root?
+Warning: Skipping "android.hidl.base@1.0::IBase/SIM1": cannot be fetched from service manager (null)
+Warning: Skipping "android.hidl.base@1.0::IBase/SIM2": cannot be fetched from service manager (null)
+Warning: Skipping "android.hidl.base@1.0::IBase/ashmem": cannot be fetched from service manager (null)
+Warning: Skipping "android.hidl.base@1.0::IBase/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.hidl.base@1.0::IBase/legacy/0": cannot be fetched from service manager (null)
+Warning: Skipping "android.hidl.base@1.0::IBase/software": cannot be fetched from service manager (null)
+Warning: Skipping "android.hidl.manager@1.0::IServiceManager/default": no information for PID 322, are you root?
+Warning: Skipping "android.system.net.netd@1.0::INetd/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.system.net.netd@1.1::INetd/default": cannot be fetched from service manager (null)
+Warning: Skipping "android.system.wifi.keystore@1.0::IKeystore/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.focaltech.fingerprint@1.0::IFocalFingerprintService/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.fpsensor.hardware.fpsensorhidlsvc@2.0::IFpsensorHidlSvc/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.sprd.hardware.boot@1.2::IBootControl/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.sprd.hardware.connmgr@1.0::IConnmgr/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.sprd.hardware.thermal@1.0::IExtThermal/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.sprd.hardware.thermal@2.0::IExtThermal/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.transsion.hardware.security.trancriticalparavfy@1.0::ITranCriticalParaVfy/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.transsion.hardware.tne.tneengine@1.0::ITne/default": no information for PID 702, are you root?
+Warning: Skipping "vendor.transsion.hardware.trandatacenter@1.0::ITranDataCenter/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.transsion.hardware.tranlog@1.0::ITranLog/default": cannot be fetched from service manager (null)
+Warning: Skipping "vendor.transsion.hardware.tranlogconfig@1.0::ITranLogConfig/default": cannot be fetched from service manager (null)
+| All HIDL binderized services (registered with hwservicemanager)
+VINTF R Interface                                                                                Thread Use Server Clients
+FM    ? android.frameworks.cameraservice.service@2.0::ICameraService/default                     N/A        N/A    
+FM    ? android.frameworks.cameraservice.service@2.1::ICameraService/default                     N/A        N/A    
+FM    ? android.frameworks.cameraservice.service@2.2::ICameraService/default                     N/A        N/A    
+DC,FM ? android.frameworks.sensorservice@1.0::ISensorManager/default                             N/A        N/A    
+DM,FC ? android.hardware.audio.effect@7.0::IEffectsFactory/default                               N/A        N/A    
+DM,FC ? android.hardware.audio@7.0::IDevicesFactory/default                                      N/A        N/A    
+DM,FC ? android.hardware.audio@7.1::IDevicesFactory/default                                      N/A        N/A    
+DM,FC ? android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default              N/A        N/A    
+DM,FC ? android.hardware.bluetooth@1.0::IBluetoothHci/default                                    N/A        N/A    
+DM,FC ? android.hardware.bluetooth@1.1::IBluetoothHci/default                                    N/A        N/A    
+DM    ? android.hardware.boot@1.0::IBootControl/default                                          N/A        N/A    
+DM    ? android.hardware.boot@1.1::IBootControl/default                                          N/A        N/A    
+DM,FC ? android.hardware.boot@1.2::IBootControl/default                                          N/A        N/A    
+DM,FC ? android.hardware.broadcastradio@2.0::IBroadcastRadio/default                             N/A        N/A    
+DM,FC ? android.hardware.camera.provider@2.4::ICameraProvider/legacy/0                           N/A        N/A    
+DM,FC ? android.hardware.gatekeeper@1.0::IGatekeeper/default                                     N/A        N/A    
+DM,FC Y android.hardware.graphics.allocator@4.0::IAllocator/default                              N/A        537    
+DM,FC ? android.hardware.graphics.composer@2.1::IComposer/default                                N/A        N/A    
+DM,FC ? android.hardware.graphics.composer@2.2::IComposer/default                                N/A        N/A    
+DM,FC ? android.hardware.graphics.composer@2.3::IComposer/default                                N/A        N/A    
+DM,FC ? android.hardware.graphics.composer@2.4::IComposer/default                                N/A        N/A    
+DM,FC Y android.hardware.media.c2@1.0::IComponentStore/default                                   N/A        544    
+FM    Y android.hardware.media.c2@1.0::IComponentStore/software                                  N/A        831    
+DM,FC Y android.hardware.media.c2@1.1::IComponentStore/default                                   N/A        544    
+FM    Y android.hardware.media.c2@1.1::IComponentStore/software                                  N/A        831    
+FM    Y android.hardware.media.c2@1.2::IComponentStore/software                                  N/A        831    
+DM,FC Y android.hardware.media.omx@1.0::IOmx/default                                             N/A        778    
+DM,FC Y android.hardware.media.omx@1.0::IOmxStore/default                                        N/A        778    
+DM,FC ? android.hardware.secure_element@1.0::ISecureElement/SIM1                                 N/A        N/A    
+DM,FC ? android.hardware.secure_element@1.0::ISecureElement/SIM2                                 N/A        N/A    
+DM    ? android.hardware.thermal@1.0::IThermal/default                                           N/A        N/A    
+DM,FC ? android.hardware.thermal@2.0::IThermal/default                                           N/A        N/A    
+DM    ? android.hardware.wifi@1.0::IWifi/default                                                 N/A        N/A    
+DM    ? android.hardware.wifi@1.1::IWifi/default                                                 N/A        N/A    
+DM    ? android.hardware.wifi@1.2::IWifi/default                                                 N/A        N/A    
+DM,FC ? android.hardware.wifi@1.3::IWifi/default                                                 N/A        N/A    
+DM,FC ? android.hardware.wifi@1.4::IWifi/default                                                 N/A        N/A    
+DM,FC ? android.hardware.wifi@1.5::IWifi/default                                                 N/A        N/A    
+DM,FC ? android.hardware.wifi@1.6::IWifi/default                                                 N/A        N/A    
+DC,FM Y android.hidl.allocator@1.0::IAllocator/ashmem                                            N/A        527    
+X     ? android.hidl.base@1.0::IBase/SIM1                                                        N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/SIM2                                                        N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/ashmem                                                      N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/default                                                     N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/legacy/0                                                    N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/software                                                    N/A        N/A    
+DC,FM Y android.hidl.manager@1.0::IServiceManager/default                                        N/A        322    
+FM    Y android.hidl.manager@1.1::IServiceManager/default                                        N/A        322    
+FM    Y android.hidl.manager@1.2::IServiceManager/default                                        N/A        322    
+DC,FM Y android.hidl.token@1.0::ITokenManager/default                                            N/A        322    
+FM    ? android.system.net.netd@1.0::INetd/default                                               N/A        N/A    
+FM    ? android.system.net.netd@1.1::INetd/default                                               N/A        N/A    
+DC,FM ? android.system.wifi.keystore@1.0::IKeystore/default                                      N/A        N/A    
+DM    ? vendor.focaltech.fingerprint@1.0::IFocalFingerprintService/default                       N/A        N/A    
+DM    ? vendor.fpsensor.hardware.fpsensorhidlsvc@2.0::IFpsensorHidlSvc/default                   N/A        N/A    
+DM,FC ? vendor.sprd.hardware.boot@1.2::IBootControl/default                                      N/A        N/A    
+DM,FC ? vendor.sprd.hardware.connmgr@1.0::IConnmgr/default                                       N/A        N/A    
+DM,FC ? vendor.sprd.hardware.thermal@1.0::IExtThermal/default                                    N/A        N/A    
+DM,FC ? vendor.sprd.hardware.thermal@2.0::IExtThermal/default                                    N/A        N/A    
+DM,FC ? vendor.transsion.hardware.security.trancriticalparavfy@1.0::ITranCriticalParaVfy/default N/A        N/A    
+DM,FC Y vendor.transsion.hardware.tne.tneengine@1.0::ITne/default                                N/A        702    
+DM,FC ? vendor.transsion.hardware.trandatacenter@1.0::ITranDataCenter/default                    N/A        N/A    
+DM,FC ? vendor.transsion.hardware.tranlog@1.0::ITranLog/default                                  N/A        N/A    
+DM,FC ? vendor.transsion.hardware.tranlogconfig@1.0::ITranLogConfig/default                      N/A        N/A    
+
+| All HIDL interfaces getService() has ever returned as a passthrough interface;
+| PIDs / processes shown below might be inaccurate because the process
+| might have relinquished the interface or might have died.
+| The Server / Server CMD column can be ignored.
+| The Clients / Clients CMD column shows all process that have ever dlopen'ed 
+| the library and successfully fetched the passthrough implementation.
+VINTF R Interface                                                      Thread Use Server Clients
+FC    ? android.hardware.audio.effect@7.0::IEffectsFactory/default     N/A        531    531
+FC    ? android.hardware.audio@7.1::IDevicesFactory/default            N/A        531    531
+FC    ? android.hardware.camera.provider@2.4::ICameraProvider/legacy/0 N/A        533    533
+DM,FC ? android.hardware.graphics.mapper@4.0::IMapper/default          N/A        N/A    538 544 593 831 991 1246 1274 1592 2250 8184 8785 10528
+DM,FC ? android.hardware.renderscript@1.0::IDevice/default             N/A        1592   1592
+FC    ? vendor.sprd.hardware.boot@1.2::IBootControl/default            N/A        392    392
+FC    ? vendor.sprd.hardware.connmgr@1.0::IConnmgr/default             N/A        572    572
+FC    ? vendor.sprd.hardware.thermal@2.0::IExtThermal/default          N/A        569    569
+
+| All available HIDL passthrough implementations (all -impl.so files).
+| These may return subclasses through their respective HIDL_FETCH_I* functions.
+VINTF R Interface                                                            Thread Use Server Clients
+X     ? android.hardware.audio.effect@7.0::I*/* (/vendor/lib/hw/)            N/A        N/A    
+X     ? android.hardware.audio@7.1::I*/* (/vendor/lib/hw/)                   N/A        N/A    
+X     ? android.hardware.boot@1.0::I*/* (/vendor/lib/hw/) (-1.2)             N/A        N/A    
+X     ? android.hardware.broadcastradio@1.0::I*/* (/vendor/lib/hw/)          N/A        N/A    
+X     ? android.hardware.camera.provider@2.4::I*/* (/vendor/lib/hw/) (-sprd) N/A        N/A    
+X     ? android.hardware.graphics.mapper@4.0::I*/* (/vendor/lib/hw/)         N/A        N/A    
+X     ? android.hardware.renderscript@1.0::I*/* (/vendor/lib/hw/)            N/A        N/A    
+X     ? android.hidl.memory@1.0::I*/* (/apex/com.android.vndk.v33/lib/hw/)   N/A        N/A    
+X     ? android.hidl.memory@1.0::I*/* (/system/lib/hw/)                      N/A        N/A    
+X     ? vendor.sprd.hardware.connmgr@1.0::I*/* (/vendor/lib/hw/)             N/A        N/A    
+X     ? vendor.sprd.hardware.thermal@2.0::I*/* (/vendor/lib/hw/)             N/A        N/A    
+
+Found 330 services:
+0	BinderCtlSvc: []
+1	DockObserver: []
+2	SurfaceFlinger: [android.ui.ISurfaceComposer]
+3	SurfaceFlingerAIDL: [android.gui.ISurfaceComposer]
+4	accessibility: [android.view.accessibility.IAccessibilityManager]
+5	account: [android.accounts.IAccountManager]
+6	activity: [android.app.IActivityManager]
+7	activity_task: [android.app.IActivityTaskManager]
+8	adb: [android.debug.IAdbManager]
+9	adservices_manager: [android.app.adservices.IAdServicesManager]
+10	alarm: [android.app.IAlarmManager]
+11	ambient_context: [android.app.ambientcontext.IAmbientContextManager]
+12	android.frameworks.cameraservice.service.ICameraService/default: [android.frameworks.cameraservice.service.ICameraService]
+13	android.frameworks.location.altitude.IAltitudeService/default: [android.frameworks.location.altitude.IAltitudeService]
+14	android.frameworks.sensorservice.ISensorManager/default: [android.frameworks.sensorservice.ISensorManager]
+15	android.frameworks.stats.IStats/default: [android.frameworks.stats.IStats]
+16	android.hardware.biometrics.face.IFace/default: []
+17	android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default: []
+18	android.hardware.gnss.IGnss/default: []
+19	android.hardware.health.IHealth/default: []
+20	android.hardware.light.ILights/default: []
+21	android.hardware.memtrack.IMemtrack/default: []
+22	android.hardware.oemlock.IOemLock/default: []
+23	android.hardware.power.IPower/default: []
+24	android.hardware.power.stats.IPowerStats/default: []
+25	android.hardware.radio.config.IRadioConfig/default: []
+26	android.hardware.radio.data.IRadioData/slot1: []
+27	android.hardware.radio.data.IRadioData/slot2: []
+28	android.hardware.radio.messaging.IRadioMessaging/slot1: []
+29	android.hardware.radio.messaging.IRadioMessaging/slot2: []
+30	android.hardware.radio.modem.IRadioModem/slot1: []
+31	android.hardware.radio.modem.IRadioModem/slot2: []
+32	android.hardware.radio.network.IRadioNetwork/slot1: []
+33	android.hardware.radio.network.IRadioNetwork/slot2: []
+34	android.hardware.radio.sim.IRadioSim/slot1: []
+35	android.hardware.radio.sim.IRadioSim/slot2: []
+36	android.hardware.radio.voice.IRadioVoice/slot1: []
+37	android.hardware.radio.voice.IRadioVoice/slot2: []
+38	android.hardware.rebootescrow.IRebootEscrow/default: []
+39	android.hardware.security.keymint.IKeyMintDevice/default: [android.hardware.security.keymint.IKeyMintDevice]
+40	android.hardware.security.keymint.IRemotelyProvisionedComponent/default: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+41	android.hardware.security.secureclock.ISecureClock/default: [android.hardware.security.secureclock.ISecureClock]
+42	android.hardware.security.sharedsecret.ISharedSecret/default: [android.hardware.security.sharedsecret.ISharedSecret]
+43	android.hardware.sensors.ISensors/default: []
+44	android.hardware.usb.IUsb/default: []
+45	android.hardware.vibrator.IVibrator/default: []
+46	android.hardware.wifi.supplicant.ISupplicant/default: []
+47	android.os.UpdateEngineService: []
+48	android.os.UpdateEngineStableService: []
+49	android.security.apc: [android.security.apc.IProtectedConfirmation]
+50	android.security.authorization: [android.security.authorization.IKeystoreAuthorization]
+51	android.security.compat: [android.security.compat.IKeystoreCompatService]
+52	android.security.identity: [android.security.identity.ICredentialStoreFactory]
+53	android.security.legacykeystore: [android.security.legacykeystore.ILegacyKeystore]
+54	android.security.maintenance: [android.security.maintenance.IKeystoreMaintenance]
+55	android.security.metrics: [android.security.metrics.IKeystoreMetrics]
+56	android.service.gatekeeper.IGateKeeperService: []
+57	android.system.keystore2.IKeystoreService/default: [android.system.keystore2.IKeystoreService]
+58	android.system.net.netd.INetd/default: []
+59	android.system.suspend.ISystemSuspend/default: []
+60	app_binding: []
+61	app_hibernation: [android.apphibernation.IAppHibernationService]
+62	app_integrity: [android.content.integrity.IAppIntegrityManager]
+63	app_search: [android.app.appsearch.aidl.IAppSearchManager]
+64	appops: [com.android.internal.app.IAppOpsService]
+65	appwidget: [com.android.internal.appwidget.IAppWidgetService]
+66	attestation_verification: [android.security.attestationverification.IAttestationVerificationManagerService]
+67	audio: [android.media.IAudioService]
+68	audio_ex: [android.media.IAudioServiceEx]
+69	auth: [android.hardware.biometrics.IAuthService]
+70	autofill: [android.view.autofill.IAutoFillManager]
+71	background_install_control: [android.content.pm.IBackgroundInstallControlService]
+72	backup: [android.app.backup.IBackupManager]
+73	battery: []
+74	batteryproperties: [android.os.IBatteryPropertiesRegistrar]
+75	batterystats: [com.android.internal.app.IBatteryStats]
+76	binder_calls_stats: []
+77	biometric: [android.hardware.biometrics.IBiometricService]
+78	blob_store: [android.app.blob.IBlobStoreManager]
+79	bluetooth_manager: [android.bluetooth.IBluetoothManager]
+80	broadcastradio: [android.hardware.radio.IRadioService]
+81	bugreport: [android.os.IDumpstate]
+82	cacheinfo: []
+83	carrier_config: [com.android.internal.telephony.ICarrierConfigLoader]
+84	clipboard: [android.content.IClipboard]
+85	color_display: [android.hardware.display.IColorDisplayManager]
+86	companiondevice: [android.companion.ICompanionDeviceManager]
+87	connectivity: [android.net.IConnectivityManager]
+88	connectivity_native: [android.net.connectivity.aidl.ConnectivityNative]
+89	connmetrics: [android.net.IIpConnectivityMetrics]
+90	content: [android.content.IContentService]
+91	country_detector: [android.location.ICountryDetector]
+92	cpuinfo: []
+93	crossprofileapps: [android.content.pm.ICrossProfileApps]
+94	dataloader_manager: [android.content.pm.IDataLoaderManager]
+95	dbinfo: []
+96	device_config: []
+97	device_identifiers: [android.os.IDeviceIdentifiersPolicyService]
+98	device_lock: [android.devicelock.IDeviceLockService]
+99	device_policy: [android.app.admin.IDevicePolicyManager]
+100	device_state: [android.hardware.devicestate.IDeviceStateManager]
+101	deviceidle: [android.os.IDeviceIdleController]
+102	devicestoragemonitor: []
+103	diskstats: []
+104	display: [android.hardware.display.IDisplayManager]
+105	dnsresolver: []
+106	domain_verification: [android.content.pm.verify.domain.IDomainVerificationManager]
+107	dreams: [android.service.dreams.IDreamManager]
+108	drm.drmManager: [drm.IDrmManagerService]
+109	dropbox: [com.android.internal.os.IDropBoxManagerService]
+110	dynamic_system: [android.os.image.IDynamicSystemService]
+111	emergency_affordance: []
+112	ethernet: [android.net.IEthernetManager]
+113	external_vibrator_service: [android.os.IExternalVibratorService]
+114	face: [android.hardware.face.IFaceService]
+115	file_integrity: [android.security.IFileIntegrityService]
+116	fingerprint: [android.hardware.fingerprint.IFingerprintService]
+117	font: [com.android.internal.graphics.fonts.IFontManager]
+118	game: [android.app.IGameManagerService]
+119	gfxinfo: []
+120	gpu: [android.graphicsenv.IGpuService]
+121	grammatical_inflection: [android.app.IGrammaticalInflectionManager]
+122	graphicsstats: [android.view.IGraphicsStats]
+123	hardware_properties: [android.os.IHardwarePropertiesManager]
+124	healthconnect: [android.health.connect.aidl.IHealthConnectService]
+125	hiber: [BBinder]
+126	imms: [com.android.internal.telephony.IMms]
+127	ims_ex: []
+128	ims_ut_ex: []
+129	incident: []
+130	incidentcompanion: [android.os.IIncidentCompanion]
+131	incremental: [android.os.incremental.IIncrementalService]
+132	input: [android.hardware.input.IInputManager]
+133	input_method: [com.android.internal.view.IInputMethodManager]
+134	inputflinger: [android.os.IInputFlinger]
+135	installd: []
+136	ions: [com.android.internal.telephony.IOns]
+137	ions_ex: []
+138	iphonesubinfo: [com.android.internal.telephony.IPhoneSubInfo]
+139	ipsec: [android.net.IIpSecService]
+140	irit: []
+141	isms: [com.android.internal.telephony.ISms]
+142	isub: [com.android.internal.telephony.ISub]
+143	jobscheduler: [android.app.job.IJobScheduler]
+144	launcherapps: [android.content.pm.ILauncherApps]
+145	legacy_permission: [android.permission.ILegacyPermissionManager]
+146	lights: [android.hardware.lights.ILightsManager]
+147	linkturbonative: []
+148	locale: [android.app.ILocaleManager]
+149	location: [android.location.ILocationManager]
+150	lock_settings: [com.android.internal.widget.ILockSettings]
+151	logcat: [android.os.logcat.ILogcatManagerService]
+152	looper_stats: []
+153	manager: [android.os.IServiceManager]
+154	mdns: []
+155	media.audio_flinger: [android.media.IAudioFlingerService]
+156	media.audio_policy: [android.media.IAudioPolicyService]
+157	media.camera: [android.hardware.ICameraService]
+158	media.camera.proxy: [android.hardware.ICameraServiceProxy]
+159	media.extractor: [android.IMediaExtractorService]
+160	media.metrics: [android.media.IMediaMetricsService]
+161	media.player: [android.media.IMediaPlayerService]
+162	media.resource_manager: [android.media.IResourceManagerService]
+163	media.resource_observer: [android.media.IResourceObserverService]
+164	media_communication: [android.media.IMediaCommunicationService]
+165	media_metrics: [android.media.metrics.IMediaMetricsManager]
+166	media_projection: [android.media.projection.IMediaProjectionManager]
+167	media_router: [android.media.IMediaRouterService]
+168	media_session: [android.media.session.ISessionManager]
+169	meminfo: []
+170	memtrack.proxy: [android.hardware.memtrack.IMemtrack]
+171	midi: [android.media.midi.IMidiManager]
+172	mount: [android.os.storage.IStorageManager]
+173	nearby: [android.nearby.INearbyManager]
+174	netd: []
+175	netd_listener: [android.net.metrics.INetdEventListener]
+176	netpolicy: [android.net.INetworkPolicyManager]
+177	netstats: [android.net.INetworkStatsService]
+178	network_adapter: [android.net.INetworkAdapterService]
+179	network_management: [android.os.INetworkManagementService]
+180	network_score: [android.net.INetworkScoreService]
+181	network_stack: [android.net.INetworkStackConnector]
+182	network_time_update_service: []
+183	network_watchlist: [com.android.internal.net.INetworkWatchlistManager]
+184	notification: [android.app.INotificationManager]
+185	oem_lock: [android.service.oemlock.IOemLockService]
+186	oem_unlock_data: [com.transsion.service.oemunlockdata.IOemUnlockDataService]
+187	os_audio_change: [com.transsion.os.audio.IAudioModeChangeService]
+188	otadexopt: [android.content.pm.IOtaDexopt]
+189	overlay: [android.content.om.IOverlayManager]
+190	pac_proxy: [android.net.IPacProxyManager]
+191	package: [android.content.pm.IPackageManager]
+192	package_native: [android.content.pm.IPackageManagerNative]
+193	particular_feature: [com.transsion.content.IParticularFeatureManager]
+194	people: [android.app.people.IPeopleManager]
+195	performance_hint: [android.os.IHintManager]
+196	permission: [android.os.IPermissionController]
+197	permission_checker: [android.permission.IPermissionChecker]
+198	permissionmgr: [android.permission.IPermissionManager]
+199	persistent_data_block: [android.service.persistentdata.IPersistentDataBlockService]
+200	phone: [com.android.internal.telephony.ITelephony]
+201	pinner: []
+202	platform_compat: [com.android.internal.compat.IPlatformCompat]
+203	platform_compat_native: [com.android.internal.compat.IPlatformCompatNative]
+204	power: [android.os.IPowerManager]
+205	power_ex: [android.os.unisocpower.IPowerManagerEx]
+206	powerguru: [android.app.unisocpower.IPowerGuru]
+207	powerstats: []
+208	print: [android.print.IPrintManager]
+209	processinfo: [android.os.IProcessInfoService]
+210	procstats: [com.android.internal.app.procstats.IProcessStats]
+211	reboot_readiness: [android.scheduling.IRebootReadinessManager]
+212	recovery: [android.os.IRecoverySystem]
+213	reliable_detection_nv: [android.miscnv.IReliableDetectionNVService]
+214	remote_provisioning: [android.security.rkp.IRemoteProvisioning]
+215	remotedisplay: []
+216	resources: [android.content.res.IResourcesManager]
+217	restrictions: [android.content.IRestrictionsManager]
+218	role: [android.app.role.IRoleManager]
+219	rollback: [android.content.rollback.IRollbackManager]
+220	runtime: []
+221	safety_center: [android.safetycenter.ISafetyCenterManager]
+222	sand_accessor: []
+223	scheduling_policy: [android.os.ISchedulingPolicyService]
+224	sdk_sandbox: [android.app.sdksandbox.ISdkSandboxManager]
+225	search: [android.app.ISearchManager]
+226	search_ui: [android.app.search.ISearchUiManager]
+227	sec_key_att_app_id_provider: [android.security.keymaster.IKeyAttestationApplicationIdProvider]
+228	securitycom_access: [com.scorpio.service.securitycom.ISecurityComAccessService]
+229	selection_toolbar: [android.view.selectiontoolbar.ISelectionToolbarManager]
+230	sensor_privacy: [android.hardware.ISensorPrivacyManager]
+231	sensorservice: [android.gui.SensorServer]
+232	serial: [android.hardware.ISerialManager]
+233	servicediscovery: [android.net.nsd.INsdManager]
+234	settings: []
+235	shortcut: [android.content.pm.IShortcutService]
+236	simphonebook: [com.android.internal.telephony.IIccPhoneBook]
+237	slice: [android.app.slice.ISliceManager]
+238	smartspace: [android.app.smartspace.ISmartspaceManager]
+239	soundtrigger: [com.android.internal.app.ISoundTriggerService]
+240	soundtrigger_middleware: [android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService]
+241	speech_recognition: [android.speech.IRecognitionServiceManager]
+242	sprd_power: []
+243	sprdssense: [android.os.unisocpower.ISSense]
+244	stats: [android.os.IStatsd]
+245	statsbootstrap: [android.os.IStatsBootstrapAtomService]
+246	statscompanion: [android.os.IStatsCompanionService]
+247	statsmanager: [android.os.IStatsManagerService]
+248	statusbar: [com.android.internal.statusbar.IStatusBarService]
+249	storaged: [android.os.IStoraged]
+250	storaged_pri: [android.os.storaged.IStoragedPrivate]
+251	storagestats: [android.app.usage.IStorageStatsManager]
+252	suspend_control: []
+253	suspend_control_internal: []
+254	system_config: [android.os.ISystemConfig]
+255	system_server_dumper: []
+256	system_update: [android.os.ISystemUpdateManager]
+257	tare: [android.app.tare.IEconomyManager]
+258	telecom: [com.android.internal.telecom.ITelecomService]
+259	telephony.registry: [com.android.internal.telephony.ITelephonyRegistry]
+260	telephony_ims: [android.telephony.ims.aidl.IImsRcsController]
+261	testharness: []
+262	tethering: [android.net.ITetheringConnector]
+263	textclassification: [android.service.textclassifier.ITextClassifierService]
+264	textservices: [com.android.internal.textservice.ITextServicesManager]
+265	texttospeech: [android.speech.tts.ITextToSpeechManager]
+266	thermalservice: [android.os.IThermalService]
+267	time_detector: [android.app.timedetector.ITimeDetectorService]
+268	time_zone_detector: [android.app.timezonedetector.ITimeZoneDetectorService]
+269	tracing.proxy: [android.tracing.ITracingServiceProxy]
+270	tran_aipl: [com.transsion.aipowerlab.ITranAipowerlabManager]
+271	tran_bootstrap_service_manager: [com.transsion.hubsdk.ITranBootstrapServiceManager]
+272	tran_service_manager: [com.transsion.hubsdk.ITranServiceManager]
+273	tran_wifi: [com.transsion.net.wifi.ITranssionWifiManager]
+274	tranphone: [com.transsion.internal.telephony.ITranTelephonyEx]
+275	transparency: [com.android.internal.os.IBinaryTransparencyService]
+276	trust: [android.app.trust.ITrustManager]
+277	uimode: [android.app.IUiModeManager]
+278	uni_phone: [com.unisoc.sdk.common.telephony.IUniPhone]
+279	uni_simphonebook: [com.android.internal.telephony.phonebook.IUniIccPhoneBook]
+280	uni_telephony: [com.android.internal.telephony.IUniTelephony]
+281	uni_wifi: [com.unisoc.wifi.IUniWifiService]
+282	unipnp: [android.app.unipnp.IUnionManager]
+283	unisoc_event: [android.event.IUniEventService]
+284	unisoc_fwk_boost_feature: [android.fwkboost.IUnisocFwkBoostFeatureController]
+285	updatelock: [android.os.IUpdateLock]
+286	uri_grants: [android.app.IUriGrantsManager]
+287	usagestats: [android.app.usage.IUsageStatsManager]
+288	usb: [android.hardware.usb.IUsbManager]
+289	user: [android.os.IUserManager]
+290	vcn_management: [android.net.vcn.IVcnManagementService]
+291	vendor.sprd.hardware.cplog_svc.ILogTransportInductor/default: [vendor.sprd.hardware.cplog_svc.ILogTransportInductor]
+292	vendor.sprd.hardware.cplog_svc.ISysLogControl/default: [vendor.sprd.hardware.cplog_svc.ISysLogControl]
+293	vendor.sprd.hardware.enhance.IEnhance/default: []
+294	vendor.sprd.hardware.gnss.IUnisocGnss/default: []
+295	vendor.sprd.hardware.network.INetworkControl/default: []
+296	vendor.sprd.hardware.tool.IToolControl/default: []
+297	vendor.sprd.hardware.trusty.ITrustyClientProvider/default: []
+298	vendor.sprd.hardware.unipnp.IUnionPnP/default: []
+299	vendor.transsion.hardware.tranfacaidl.ITranfacAidl/default: [vendor.transsion.hardware.tranfacaidl.ITranfacAidl]
+300	vendor.unisoc.frameworks.srmi.ISrmiManager/default: []
+301	vendor.unisoc.hardware.radio.data.IExtRadioData/slot1: []
+302	vendor.unisoc.hardware.radio.data.IExtRadioData/slot2: []
+303	vendor.unisoc.hardware.radio.ims.IImsRadio/slot1: []
+304	vendor.unisoc.hardware.radio.ims.IImsRadio/slot2: []
+305	vendor.unisoc.hardware.radio.lite.ILiteRadio/liteservice2: []
+306	vendor.unisoc.hardware.radio.messaging.IExtRadioMessaging/slot1: []
+307	vendor.unisoc.hardware.radio.messaging.IExtRadioMessaging/slot2: []
+308	vendor.unisoc.hardware.radio.modem.IExtRadioModem/slot1: []
+309	vendor.unisoc.hardware.radio.modem.IExtRadioModem/slot2: []
+310	vendor.unisoc.hardware.radio.network.IExtRadioNetwork/slot1: []
+311	vendor.unisoc.hardware.radio.network.IExtRadioNetwork/slot2: []
+312	vendor.unisoc.hardware.radio.sim.IExtRadioSim/slot1: []
+313	vendor.unisoc.hardware.radio.sim.IExtRadioSim/slot2: []
+314	vendor.unisoc.hardware.radio.voice.IExtRadioVoice/slot1: []
+315	vendor.unisoc.hardware.radio.voice.IExtRadioVoice/slot2: []
+316	vibrator_manager: [android.os.IVibratorManagerService]
+317	virtualdevice: [android.companion.virtual.IVirtualDeviceManager]
+318	voiceinteraction: [com.android.internal.app.IVoiceInteractionManagerService]
+319	vold: []
+320	vpn_management: [android.net.IVpnManager]
+321	wallpaper: [android.app.IWallpaperManager]
+322	wallpaper_effects_generation: [android.app.wallpapereffectsgeneration.IWallpaperEffectsGenerationManager]
+323	wearable_sensing: [android.app.wearable.IWearableSensingManager]
+324	webviewupdate: [android.webkit.IWebViewUpdateService]
+325	wifi: [android.net.wifi.IWifiManager]
+326	wifinl80211: []
+327	wifip2p: [android.net.wifi.p2p.IWifiP2pManager]
+328	wifiscanner: [android.net.wifi.IWifiScanner]
+329	window: [android.view.IWindowManager]
+
+# exit=0

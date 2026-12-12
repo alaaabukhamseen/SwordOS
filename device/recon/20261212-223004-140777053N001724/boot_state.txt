@@ -1,0 +1,36 @@
+# $ adb shell for p in ro.boot.flash.locked ro.boot.verifiedbootstate ro.boot.vbmeta.device_state ro.boot.veritymode ro.boot.warranty_bit sys.oem_unlock_allowed ro.oem_unlock_supported ro.boot.slot_suffix ro.build.ab_update ro.boot.dynamic_partitions ro.virtual_ab.enabled ro.virtual_ab.compression.enabled ro.treble.enabled ro.vndk.version ro.vendor.build.version.sdk ro.product.first_api_level ro.board.first_api_level ro.board.api_level ro.boot.hardware ro.boot.bootloader ro.bootloader ro.boot.mode ro.crypto.state ro.crypto.type ro.frp.pst ro.boot.avb_version ro.kernel.version ro.product.cpu.abilist ro.product.cpu.abilist32 ro.product.cpu.abilist64 ro.config.low_ram ro.boot.super_partition; do printf "%s=%s\n" $p "$(getprop $p)"; done
+
+ro.boot.flash.locked=1
+ro.boot.verifiedbootstate=green
+ro.boot.vbmeta.device_state=locked
+ro.boot.veritymode=enforcing
+ro.boot.warranty_bit=
+sys.oem_unlock_allowed=0
+ro.oem_unlock_supported=
+ro.boot.slot_suffix=_b
+ro.build.ab_update=true
+ro.boot.dynamic_partitions=true
+ro.virtual_ab.enabled=true
+ro.virtual_ab.compression.enabled=true
+ro.treble.enabled=true
+ro.vndk.version=33
+ro.vendor.build.version.sdk=33
+ro.product.first_api_level=34
+ro.board.first_api_level=33
+ro.board.api_level=33
+ro.boot.hardware=s9863aA669L_go_32b
+ro.boot.bootloader=
+ro.bootloader=unknown
+ro.boot.mode=normal
+ro.crypto.state=encrypted
+ro.crypto.type=file
+ro.frp.pst=/dev/block/by-name/persist
+ro.boot.avb_version=1.2
+ro.kernel.version=5.15
+ro.product.cpu.abilist=armeabi-v7a,armeabi
+ro.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.product.cpu.abilist64=
+ro.config.low_ram=true
+ro.boot.super_partition=
+
+# exit=0

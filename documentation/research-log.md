@@ -31,3 +31,16 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 - [ ] You: enable Developer options and USB debugging on the phone, then accept the RSA prompt.
 - [ ] Install ADB/fastboot (by you with apt, or by me as a user-level Google platform-tools install).
 - [ ] Run `scripts/recon/device_recon.sh` (read-only) and write `documentation/device-report.md` from its output.
+
+## 2026-12-12 — Session 1 (cont.): ADB connected, recon complete
+
+- You installed `adb`/`fastboot` 34.0.4 (Ubuntu package) and authorised the host. Device: `140777053N001724`, product `A669L-OP-F1`.
+- Ran `scripts/recon/device_recon.sh`: 56 read-only captures, now in `device/recon/20261212-223004-140777053N001724/`. Saved the kernel config to `kernel/stock-5.15.180-config`.
+- Full findings: `documentation/device-report.md`.
+
+### Key decisions this forces (input to Phase 2)
+1. **The system is fully 32-bit** (armv7l kernel, armeabi-v7a userspace, zygote32). The platform is SC9863A (`sp9863a`), marketed as T603. **The Linux userspace must be armhf.** arm64 ROMs and GSIs are excluded; only `arm32_binder64` GSIs are candidates.
+2. **No USER_NS/PID_NS/IPC_NS/SYSVIPC.** Linux integration is limited to proot (no root) or chroot (root). Docker and LXC are impossible on the stock kernel.
+3. **The bootloader is locked; AVB is green; OEM unlock is not allowed** in its current state. Every system-level change (debloat via partition edits, custom SystemUI, chroot Linux) depends on unlocking first. Without an unlock, SwordOS is limited to userspace: a launcher, `pm disable-user`/uninstall for user 0 via ADB, and proot Linux.
+4. **Storage is eMMC; the display is 60 Hz; the GPU is GE8322.** The UI budget must be conservative: no real-time blur and minimal overdraw.
+5. **No kernel source has been found.** A custom kernel is not feasible right now.

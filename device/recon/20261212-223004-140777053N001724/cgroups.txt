@@ -1,0 +1,12 @@
+# $ adb shell cat /proc/cgroups 2>&1; mount | grep -E "cgroup|bpf"
+
+cat: /proc/cgroups: Permission denied
+none on /dev/blkio type cgroup (rw,nosuid,nodev,noexec,relatime,blkio)
+none on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,memory_recursiveprot)
+none on /dev/cpuctl type cgroup (rw,nosuid,nodev,noexec,relatime,cpu)
+none on /dev/cpuset type cgroup (rw,nosuid,nodev,noexec,relatime,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent)
+none on /dev/memcg type cgroup (rw,nosuid,nodev,noexec,relatime,memory)
+bpf on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,relatime)
+freezer on /dev/freezer type cgroup (rw,relatime,freezer)
+
+# exit=0

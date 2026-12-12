@@ -1,0 +1,14 @@
+# $ adb shell dumpsys package com.google.android.gms 2>&1 | grep -E "versionName|versionCode|codePath" | head; dumpsys package com.android.vending 2>&1 | grep -E "versionName|codePath" | head
+
+    codePath=/data/app/~~TXq2AcumklWujAcejOE9zA==/com.google.android.gms-VwbzzttUqPbuY_kN6bL_Qw==
+    versionCode=261833060 minSdk=31 targetSdk=37
+    versionName=26.18.33 (200300-913931251)
+    codePath=/product/priv-app/GmsCoreGo
+    versionCode=240713063 minSdk=31 targetSdk=34
+    versionName=24.07.13 (200300-607434947)
+    codePath=/data/app/~~gEv9x-oLk3ZxI3F-Yr65aA==/com.android.vending-g3Jfp-rRLugS79yTOFve6A==
+    versionName=51.4.19-31 [0] [PR] 912807064
+    codePath=/product/priv-app/Phonesky
+    versionName=38.8.31-29 [0] [PR] 595838346
+
+# exit=0

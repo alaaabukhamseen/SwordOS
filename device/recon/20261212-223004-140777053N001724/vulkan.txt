@@ -1,0 +1,8 @@
+# $ adb shell ls -l /vendor/lib64/hw/vulkan* /vendor/lib/hw/vulkan* 2>&1; getprop ro.hardware.vulkan; getprop ro.hardware.egl
+
+ls: /vendor/lib64/hw/vulkan*: No such file or directory
+-rw-r--r-- 1 root root 923760 2026-03-20 11:00 /vendor/lib/hw/vulkan.sp9863a.so
+
+powervr
+
+# exit=0

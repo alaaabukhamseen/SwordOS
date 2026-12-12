@@ -1,0 +1,10 @@
+# $ adb shell ls -l /proc/config.gz 2>&1; zcat /proc/config.gz 2>&1 | head -5
+
+-r--r--r-- 1 root root 37591 2026-03-20 12:27 /proc/config.gz
+#
+# Automatically generated file; DO NOT EDIT.
+# Linux/arm 5.15.180 Kernel Configuration
+#
+CONFIG_CC_VERSION_TEXT="Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6)"
+
+# exit=0

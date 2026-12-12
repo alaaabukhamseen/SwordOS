@@ -1,0 +1,124 @@
+# $ adb shell dumpsys sensorservice 2>&1 | head -120
+
+Captured at: 12:27:21.958
+Sensor Device:
+Total 48 h/w sensors, 48 running 0 disabled clients:
+0x00000001) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+Sensor List:
+0x00000001) acc_MXC4005XC             | MEMSIC          | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x00000002) mag_QMC6308P              | QST             | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000003) Orientation Sensor        | Sprd Group Ltd. | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (100, 0) events | non-wakeUp | 
+0x00000004) virtual_gyro              | sprd            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | minRate=100.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000009) Gravity                   | Sprd Group Ltd. | ver: 1 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (100, 0) events | non-wakeUp | 
+0x0000000a) Linear Acceleration       | Sprd Group Ltd. | ver: 1 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (100, 0) events | non-wakeUp | 
+0x0000000b) Rotation Vector           | Sprd Group Ltd. | ver: 1 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (100, 0) events | non-wakeUp | 
+0x0000000e) mag_QMC6308P Uncalibrated | QST             | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000012) Step Detector             | Sprd Group Ltd. | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (100, 0) events | non-wakeUp | 
+0x00000013) Step Counter              | Sprd Group Ltd. | ver: 1 | type: android.sensor.step_counter(19) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (100, 0) events | non-wakeUp | 
+0x00000014) Geomagnetic Rotation Vector | Sprd Group Ltd. | ver: 1 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (100, 0) events | non-wakeUp | 
+0x0000001d) Stationary Detect         | Sprd Group Ltd. | ver: 1 | type: android.sensor.stationary_detect(29) | perm: n/a | flags: 0x00000004
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | non-wakeUp | 
+0x0000001e) Motion Detect             | Sprd Group Ltd. | ver: 1 | type: android.sensor.motion_detect(30) | perm: n/a | flags: 0x00000004
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | non-wakeUp | 
+0x00000023) acc_MXC4005XC Uncalibrated | MEMSIC          | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000000
+	continuous | minRate=3.12Hz | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x00000026) Tap                       | Sprd Group Ltd. | ver: 1 | type:   com.spreadtrum.tap(65539) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | 
+0x00000027) Flip                      | Sprd Group Ltd. | ver: 1 | type:  com.spreadtrum.flip(65546) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | 
+0x0000002b) Hand down                 | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.hand_down(65549) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | 
+0x0000002c) Face up & down            | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.face_up_down(65540) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | 
+0x0000002e) Context awareness         | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.context_awareness(65555) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | 
+0x00000036) Anymotion Move            | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.anymotion_move(65584) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | 
+0x00000037) Anymotion Pick            | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.anymotion_pick(65585) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | 
+0x00000065) acc_MXC4005XC (WAKE_UP)   | MEMSIC          | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=200.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x00000066) mag_QMC6308P (WAKE_UP)    | QST             | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x00000067) Orientation Sensor (WAKE_UP) | Sprd Group Ltd. | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x00000068) virtual_gyro (WAKE_UP)    | sprd            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000001
+	continuous | minRate=100.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x0000006c) Proximity Sensor          | Sprd Group Ltd. | ver: 1 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x0000006d) Gravity (WAKE_UP)         | Sprd Group Ltd. | ver: 1 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x0000006e) Linear Acceleration (WAKE_UP) | Sprd Group Ltd. | ver: 1 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x0000006f) Rotation Vector (WAKE_UP) | Sprd Group Ltd. | ver: 1 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x00000072) mag_QMC6308P Uncalibrated(WAKE_UP) | QST             | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x00000075) Significant Motion        | Sprd Group Ltd. | ver: 1 | type: android.sensor.significant_motion(17) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000076) Step Detector (WAKE_UP)   | Sprd Group Ltd. | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (100, 0) events | wakeUp | 
+0x00000077) Step Counter (WAKE_UP)    | Sprd Group Ltd. | ver: 1 | type: android.sensor.step_counter(19) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (100, 0) events | wakeUp | 
+0x00000078) Geomagnetic Rotation Vector (WAKE_UP) | Sprd Group Ltd. | ver: 1 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=100.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x0000007a) Tilt detector             | Sprd Group Ltd. | ver: 1 | type: android.sensor.tilt_detector(22) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x0000007b) Wake Gesture              | Sprd Group Ltd. | ver: 1 | type: android.sensor.wake_gesture(23) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x0000007c) Glance Gesture            | Sprd Group Ltd. | ver: 1 | type: android.sensor.glance_gesture(24) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x0000007d) Pick Gesture              | Sprd Group Ltd. | ver: 1 | type: android.sensor.pick_up_gesture(25) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000081) Stationary Detect (WAKE UP) | Sprd Group Ltd. | ver: 1 | type: android.sensor.stationary_detect(29) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000082) Motion Detect (WAKE UP)   | Sprd Group Ltd. | ver: 1 | type: android.sensor.motion_detect(30) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000087) acc_MXC4005XC Uncalibrated(WAKE_UP) | MEMSIC          | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000001
+	continuous | minRate=3.12Hz | maxRate=200.00Hz | FIFO (max,reserved) = (200, 0) events | wakeUp | 
+0x0000008a) Tap (WAKE_UP)             | Sprd Group Ltd. | ver: 1 | type:   com.spreadtrum.tap(65539) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x0000008b) Filp (WAKE_UP)            | Sprd Group Ltd. | ver: 1 | type:  com.spreadtrum.flip(65546) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x0000008f) Hand down (WAKE_UP)       | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.hand_down(65549) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x00000090) Face up & down(WAKE_UP)   | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.face_up_down(65540) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x00000092) Context awareness (WAKE_UP) | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.context_awareness(65555) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x0000009a) Anymotion Move (WAKE_UP)  | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.anymotion_move(65584) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x0000009b) Anymotion Pick (WAKE_UP)  | Sprd Group Ltd. | ver: 1 | type: com.spreadtrum.anymotion_pick(65585) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+
+# exit=0
