@@ -64,3 +64,9 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 - **[V, from you]** The OEM unlocking switch **can be toggled**. The earlier "greyed out" report was wrong or has since changed. It is still **off** (`sys.oem_unlock_allowed=0`).
 - So the Transsion `oem_unlock_data` gate does not block the switch on this unit. The earlier "no official path" conclusion is withdrawn.
 - **[OPEN]** Whether bootloader-mode `fastboot flashing unlock` works, or whether Unisoc/Transsion requires a signed unlock token (Unisoc devices often use `fastboot oem get_identifier_token` plus a vendor-signed `unlock_bootloader` blob). This must be tested in fastboot mode before any plan relies on unlocking.
+
+### OEM unlock toggle → "Network connection failed"
+- **[V, from you]** Turning the switch on and confirming the PIN gives the error "network connection failed".
+- **[V]** logcat (system_server, `OemLock`): right after the PIN confirmation, the unlock bit is written back as false ("Update OEM Unlock bit in pst partition to false", 4 attempts). The Transsion online authorisation step that fails is not logged under an obvious tag.
+- **[V] Likely root cause: the phone's clock is wrong.** The phone reads `Fri Mar 20 2026 09:34 UTC`; the real date is `Sat Dec 12 2026`. That is about 9 months behind, and it equals the firmware build date (the clock was reset to the build time). Automatic time is on (`auto_time=1`) but hasn't corrected it. Android reports the Wi-Fi as `PARTIAL_CONNECTIVITY` even though ICMP works (ping 8.8.8.8 is OK). With a clock in the past, TLS certificates issued after March 2026 look "not yet valid", so HTTPS fails. This would explain both the validation failure and the failed Transsion unlock check. [ASSUMPTION: consistent with all observations, not yet proven]
+- Fix: set the date and time correctly (manually if automatic time doesn't sync), check that Wi-Fi loses the "limited connection" state, then retry.
