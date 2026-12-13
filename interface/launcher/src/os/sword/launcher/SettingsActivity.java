@@ -65,7 +65,7 @@ public final class SettingsActivity extends Activity {
         list.addView(title);
 
         section(R.string.s_appearance);
-        String[] themes = {getString(R.string.s_theme_auto), getString(R.string.s_theme_dark), getString(R.string.s_theme_light)};
+        String[] themes = {getString(R.string.s_theme_auto), getString(R.string.s_theme_dark), getString(R.string.s_theme_light), getString(R.string.s_theme_clear)};
         row(R.string.s_theme, themes[prefs.theme()], v -> choose(R.string.s_theme, themes, prefs.theme(), i -> prefs.setTheme(i)));
         row(R.string.s_accent, null, v -> chooseAccent()).addView(swatch(prefs.accent()));
         String[] cols = {"4", "5"};

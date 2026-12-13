@@ -148,7 +148,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
     @Override
     protected void onCreate(Bundle state) {
         prefs = new Prefs(this);
-        setTheme(prefs.isLight(this) ? R.style.Theme_Sword_Light : R.style.Theme_Sword);
+        setTheme(prefs.themeRes(this));
         super.onCreate(state);
         setContentView(R.layout.activity_home);
         seenGen = prefs.generation();

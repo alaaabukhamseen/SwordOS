@@ -37,6 +37,23 @@
         <item name="swordPanelBottom">#F7EEF1F6</item>
     </style>
 
+
+    <!-- Clear glass (default): no tint, only a glass edge, a faint reflection
+         and a very light shade for legibility. White text with a firm shadow. -->
+    <style name="Theme.Sword.Clear">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="swordText">#FFFFFFFF</item>
+        <item name="swordTextSecondary">#EBFFFFFF</item>
+        <item name="swordShadow">#CC000000</item>
+        <item name="swordGlassTop">#12FFFFFF</item>
+        <item name="swordGlassBottom">#05FFFFFF</item>
+        <item name="swordGlassStroke">#80FFFFFF</item>
+        <item name="swordDrawerTop">#14000000</item>
+        <item name="swordDrawerBottom">#38000000</item>
+        <item name="swordPanelTop">#59000000</item>
+        <item name="swordPanelBottom">#73000000</item>
+    </style>
+
     <!-- Settings screen: opaque, follows the same palette. -->
     <style name="Theme.Sword.Settings" parent="@android:style/Theme.DeviceDefault.NoActionBar">
         <item name="android:windowBackground">@color/settings_bg</item>

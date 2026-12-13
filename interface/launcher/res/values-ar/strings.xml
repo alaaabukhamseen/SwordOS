@@ -114,4 +114,5 @@
     <string name="a_quick_settings">الإعدادات السريعة</string>
     <string name="a_sword_settings">إعدادات SwordOS</string>
     <string name="badge_service">نقاط إشعارات SwordOS</string>
+    <string name="s_theme_clear">زجاج شفاف</string>
 </resources>

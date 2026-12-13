@@ -16,7 +16,7 @@ import java.util.Set;
 /** Launcher settings. Small, synchronous SharedPreferences; read once per screen. */
 final class Prefs {
 
-    static final int THEME_AUTO = 0, THEME_DARK = 1, THEME_LIGHT = 2;
+    static final int THEME_AUTO = 0, THEME_DARK = 1, THEME_LIGHT = 2, THEME_CLEAR = 3;
     static final int SWIPE_NOTIFICATIONS = 0, SWIPE_NOTHING = 1;
     static final int[] ACCENTS = {
             0xFF8AB4FF, // sky
@@ -31,7 +31,7 @@ final class Prefs {
 
     Prefs(Context ctx) { sp = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE); }
 
-    int theme()        { return sp.getInt("theme", THEME_AUTO); }
+    int theme()        { return sp.getInt("theme", THEME_CLEAR); }
     int accent()       { return sp.getInt("accent", ACCENTS[0]); }
     int columns()      { return sp.getInt("columns", 4); }
     /** 0 small (40dp), 1 medium (48dp), 2 large (56dp). */
@@ -62,6 +62,12 @@ final class Prefs {
     void bump() { sp.edit().putInt("gen", generation() + 1).apply(); }
 
     int iconDp() { return new int[]{40, 48, 56}[Math.max(0, Math.min(2, iconSize()))]; }
+
+    /** Theme resource for the home screen. */
+    int themeRes(Context ctx) {
+        if (theme() == THEME_CLEAR) return R.style.Theme_Sword_Clear;
+        return isLight(ctx) ? R.style.Theme_Sword_Light : R.style.Theme_Sword;
+    }
 
     boolean isLight(Context ctx) {
         int t = theme();
