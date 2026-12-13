@@ -93,3 +93,8 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
   - The idle measurement is taken with the screen on: with a secure lock, turning the screen off would need you to unlock again.
 - **Verified:** a launch while the keyguard is showing returns no `TotalTime`, so the harness waits until `isKeyguardShowing=false` and the phone reports Awake.
 - **Blocked:** battery at 17 %, and charging from the laptop USB port barely keeps up. The baseline needs ≥ 80 %.
+
+## 2026-12-13 — Stock baseline captured
+
+- Results: `documentation/baseline-stock.md`. Headline numbers: boot 52.6 s, idle MemAvailable 990 MB, median launch 831 ms, scroll jank 0.6 %, eMMC 205 MB/s write and 170 MB/s read.
+- Fixed a harness bug: `| grep -q` under `pipefail` gave false negatives (SIGPIPE upstream), so the run hung at the unlock wait. I restarted it with `--no-reboot` and merged in the boot data. Because of that, idle was measured at about 14 minutes uptime.

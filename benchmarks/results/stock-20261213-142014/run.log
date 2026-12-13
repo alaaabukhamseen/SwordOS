@@ -1,0 +1,7 @@
+[14:20:14] label=stock battery=100% out=/media/mohd-hp/3lawi hard disk/SwordOS/benchmarks/results/stock-20261213-142014
+[14:20:14] Waiting for the phone to be unlocked (unlock it on screen if prompted)...
+[14:20:15] Idling 180s on the home screen (do not touch the phone)
+[14:23:21] App launches: 7 apps x 5 runs (process-cold, -S)
+[14:27:04] Scroll smoothness test (Settings)
+[14:27:28] Storage I/O test (writes ~2.5 GB of temp data to /data/local/tmp)
+[14:27:49] Done. Summarising.

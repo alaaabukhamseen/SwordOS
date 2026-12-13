@@ -59,9 +59,11 @@ trap restore EXIT
 
 wait_unlocked() {
   log "Waiting for the phone to be unlocked (unlock it on screen if prompted)..."
+  # NB: no `| grep -q` here: with pipefail, grep -q exiting early makes the
+  # pipeline fail (SIGPIPE upstream) even when the pattern matched.
   until [[ "$(sh_ getprop sys.user.0.ce_available)" == true ]] && \
-        sh_ dumpsys window | grep -q "isKeyguardShowing=false" && \
-        sh_ dumpsys power | grep -q "mWakefulness=Awake"; do
+        [[ "$(sh_ dumpsys window)" == *"isKeyguardShowing=false"* ]] && \
+        [[ "$(sh_ dumpsys power)" == *"mWakefulness=Awake"* ]]; do
     sh_ input keyevent KEYCODE_WAKEUP >/dev/null 2>&1; sleep 3
   done
 }

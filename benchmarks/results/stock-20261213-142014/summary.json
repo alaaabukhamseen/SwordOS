@@ -1,0 +1,98 @@
+{
+  "dir": "stock-20261213-142014",
+  "fingerprint": "Itel/A669L-OP-F1/itel-A669L:14/UP1A.231005.007/260320V1338:user/release-keys",
+  "boot_wall_s": 52.6,
+  "boot_events_ms": {
+    "boot_progress_start": 8895,
+    "boot_progress_preload_start": 10502,
+    "boot_progress_preload_end": 13853,
+    "boot_progress_system_run": 14768,
+    "boot_progress_pms_start": 16199,
+    "boot_progress_pms_system_scan_start": 17395,
+    "boot_progress_pms_data_scan_start": 21023,
+    "boot_progress_pms_scan_end": 22441,
+    "boot_progress_pms_ready": 23244,
+    "boot_progress_ams_ready": 29016,
+    "boot_progress_enable_screen": 34058,
+    "sf_stop_bootanim": 39097,
+    "wm_boot_animation_done": 39100
+  },
+  "idle_mem_kb": {
+    "MemTotal": 1914964,
+    "MemFree": 358356,
+    "MemAvailable": 990448,
+    "Cached": 727604,
+    "AnonPages": 317204,
+    "SwapTotal": 1436216,
+    "SwapFree": 1109312
+  },
+  "idle_dumpsys_kb": {
+    "Used RAM": 1037584,
+    "Free RAM": 958665,
+    "Lost RAM": 120385,
+    "zram_physical": 114920,
+    "swap_used": 326904
+  },
+  "idle_process_count": 478,
+  "idle_cpu_busy_pct": 0.31,
+  "launch_ms": {
+    "com.android.settings": {
+      "median": 604,
+      "min": 581,
+      "max": 846,
+      "n": 5
+    },
+    "com.transsion.calculator": {
+      "median": 621,
+      "min": 602,
+      "max": 805,
+      "n": 5
+    },
+    "com.transsion.deskclock": {
+      "median": 911,
+      "min": 904,
+      "max": 1511,
+      "n": 5
+    },
+    "com.google.android.apps.messaging": {
+      "median": 757,
+      "min": 744,
+      "max": 1065,
+      "n": 5
+    },
+    "com.android.chrome": {
+      "median": 837,
+      "min": 789,
+      "max": 1194,
+      "n": 5
+    },
+    "com.transsion.camera": {
+      "median": 831,
+      "min": 802,
+      "max": 1268,
+      "n": 5
+    },
+    "com.android.vending": {
+      "median": 1075,
+      "min": 1024,
+      "max": 1320,
+      "n": 5
+    }
+  },
+  "launch_ms_median_all": 831,
+  "scroll_settings": {
+    "frames": 1133,
+    "janky": 7,
+    "janky_pct": 0.62,
+    "p50_ms": 18,
+    "p90_ms": 19,
+    "p95_ms": 19,
+    "p99_ms": 20
+  },
+  "io_seq_write_MBps": 204.7,
+  "io_seq_read_MBps": 169.8,
+  "battery_start_end": [
+    100,
+    100
+  ]
+}
