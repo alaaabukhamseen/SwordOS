@@ -17,7 +17,7 @@
 | 20 | Backup and restore home layout | ◐ built, not yet tested on device |
 | 22 | Arabic translation and RTL | ◐ built, not yet tested on device |
 | 25 | Hijri date under the clock | ☑ |
-| 40 | Linux (Termux) button | ☑ |
+| 40 | Linux (Termux) button | ◐ button shown; tap not tested (Termux not installed yet) |
 | — | SwordOS settings screen (hosts all of the above) | ☑ |
 
 ## Batch 2: home screen power features (Now)
