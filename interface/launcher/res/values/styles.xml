@@ -13,11 +13,11 @@
         <item name="swordText">#F2FFFFFF</item>
         <item name="swordTextSecondary">#C8FFFFFF</item>
         <item name="swordShadow">#99000000</item>
-        <item name="swordGlassTop">#3A1A2030</item>
-        <item name="swordGlassBottom">#59101420</item>
-        <item name="swordGlassStroke">#4DFFFFFF</item>
-        <item name="swordDrawerTop">#D90E121A</item>
-        <item name="swordDrawerBottom">#F20A0D13</item>
+        <item name="swordGlassTop">#33FFFFFF</item>
+        <item name="swordGlassBottom">#1AFFFFFF</item>
+        <item name="swordGlassStroke">#66FFFFFF</item>
+        <item name="swordDrawerTop">#800E121A</item>
+        <item name="swordDrawerBottom">#B30A0D13</item>
         <item name="swordPanelTop">#E61A2030</item>
         <item name="swordPanelBottom">#F2101420</item>
     </style>
@@ -28,11 +28,11 @@
         <item name="swordText">#F2101418</item>
         <item name="swordTextSecondary">#B3101418</item>
         <item name="swordShadow">#66FFFFFF</item>
-        <item name="swordGlassTop">#99FFFFFF</item>
-        <item name="swordGlassBottom">#B3F2F4F8</item>
-        <item name="swordGlassStroke">#80FFFFFF</item>
-        <item name="swordDrawerTop">#E6F4F6FA</item>
-        <item name="swordDrawerBottom">#F7EEF1F6</item>
+        <item name="swordGlassTop">#59FFFFFF</item>
+        <item name="swordGlassBottom">#33FFFFFF</item>
+        <item name="swordGlassStroke">#B3FFFFFF</item>
+        <item name="swordDrawerTop">#4DF4F6FA</item>
+        <item name="swordDrawerBottom">#80E8ECF2</item>
         <item name="swordPanelTop">#F2FFFFFF</item>
         <item name="swordPanelBottom">#F7EEF1F6</item>
     </style>
