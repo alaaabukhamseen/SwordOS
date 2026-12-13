@@ -17,7 +17,7 @@ import java.util.Set;
 final class Prefs {
 
     static final int THEME_AUTO = 0, THEME_DARK = 1, THEME_LIGHT = 2, THEME_CLEAR = 3;
-    static final int SWIPE_NOTIFICATIONS = 0, SWIPE_NOTHING = 1;
+    static final int SWIPE_NOTIFICATIONS = 0, SWIPE_NOTHING = 1, SWIPE_SEARCH = 2;
     static final int[] ACCENTS = {
             0xFF8AB4FF, // sky
             0xFF7EE0B5, // mint
@@ -31,13 +31,34 @@ final class Prefs {
 
     Prefs(Context ctx) { sp = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE); }
 
+    boolean fastDrawer() { return sp.getBoolean("fast_drawer", false); }
+    void setFastDrawer(boolean enabled) {
+        sp.edit().putBoolean("fast_drawer", enabled).apply();
+        bump();
+    }
+
+    static final int[] OPTIONAL_ACTIONS = {R.string.app_shortcuts, R.string.m_rename,
+            R.string.m_hide, R.string.m_uninstall};
+    boolean actionEnabled(int label) {
+        return sp.getBoolean("action_" + actionKey(label), true);
+    }
+    void setActionEnabled(int label, boolean enabled) {
+        sp.edit().putBoolean("action_" + actionKey(label), enabled).apply();
+    }
+    private String actionKey(int label) {
+        if (label == R.string.m_rename) return "rename";
+        if (label == R.string.m_hide) return "hide";
+        if (label == R.string.m_uninstall) return "delete";
+        return "shortcuts";
+    }
+
     int theme()        { return sp.getInt("theme", THEME_CLEAR); }
     int accent()       { return sp.getInt("accent", ACCENTS[0]); }
     int columns()      { return sp.getInt("columns", 4); }
     /** 0 small (40dp), 1 medium (48dp), 2 large (56dp). */
     int iconSize()     { return sp.getInt("icon_size", 1); }
     boolean hijri()    { return sp.getBoolean("hijri", true); }
-    int swipeDown()    { return sp.getInt("swipe_down", SWIPE_NOTIFICATIONS); }
+    int swipeDown()    { return sp.getInt("swipe_down", SWIPE_SEARCH); }
     String iconPack()  { return sp.getString("icon_pack", ""); }
     /** Gesture -> action; see ACTION_* constants. */
     int gesture(String g) { return sp.getInt("g_" + g, ACTION_NONE); }

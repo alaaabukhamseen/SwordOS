@@ -8,6 +8,7 @@
 
     <!-- Needed on Android 11+ to see every launchable app. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Optional: "Recent" section; the user grants it in Settings > Usage access. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
     <!-- Swipe down on home opens the notification shade. -->

@@ -8,14 +8,29 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BASE="$ROOT/firmware/base/system-td-arm32_binder64-ab-vanilla-15r26.img.xz"
 BASE_SHA=9363ef4376b35597d65f103ee416d60bd106bc5400be2745235c33f4b11e8a1e
 VER="$(grep -oP '^ro.swordos.version=\K.*' "$ROOT/android/props/swordos.prop")"
-OUTDIR="$ROOT/builds/system"; IMG="$OUTDIR/swordos-system-$VER.img"
+OUTDIR="${SWORD_SYSTEM_OUTDIR:-$ROOT/builds/system}"
+NAME="swordos-system-$VER.img"
 DFS=/usr/sbin/debugfs; E2FSCK=/usr/sbin/e2fsck; RESIZE=/usr/sbin/resize2fs
 LABEL="u:object_r:system_file:s0"
 
-T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 mkdir -p "$OUTDIR"
+exec 9<"$OUTDIR"
+flock -n 9 || { echo "Another system build is running" >&2; exit 1; }
+STAGE="$(mktemp -d "$OUTDIR/.build.XXXXXXXX")"
+T="$(mktemp -d)"
+trap 'rm -rf "$T" "$STAGE"' EXIT
+IMG="$STAGE/$NAME"
 log() { echo "[build] $*"; }
-dfs() { "$DFS" -w -R "$1" "$IMG" >/dev/null 2>"$T/dfs.err" || { cat "$T/dfs.err"; exit 1; }; }
+# debugfs can report command failures on stderr while returning success.
+checked_dfs() {
+  local status=0
+  LC_ALL=C "$DFS" "$@" "$IMG" 2>"$T/dfs.err" || status=$?
+  if (( status )) || grep -qv '^debugfs [0-9]' "$T/dfs.err"; then
+    cat "$T/dfs.err" >&2
+    return 1
+  fi
+}
+dfs() { checked_dfs -w -R "$1" >/dev/null; }
 dfs_ro() { "$DFS" -R "$1" "$IMG" 2>/dev/null; }
 # exists PATH -> 0 if the path exists in the image (no `| grep -q` under pipefail)
 exists() { local o; o="$(dfs_ro "stat $1")"; [[ "$o" == *"Inode:"* ]]; }
@@ -31,15 +46,15 @@ log "growing image and unsharing deduplicated blocks"
 
 # ---- remove listed paths (recursive) ---------------------------------------
 rm_tree() {   # $1 = absolute path inside image
-  local p="$1" line name mode
-  while IFS= read -r line; do
-    name="$(cut -d/ -f6 <<<"$line")"; mode="$(cut -d/ -f3 <<<"$line")"
+  local p="$1" name mode inode uid gid size rest listing
+  listing="$(checked_dfs -R "ls -p $p")"
+  while IFS=/ read -r rest inode mode uid gid name size rest; do
     [[ -z "$name" || "$name" == . || "$name" == .. ]] && continue
     if [[ "$mode" == 04* ]]; then rm_tree "$p/$name"; else dfs "rm $p/$name"; fi
-  done < <(dfs_ro "ls -p $p")
+  done <<< "$listing"
   dfs "rmdir $p"
 }
-grep -vE '^\s*(#|$)' "$ROOT/android/gsi/remove.txt" | awk '{print $1}' | while read -r path; do
+awk 'NF && $1 !~ /^#/ {print $1}' "$ROOT/android/gsi/remove.txt" | while read -r path; do
   if exists "$path"; then log "remove $path"; rm_tree "$path"; else log "skip (absent) $path"; fi
 done
 
@@ -55,7 +70,7 @@ add_file() {  # local_src image_dst mode
 }
 
 LAUNCHER="$ROOT/builds/launcher/SwordLauncher.apk"
-[[ -f "$LAUNCHER" ]] || "$ROOT/interface/launcher/build.sh"
+bash "$ROOT/interface/launcher/build.sh"
 log "add SwordLauncher"
 add_dir /system/product/app/SwordLauncher
 add_file "$LAUNCHER" /system/product/app/SwordLauncher/SwordLauncher.apk 0100644
@@ -79,7 +94,7 @@ exists /system/product/etc/swordos || add_dir /system/product/etc/swordos
 add_file "$ROOT/linux/swordos-linux.sh" /system/product/etc/swordos/swordos-linux.sh 0100644
 
 log "append SwordOS properties"
-dfs_ro "cat /system/product/etc/build.prop" > "$T/build.prop"
+checked_dfs -R "cat /system/product/etc/build.prop" > "$T/build.prop"
 { echo; echo "# --- SwordOS ---"; grep -vE '^\s*(#|$)' "$ROOT/android/props/swordos.prop"; } >> "$T/build.prop"
 dfs "rm /system/product/etc/build.prop"
 add_file "$T/build.prop" /system/product/etc/build.prop 0100644
@@ -90,7 +105,9 @@ log "fsck + shrink to minimum + 64 MiB headroom"
 "$RESIZE" -M "$IMG" >/dev/null 2>&1
 blocks=$(/usr/sbin/dumpe2fs -h "$IMG" 2>/dev/null | awk -F: '/^Block count/{gsub(/ /,"",$2);print $2}')
 "$RESIZE" "$IMG" $(( blocks + 16384 )) >/dev/null 2>&1
-"$E2FSCK" -fn "$IMG" >/dev/null 2>&1 && log "fsck clean"
+"$E2FSCK" -fn "$IMG" >"$T/final-check" 2>&1 || { cat "$T/final-check" >&2; exit 1; }
+log "fsck clean"
 
-ls -l "$IMG"
-(cd "$OUTDIR" && sha256sum "$(basename "$IMG")" | tee "$(basename "$IMG").sha256")
+(cd "$STAGE" && sha256sum "$NAME" | tee "$NAME.sha256")
+mv -f "$IMG" "$OUTDIR/$NAME"
+mv -f "$STAGE/$NAME.sha256" "$OUTDIR/$NAME.sha256"

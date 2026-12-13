@@ -124,4 +124,6 @@
     <string name="t_wall_working">جارٍ تعيين الخلفية…</string>
     <string name="t_wall_ok">تم تعيين الخلفية — الزجاج السائل مفعّل</string>
     <string name="t_wall_bad">تعذّر استخدام هذه الصورة</string>
+    <string name="home_search">بحث</string>
+    <string name="app_library">مكتبة التطبيقات</string>
 </resources>

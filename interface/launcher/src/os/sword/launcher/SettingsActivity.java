@@ -71,6 +71,24 @@ public final class SettingsActivity extends Activity {
         title.setPadding(dp(4), dp(8), 0, dp(12));
         list.addView(title);
 
+        section(R.string.performance);
+        row(R.string.fast_drawer, getString(prefs.fastDrawer() ? R.string.fast_on : R.string.fast_off), v -> {
+            prefs.setFastDrawer(!prefs.fastDrawer());
+            build();
+        });
+        row(R.string.quick_actions, null, v -> {
+            int[] options = Prefs.OPTIONAL_ACTIONS;
+            String[] names = new String[options.length];
+            boolean[] enabled = new boolean[options.length];
+            for (int i = 0; i < options.length; i++) {
+                names[i] = getString(options[i]);
+                enabled[i] = prefs.actionEnabled(options[i]);
+            }
+            new AlertDialog.Builder(this, R.style.SwordDialog).setTitle(R.string.quick_actions)
+                    .setMultiChoiceItems(names, enabled, (dialog, i, checked) ->
+                            prefs.setActionEnabled(options[i], checked))
+                    .setPositiveButton(android.R.string.ok, null).show();
+        });
         section(R.string.s_appearance);
         boolean glass = LiquidGlass.backdrop() != null;
         row(R.string.s_liquid, getString(glass ? R.string.s_liquid_on : R.string.s_liquid_off), v -> pickWallpaper());
@@ -100,7 +118,7 @@ public final class SettingsActivity extends Activity {
 
         section(R.string.s_home);
         row(R.string.s_hijri, getString(prefs.hijri() ? R.string.on : R.string.off), v -> { prefs.setHijri(!prefs.hijri()); build(); });
-        String[] swipe = {getString(R.string.s_swipe_notifications), getString(R.string.s_swipe_nothing)};
+        String[] swipe = {getString(R.string.s_swipe_notifications), getString(R.string.s_swipe_nothing), getString(R.string.home_search)};
         row(R.string.s_swipe_down, swipe[prefs.swipeDown()], v -> choose(R.string.s_swipe_down, swipe, prefs.swipeDown(), i -> prefs.setSwipeDown(i)));
 
         section(R.string.s_gestures);
@@ -160,7 +178,7 @@ public final class SettingsActivity extends Activity {
     private interface Pick { void on(int i); }
 
     private void choose(int titleRes, String[] options, int current, Pick pick) {
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        new AlertDialog.Builder(this, R.style.SwordDialog)
                 .setTitle(titleRes)
                 .setSingleChoiceItems(options, current, (d, which) -> { pick.on(which); d.dismiss(); build(); })
                 .show();
@@ -170,7 +188,7 @@ public final class SettingsActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(dp(8), dp(16), dp(8), dp(8));
-        AlertDialog d = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        AlertDialog d = new AlertDialog.Builder(this, R.style.SwordDialog)
                 .setTitle(R.string.s_accent).setView(row).create();
         for (int c : Prefs.ACCENTS) {
             View s = swatch(c);
@@ -189,7 +207,7 @@ public final class SettingsActivity extends Activity {
         List<String> keys = new ArrayList<>(hidden);
         String[] labels = new String[keys.size()];
         for (int i = 0; i < keys.size(); i++) labels[i] = labelFor(keys.get(i));
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        new AlertDialog.Builder(this, R.style.SwordDialog)
                 .setTitle(R.string.s_hidden_apps)
                 .setItems(labels, (d, which) -> { prefs.setHidden(keys.get(which), false); build(); })
                 .show();
@@ -210,7 +228,7 @@ public final class SettingsActivity extends Activity {
         if (res != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         if (req == REQ_WALLPAPER) {
-            new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            new AlertDialog.Builder(this, R.style.SwordDialog)
                     .setTitle(R.string.s_wall_where)
                     .setItems(new String[]{getString(R.string.s_wall_home), getString(R.string.s_wall_both)}, (d, which) -> {
                         toast(R.string.t_wall_working);

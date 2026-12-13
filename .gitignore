@@ -10,3 +10,4 @@ tools/
 benchmarks/results/**/swb_*
 firmware/**/*.xz
 firmware/**/*.raw
+benchmarks/results/.run-*.log

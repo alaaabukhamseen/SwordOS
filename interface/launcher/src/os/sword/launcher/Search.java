@@ -91,9 +91,22 @@ final class Search {
 
     /** Evaluate a plain arithmetic expression; null if it isn't one. */
     static String calculate(String q) {
+        // Search runs on the UI thread. Bound parser depth even for pasted text.
+        if (q.length() > 128) return null;
+        boolean digit = false, operator = false;
+        int first = 0;
+        while (first < q.length() && q.charAt(first) == ' ') first++;
+        for (int i = first; i < q.length(); i++) {
+            char c = q.charAt(i);
+            if (c >= '0' && c <= '9') digit = true;
+            else if ("+-*/%^×÷".indexOf(c) >= 0) {
+                if (c != '-' || i != first) operator = true;
+            } else if (" ().,".indexOf(c) < 0) return null;
+        }
+        if (!digit || !operator && q.indexOf('(') < 0) return null;
+        // A parenthesized literal alone was never a calculator query.
+        if (!operator && (first == q.length() || q.charAt(first) != '-')) return null;
         String e = q.replace(" ", "").replace('×', '*').replace('÷', '/').replace(',', '.');
-        if (e.isEmpty() || !e.matches("[0-9+\\-*/().%^]+") || !e.matches(".*[0-9].*")
-                || !e.matches(".*[+\\-*/%^].*") || e.matches("-?[0-9.]+")) return null;
         try {
             Parser p = new Parser(e);
             BigDecimal v = p.expr();
@@ -127,6 +140,7 @@ final class Search {
                 if (op == '*') v = v.multiply(r);
                 else if (op == '/') v = v.divide(r, MathContext.DECIMAL64);
                 else v = v.remainder(r);
+                checkScale(v);
             }
             return v;
         }
@@ -139,7 +153,13 @@ final class Search {
                 if (Math.abs(n) > 999) throw new ArithmeticException("exponent");
                 b = n >= 0 ? b.pow(n, MathContext.DECIMAL64) : BigDecimal.ONE.divide(b.pow(-n, MathContext.DECIMAL64), MathContext.DECIMAL64);
             }
+            // Reject extreme scales before addition aligns operands or formatting
+            // expands a tiny result into millions of decimal places.
+            checkScale(b);
             return b;
+        }
+        void checkScale(BigDecimal value) {
+            if (Math.abs((long) value.scale()) > 1024) throw new ArithmeticException("scale");
         }
         BigDecimal unary() {
             if (s.charAt(pos) == '-') { pos++; return unary().negate(); }

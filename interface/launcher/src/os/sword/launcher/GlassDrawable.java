@@ -88,16 +88,14 @@ final class GlassDrawable extends Drawable {
         ring.reset();
         ring.addRoundRect(rect, r, r, Path.Direction.CW);
         if (inner.width() > 0 && inner.height() > 0) {
-            Path in = new Path();
             float ri = Math.max(0, r - rim);
-            in.addRoundRect(inner, ri, ri, Path.Direction.CW);
-            ring.op(in, Path.Op.DIFFERENCE);
+            ring.addRoundRect(inner, ri, ri, Path.Direction.CCW);
         }
-        tint.setShader(new LinearGradient(0, b.top, 0, b.bottom, tintTop, tintBottom, Shader.TileMode.CLAMP));
+        tint.setShader(new LinearGradient(b.left, b.top, b.left + Math.min(b.width(), b.height()), b.bottom, tintTop, tintBottom, Shader.TileMode.CLAMP));
         // Specular: bright top rim, fading, then a softer catch-light at the bottom.
         int top = (edge & 0x00FFFFFF) | 0xE6000000, mid = (edge & 0x00FFFFFF) | 0x14000000,
                 bottom = (edge & 0x00FFFFFF) | 0x66000000;
-        light.setShader(new LinearGradient(0, b.top, 0, b.bottom,
+        light.setShader(new LinearGradient(b.left, b.top, b.left + Math.min(b.width(), b.height()), b.bottom,
                 new int[]{top, mid, mid, bottom}, new float[]{0f, 0.35f, 0.7f, 1f}, Shader.TileMode.CLAMP));
     }
 
@@ -133,6 +131,10 @@ final class GlassDrawable extends Drawable {
             c.clipPath(ring);
             c.drawRoundRect(rect, r, r, body);
             c.restore();
+        } else if (shaderBitmap != null) {
+            body.setShader(null);
+            shader = null;
+            shaderBitmap = null;
         }
         // 3. tint film
         c.drawRoundRect(rect, r, r, tint);

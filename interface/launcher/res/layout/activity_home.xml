@@ -84,20 +84,23 @@
             android:gravity="center"
             android:orientation="horizontal" />
 
-        <TextView
-            android:id="@+id/swipe_hint"
-            style="@style/Sword.Text.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:paddingBottom="6dp"
-            android:text="@string/swipe_hint"
-            android:textSize="11sp" />
+        <Button
+            android:id="@+id/home_search"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/chip"
+            android:paddingHorizontal="20dp"
+            android:text="@string/home_search"
+            android:textAllCaps="false"
+            android:textColor="?attr/swordText"
+            android:textSize="14sp" />
 
         <LinearLayout
             android:id="@+id/dock"
             android:layout_width="match_parent"
-            android:layout_height="84dp"
+            android:layout_height="72dp"
             android:background="@drawable/glass_panel"
             android:gravity="center"
             android:orientation="horizontal"

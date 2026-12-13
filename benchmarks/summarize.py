@@ -27,7 +27,7 @@ def _meminfo(text: str) -> dict:
 def _dd_rate(text: str):
     # toybox: "1073741824 bytes (1.0 G) copied, 7.123 s, 143 M/s"
     m = re.search(r"(\d+) bytes .*copied, ([\d.]+) s", text)
-    if not m:
+    if not m or float(m.group(2)) <= 0:
         return None
     return round(int(m.group(1)) / float(m.group(2)) / 1e6, 1)  # MB/s
 
@@ -60,12 +60,14 @@ def summarize(d: Path) -> dict:
     if m:
         s.setdefault("idle_dumpsys_kb", {})["zram_physical"] = int(m.group(1).replace(",", ""))
         s["idle_dumpsys_kb"]["swap_used"] = int(m.group(2).replace(",", ""))
-    s["idle_process_count"] = max(0, len(_read(d, "ps_idle.txt").splitlines()) - 1)
+    processes = _read(d, "ps_idle.txt").splitlines()
+    if processes:
+        s["idle_process_count"] = len(processes) - 1
 
     a = _read(d, "cpu_stat_a.txt").split()
     b = _read(d, "cpu_stat_b.txt").split()
     if len(a) > 5 and len(b) > 5:
-        va, vb = list(map(int, a[1:])), list(map(int, b[1:]))
+        va, vb = list(map(int, a[1:9])), list(map(int, b[1:9]))  # guest time is already in user/nice
         tot = sum(vb) - sum(va)
         idle = (vb[3] + vb[4]) - (va[3] + va[4])
         if tot > 0:
@@ -73,7 +75,10 @@ def summarize(d: Path) -> dict:
 
     launches: dict = {}
     for line in _read(d, "launch.tsv").splitlines():
-        comp, _i, tt, _wt, _st = line.split("\t")
+        fields = line.split("\t")
+        if len(fields) != 5:
+            continue  # interrupted capture
+        comp, _i, tt, _wt, _st = fields
         if tt.isdigit():
             launches.setdefault(comp.split("/")[0], []).append(int(tt))
     if launches:

@@ -56,7 +56,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
+
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -107,7 +107,8 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     private Apps apps;
     private HomeStore store;
     private Prefs prefs;
-    private int seenGen, iconPx, page, catFilter = CAT_ALL, searchToken;
+    private int seenGen, iconPx, page, catFilter = CAT_ALL;
+    private volatile int searchToken;
     private TileAdapter homeAdapter, allAdapter;
 
     private View homeLayer, drawer, usageSections;
@@ -119,7 +120,8 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     private final SimpleDateFormat dateFmt = new SimpleDateFormat("EEEE, d MMMM", Locale.getDefault());
     private GestureDetector gestures;
     private boolean drawerOpen, torchOn;
-    private Dialog openFolder;
+    private Dialog appLibrary;
+    private FolderDialog openFolder;
     private AppWidgetHost widgetHost;
     private AppWidgetManager widgetManager;
     private int pendingWidgetId = -1;
@@ -190,11 +192,16 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         applyAccent();
         applyGlass();
         findViewById(R.id.btn_settings).setOnClickListener(v -> openSettings());
+        findViewById(R.id.home_search).setOnClickListener(v -> perform(Prefs.ACTION_SEARCH));
         findViewById(R.id.btn_linux).setOnClickListener(v -> openLinux());
 
         homeGrid.setOnItemClickListener((p, v, pos, id) -> {
             Object it = homeAdapter.getItem(pos);
-            if (it instanceof HomeStore.Folder) showFolder((HomeStore.Folder) it);
+            if (it instanceof HomeStore.Folder) {
+                Rect source = new Rect();
+                v.findViewById(R.id.icon).getGlobalVisibleRect(source);
+                showFolder((HomeStore.Folder) it, source);
+            }
             else launch((Apps.App) it);
         });
         homeGrid.setOnItemLongClickListener((p, v, pos, id) -> {
@@ -232,14 +239,18 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
                     if (!drawerOpen && Math.abs(dx) > dp(70) && Math.abs(vx) > 500) {
                         boolean rtl = homeLayer.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
                         boolean next = (dx < 0) != rtl;
-                        showPage(page + (next ? 1 : -1), next);
+                        if (next && page == store.pages.size() - 1) showLibrary();
+                        else showPage(page + (next ? 1 : -1), next);
                         return true;
                     }
                     return false;
                 }
                 if (!drawerOpen && dy < -dp(80) && vy < -600) { openDrawer(); return true; }
-                if (!drawerOpen && dy > dp(80) && vy > 600 && prefs.swipeDown() == Prefs.SWIPE_NOTIFICATIONS) {
-                    expandNotifications(); return true;
+                if (!drawerOpen && dy > dp(80) && vy > 600 ) {
+                    if (prefs.swipeDown() == Prefs.SWIPE_SEARCH) perform(Prefs.ACTION_SEARCH);
+                    else if (prefs.swipeDown() == Prefs.SWIPE_NOTIFICATIONS) expandNotifications();
+                    else return false;
+                    return true;
                 }
                 if (drawerOpen && dy > dp(80) && vy > 600 && !allGrid.canScrollVertically(-1)) {
                     closeDrawer(); return true;
@@ -333,12 +344,14 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     @Override
     protected void onPause() {
         super.onPause();
+        if (actionMenu != null) { actionMenu.dismiss(); actionMenu = null; }
         try { unregisterReceiver(timeReceiver); } catch (IllegalArgumentException ignored) { }
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (appLibrary != null) appLibrary.dismiss();
         dismissFolder();
         if (drawerOpen) closeDrawer();
         else if (page != 0) showPage(0, false);
@@ -346,18 +359,20 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
 
     @Override
     public void onBackPressed() {
-        if (openFolder != null) dismissFolder();
+        if (openFolder != null) openFolder.close();
         else if (drawerOpen) closeDrawer();
     }
 
     @Override
     protected void onDestroy() {
+        if (appLibrary != null) appLibrary.dismiss();
         apps.launcherApps().unregisterCallback(pkgCallback);
         Badges.setListener(null);
         LiquidGlass.setListener(null);
         CameraManager cm = getSystemService(CameraManager.class);
         if (cm != null) cm.unregisterTorchCallback(torchCallback);
         dismissFolder();
+        searchToken++;
         worker.shutdownNow();
         super.onDestroy();
     }
@@ -492,6 +507,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
             lp.gravity = Gravity.CENTER_VERTICAL;
             v.setLayoutParams(lp);
             TileAdapter.bind(v, a, apps, iconPx);
+            v.findViewById(R.id.label).setVisibility(View.GONE);
             Springs.press(v);
             v.setOnClickListener(x -> launch(a));
             v.setOnLongClickListener(x -> {
@@ -528,12 +544,24 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         }
     }
 
-    private View dragView;
+    private GlassActionMenu actionMenu;
+    private boolean previewMenu;
+    private GlassActionMenu newMenu(View anchor) {
+        if (actionMenu != null) actionMenu.dismiss();
+        return actionMenu = new GlassActionMenu(this, anchor, previewMenu);
+    }
+
     private Runnable edgeFlip;
 
     private void startDrag(View v, DragInfo info) {
-        dragView = v;
-        v.startDragAndDrop(ClipData.newPlainText("sword", ""), new View.DragShadowBuilder(v), info, 0);
+        previewMenu = v.startDragAndDrop(ClipData.newPlainText("sword", ""), new View.DragShadowBuilder(v), info, 0);
+        if (info.from == DragInfo.FROM_DOCK) {
+            Apps.App a = apps.byKey((String) info.item);
+            if (a != null) dockMenu(v, a);
+        } else {
+            homeMenu(v, info.item);
+        }
+        previewMenu = false;
     }
 
     private boolean onHomeDrag(View host, DragEvent e) {
@@ -546,7 +574,10 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
                 int[] loc = new int[2];
                 homeLayer.getLocationOnScreen(loc);
                 float rx = e.getX() + loc[0], ry = e.getY() + loc[1];
-                if (!info.moved && Math.hypot(rx - downRawX, ry - downRawY) > dp(24)) info.moved = true;
+                if (!info.moved && Math.hypot(rx - downRawX, ry - downRawY) > dp(24)) {
+                    info.moved = true;
+                    if (actionMenu != null) actionMenu.dismiss();
+                }
                 int edge = dp(28);
                 boolean left = e.getX() < edge, right = e.getX() > homeLayer.getWidth() - edge;
                 if ((left || right) && edgeFlip == null && info.moved) {
@@ -572,17 +603,8 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
                 return true;
             case DragEvent.ACTION_DRAG_ENDED:
                 if (edgeFlip != null) { main.removeCallbacks(edgeFlip); edgeFlip = null; }
-                if (!info.moved && dragView != null) {
-                    // A long-press without moving opens the item's menu.
-                    if (info.from == DragInfo.FROM_DOCK) {
-                        Apps.App a = apps.byKey((String) info.item);
-                        if (a != null) dockMenu(dragView, a);
-                    } else {
-                        homeMenu(dragView, info.item);
-                    }
-                }
-                dragView = null;
-                commit();
+                if (!info.moved && actionMenu != null) actionMenu.activate();
+                if (info.moved) commit();
                 return true;
         }
         return true;
@@ -758,6 +780,77 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
 
     // ================================================================== drawer: categories (#14)
 
+    /** The library groups visible apps using the same categories as drawer search. */
+    private void showLibrary() {
+        if (appLibrary != null) return;
+        Dialog dialog = new Dialog(this, prefs.themeRes(this));
+        appLibrary = dialog;
+        dialog.setOnDismissListener(d -> appLibrary = null);
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setFitsSystemWindows(true);
+        scroll.setBackgroundResource(R.drawable.drawer_bg);
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setPadding(dp(16), dp(20), dp(16), dp(20));
+        scroll.addView(column);
+        TextView heading = new TextView(this, null, 0, R.style.Sword_Text_Primary);
+        heading.setText(R.string.app_library);
+        heading.setTextSize(32);
+        column.addView(heading);
+        android.widget.Button searchButton = new android.widget.Button(this);
+        searchButton.setText(R.string.search_hint);
+        searchButton.setAllCaps(false);
+        GlassDrawable.apply(searchButton, 24);
+        searchButton.setTextColor(heading.getCurrentTextColor());
+        searchButton.setOnClickListener(v -> { dialog.dismiss(); perform(Prefs.ACTION_SEARCH); });
+        column.addView(searchButton);
+        Map<Integer,List<Apps.App>> groups = new LinkedHashMap<>();
+        for (Apps.App a : apps.visible())
+            groups.computeIfAbsent(bucket(a.category), key -> new ArrayList<>()).add(a);
+        LinearLayout row = null;
+        int index = 0;
+        for (Map.Entry<Integer,List<Apps.App>> group : groups.entrySet()) {
+            if (index++ % 2 == 0) {
+                row = new LinearLayout(this);
+                row.setWeightSum(2);
+                column.addView(row);
+            }
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(116), 1);
+            lp.setMargins(dp(3), dp(5), dp(3), dp(5));
+            row.addView(card, lp);
+            GlassDrawable.apply(card, 22);
+            LinearLayout icons = new LinearLayout(this);
+            icons.setGravity(Gravity.CENTER);
+            card.addView(icons);
+            List<Apps.App> items = group.getValue();
+            for (int i = 0; i < Math.min(3, items.size()); i++) {
+                android.widget.ImageView icon = new android.widget.ImageView(this);
+                icons.addView(icon, dp(32), dp(32));
+                apps.bindIcon(items.get(i), icon);
+            }
+            int category = group.getKey();
+            TextView title = new TextView(this, null, 0, R.style.Sword_Text_Primary);
+            title.setPadding(0, dp(9), 0, 0);
+            title.setText(catName(category));
+            card.addView(title);
+            card.setContentDescription(catName(category));
+            card.setFocusable(true);
+            card.setOnClickListener(v -> {
+                dialog.dismiss();
+                catFilter = category;
+                styleChips();
+                refreshAllApps();
+                openDrawer();
+            });
+        }
+        dialog.setContentView(scroll);
+        dialog.show();
+        dialog.getWindow().setLayout(-1, -1);
+    }
+
     private void buildCategories() {
         Map<Integer, Integer> counts = new LinkedHashMap<>();
         for (Apps.App a : apps.visible()) {
@@ -843,23 +936,25 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         int listVis = prefix.isEmpty() && !lq.isEmpty() ? View.GONE : View.VISIBLE;
         allGrid.setVisibility(listVis);
         findViewById(R.id.all_title).setVisibility(listVis);
-        usageSections.setVisibility(lq.isEmpty() && catFilter == CAT_ALL ? View.VISIBLE : View.GONE);
+        usageSections.setVisibility(!prefs.fastDrawer() && lq.isEmpty() && catFilter == CAT_ALL ? View.VISIBLE : View.GONE);
         renderResults(q);
     }
 
     private void renderResults(String q) {
         final int token = ++searchToken;
         List<Search.Result> rs = new ArrayList<>();
+        boolean searchContacts = q.length() >= 2 && Search.hasContacts(this);
         if (!q.isEmpty()) {
             String calc = Search.calculate(q);
             if (calc != null) rs.add(new Search.Result(Search.KIND_CALC, "= " + calc, getString(R.string.r_calc_copy), null));
             rs.addAll(Search.settings(q));
-            if (!Search.hasContacts(this) && q.length() >= 2)
+            if (q.length() >= 2 && !searchContacts)
                 rs.add(new Search.Result(Search.KIND_CONTACTS_PERMISSION, getString(R.string.r_contacts_allow), "", null));
         }
         showResults(rs);
-        if (q.length() >= 2 && Search.hasContacts(this)) {
+        if (searchContacts) {
             worker.execute(() -> {
+                if (token != searchToken) return;
                 List<Search.Result> cs = Search.contacts(this, q);
                 main.post(() -> {
                     if (token != searchToken || cs.isEmpty()) return;
@@ -923,6 +1018,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     private void refreshRecent() {
+        if (prefs.fastDrawer()) { usageSections.setVisibility(View.GONE); return; }
         final boolean usage = hasUsageAccess();
         recentEnable.setVisibility(usage ? View.GONE : View.VISIBLE);
         worker.execute(() -> {
@@ -998,7 +1094,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         drawer.setVisibility(View.VISIBLE);
         drawer.setTranslationY(homeLayer.getHeight() * 0.35f);
         drawer.setAlpha(0f);
-        drawer.animate().translationY(0).alpha(1f).setDuration(200)
+        drawer.animate().translationY(0).alpha(1f).setDuration(prefs.fastDrawer() ? 0 : 200)
                 .setInterpolator(new DecelerateInterpolator()).withLayer()
                 .withEndAction(() -> { homeLayer.setVisibility(View.INVISIBLE); GlassDrawable.invalidateAll(drawer); }).start();
     }
@@ -1010,7 +1106,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         if (search.length() > 0) search.setText("");
         if (catFilter != CAT_ALL) { catFilter = CAT_ALL; styleChips(); refreshAllApps(); }
         homeLayer.setVisibility(View.VISIBLE);
-        drawer.animate().translationY(homeLayer.getHeight() * 0.35f).alpha(0f).setDuration(160)
+        drawer.animate().translationY(homeLayer.getHeight() * 0.35f).alpha(0f).setDuration(prefs.fastDrawer() ? 0 : 160)
                 .setInterpolator(new DecelerateInterpolator()).withLayer()
                 .withEndAction(() -> { drawer.setVisibility(View.GONE); GlassDrawable.invalidateAll(homeLayer); }).start();
     }
@@ -1038,6 +1134,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
 
     /** Adds shortcut entries (ids 100+) to a menu; returns the list for the click handler. */
     private List<ShortcutInfo> addShortcuts(Menu menu, Apps.App a) {
+        if (!prefs.actionEnabled(R.string.app_shortcuts)) return Collections.emptyList();
         List<ShortcutInfo> sc = shortcutsFor(a);
         for (int i = 0; i < sc.size(); i++) {
             CharSequence label = sc.get(i).getShortLabel();
@@ -1056,14 +1153,15 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     private void drawerMenu(View anchor, Apps.App a) {
-        PopupMenu m = new PopupMenu(this, anchor);
+        GlassActionMenu m = newMenu(anchor);
         List<ShortcutInfo> sc = addShortcuts(m.getMenu(), a);
         if (!store.onHome(a.key)) m.getMenu().add(2, 1, 10, R.string.m_add_home);
         if (!store.dock.contains(a.key)) m.getMenu().add(2, 2, 11, R.string.m_add_dock);
         m.getMenu().add(2, 3, 12, R.string.m_add_folder);
-        m.getMenu().add(2, 10, 13, R.string.m_rename);
-        m.getMenu().add(2, 11, 14, R.string.m_hide);
+        if (prefs.actionEnabled(R.string.m_rename)) m.getMenu().add(2, 10, 13, R.string.m_rename);
+        if (prefs.actionEnabled(R.string.m_hide)) m.getMenu().add(2, 11, 14, R.string.m_hide);
         m.getMenu().add(2, 9, 15, R.string.m_app_info);
+        if (prefs.actionEnabled(R.string.m_uninstall)) m.getMenu().add(2, 12, 16, R.string.m_uninstall);
         m.setOnMenuItemClickListener(item -> {
             if (runShortcut(sc, item.getItemId())) return true;
             switch (item.getItemId()) {
@@ -1071,6 +1169,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
                 case 2: addToDock(a.key); break;
                 case 3: chooseFolder(a.key); break;
                 case 9: appInfo(a); break;
+                case 12: uninstallApp(a); break;
                 case 10: renameApp(a); break;
                 case 11: prefs.setHidden(a.key, true); seenGen = prefs.generation();
                          toast(getString(R.string.t_hidden, a.label)); reload(); break;
@@ -1081,7 +1180,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     private void homeMenu(View anchor, Object item) {
-        PopupMenu m = new PopupMenu(this, anchor);
+        GlassActionMenu m = newMenu(anchor);
         if (item instanceof HomeStore.Folder) {
             HomeStore.Folder f = (HomeStore.Folder) item;
             m.getMenu().add(0, 7, 0, R.string.m_rename_folder);
@@ -1102,8 +1201,9 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
             m.getMenu().add(2, 3, 10, R.string.m_add_folder);
             if (!store.dock.contains(a.key)) m.getMenu().add(2, 2, 11, R.string.m_add_dock);
             m.getMenu().add(2, 4, 12, R.string.m_remove_home);
-            m.getMenu().add(2, 10, 13, R.string.m_rename);
+            if (prefs.actionEnabled(R.string.m_rename)) m.getMenu().add(2, 10, 13, R.string.m_rename);
             m.getMenu().add(2, 9, 14, R.string.m_app_info);
+            if (prefs.actionEnabled(R.string.m_uninstall)) m.getMenu().add(2, 12, 15, R.string.m_uninstall);
             m.setOnMenuItemClickListener(mi -> {
                 if (runShortcut(sc, mi.getItemId())) return true;
                 switch (mi.getItemId()) {
@@ -1111,6 +1211,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
                     case 3: chooseFolder(a.key); break;
                     case 4: for (List<Object> pg : store.pages) pg.remove(a.key); commit(); break;
                     case 9: appInfo(a); break;
+                    case 12: uninstallApp(a); break;
                     case 10: renameApp(a); break;
                 }
                 return true;
@@ -1120,14 +1221,16 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     private void dockMenu(View anchor, Apps.App a) {
-        PopupMenu m = new PopupMenu(this, anchor);
+        GlassActionMenu m = newMenu(anchor);
         List<ShortcutInfo> sc = addShortcuts(m.getMenu(), a);
         m.getMenu().add(2, 4, 10, R.string.m_remove_dock);
         m.getMenu().add(2, 9, 11, R.string.m_app_info);
+        if (prefs.actionEnabled(R.string.m_uninstall)) m.getMenu().add(2, 12, 12, R.string.m_uninstall);
         m.setOnMenuItemClickListener(mi -> {
             if (runShortcut(sc, mi.getItemId())) return true;
             if (mi.getItemId() == 4) { store.dock.remove(a.key); commit(); }
             else if (mi.getItemId() == 9) appInfo(a);
+            else if (mi.getItemId() == 12) uninstallApp(a);
             return true;
         });
         m.show();
@@ -1277,13 +1380,15 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
 
     // ================================================================== folder view
 
-    private void showFolder(HomeStore.Folder f) {
+    private void showFolder(HomeStore.Folder f, Rect source) {
         dismissFolder();
         View content = getLayoutInflater().inflate(R.layout.folder_view, null);
         ((TextView) content.findViewById(R.id.folder_title)).setText(f.name);
-        GlassDrawable.apply(content, 28);
+        content.setBackground(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+                content.getBackground(), new GlassDrawable(content, dp(28))
+        }));
         GridView grid = content.findViewById(R.id.folder_grid);
-        grid.setNumColumns(prefs.columns());
+        grid.setNumColumns(Math.min(4, prefs.columns()));
         TileAdapter adapter = new TileAdapter(getLayoutInflater(), apps, iconPx);
         List<Apps.App> members = new ArrayList<>();
         for (String k : f.keys) { Apps.App a = apps.byKey(k); if (a != null) members.add(a); }
@@ -1292,10 +1397,11 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         grid.setOnItemClickListener((p, v, pos, id) -> { dismissFolder(); launch(members.get(pos)); });
         grid.setOnItemLongClickListener((p, v, pos, id) -> {
             Apps.App a = members.get(pos);
-            PopupMenu m = new PopupMenu(this, v);
+            GlassActionMenu m = newMenu(v);
             List<ShortcutInfo> sc = addShortcuts(m.getMenu(), a);
             m.getMenu().add(2, 1, 10, R.string.m_remove_folder);
             m.getMenu().add(2, 9, 11, R.string.m_app_info);
+            if (prefs.actionEnabled(R.string.m_uninstall)) m.getMenu().add(2, 12, 12, R.string.m_uninstall);
             m.setOnMenuItemClickListener(mi -> {
                 if (runShortcut(sc, mi.getItemId())) { dismissFolder(); return true; }
                 if (mi.getItemId() == 1) {
@@ -1304,23 +1410,16 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
                     if (f.keys.isEmpty() && at != null) store.pages.get(at[0]).remove(at[1]);
                     store.addToFirstFree(a.key, perPage(), page);
                     commit();
-                    if (f.keys.isEmpty()) dismissFolder(); else showFolder(f);
-                } else appInfo(a);
+                    if (f.keys.isEmpty()) dismissFolder(); else showFolder(f, source);
+                } else if (mi.getItemId() == 12) uninstallApp(a);
+                else appInfo(a);
                 return true;
             });
             m.show();
             return true;
         });
 
-        Dialog d = new Dialog(this);
-        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        d.setContentView(content);
-        Window w = d.getWindow();
-        if (w != null) {
-            w.setBackgroundDrawable(new ColorDrawable(0));
-            w.setLayout(getResources().getDisplayMetrics().widthPixels - dp(32), ViewGroup.LayoutParams.WRAP_CONTENT);
-            w.setDimAmount(0.45f);
-        }
+        FolderDialog d = new FolderDialog(this, content, source);
         d.setOnDismissListener(x -> { if (openFolder == d) openFolder = null; });
         openFolder = d;
         d.show();
@@ -1376,6 +1475,16 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         }
     }
 
+    /** Ask Android Package Installer to confirm uninstalling a user app. */
+    private void uninstallApp(Apps.App a) {
+        Intent intent = new Intent(Intent.ACTION_DELETE, Uri.fromParts("package", a.pkg, null));
+        try {
+            startActivity(intent);
+        } catch (RuntimeException e) {
+            toast(getString(R.string.t_cant_open, a.label));
+        }
+    }
+
     private void appInfo(Apps.App a) {
         Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.pkg, null));
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -1385,9 +1494,21 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     private void openSettings() { startActivity(new Intent(this, SettingsActivity.class)); }
 
     private void openLinux() {
-        Intent i = getPackageManager().getLaunchIntentForPackage("com.termux");
-        if (i == null) { toast(getString(R.string.t_no_termux)); return; }
-        startActivity(i);
+        Intent terminal = getPackageManager().getLaunchIntentForPackage("com.termux");
+        if (terminal == null) {
+            dialog().setTitle(R.string.linux_workspace).setMessage(R.string.install_termux)
+                    .setPositiveButton(R.string.get_termux, (d, w) -> startActivity(new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://f-droid.org/packages/com.termux/"))))
+                    .setNegativeButton(android.R.string.cancel, null).show();
+            return;
+        }
+        String command = "pkg install git python clang make openssh && mkdir -p ~/projects && cd ~/projects";
+        dialog().setTitle(R.string.linux_workspace).setMessage(getString(R.string.linux_setup, command))
+                .setPositiveButton(R.string.open_terminal, (d, w) -> startActivity(terminal))
+                .setNeutralButton(R.string.copy_setup, (d, w) -> {
+                    getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Linux setup", command));
+                    startActivity(terminal);
+                }).show();
     }
 
     private void expandNotifications() { expandStatusBar("expandNotificationsPanel"); }
@@ -1425,7 +1546,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     private AlertDialog.Builder dialog() {
-        return new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
+        return new AlertDialog.Builder(this, R.style.SwordDialog);
     }
 
     private void updateClock() {

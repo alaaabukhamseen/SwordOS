@@ -27,9 +27,9 @@ pkg install -y \
   procps htop iproute2 net-tools dnsutils termux-tools
 
 # Shared storage (/sdcard) access needs the user to grant permission once.
-if [[ ! -d "$HOME/storage" ]]; then
+if [[ ! -d "$HOME/storage/shared" ]]; then
   say "Requesting access to shared storage (tap Allow on the phone)"
-  termux-setup-storage || true
+  termux-setup-storage || say "Shared storage setup failed. Run termux-setup-storage to retry."
 fi
 
 say "Done. You're in the SwordOS Linux shell (Termux). Use 'pkg install <name>' for more tools."

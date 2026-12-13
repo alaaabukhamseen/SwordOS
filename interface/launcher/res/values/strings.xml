@@ -19,6 +19,7 @@
     <string name="m_add_dock">Add to dock</string>
     <string name="m_add_folder">Add to folder…</string>
     <string name="m_app_info">App info</string>
+    <string name="m_uninstall">Delete app</string>
     <string name="m_rename">Rename</string>
     <string name="m_hide">Hide from apps</string>
     <string name="m_move_left">Move left</string>
@@ -128,4 +129,18 @@
     <string name="t_wall_working">Setting wallpaper…</string>
     <string name="t_wall_ok">Wallpaper set — Liquid Glass is on</string>
     <string name="t_wall_bad">Couldn\'t use that image</string>
+    <string name="performance">Performance and controls</string>
+    <string name="fast_drawer">Fast app drawer</string>
+    <string name="fast_on">On · Opens directly to all apps</string>
+    <string name="fast_off">Off · Shows recent apps and drawer animations</string>
+    <string name="quick_actions">Long-press actions</string>
+    <string name="app_shortcuts">App shortcuts</string>
+    <string name="linux_workspace">Linux workspace</string>
+    <string name="install_termux">Install Termux to open a Linux shell on this phone.</string>
+    <string name="get_termux">Get Termux</string>
+    <string name="open_terminal">Open terminal</string>
+    <string name="copy_setup">Copy setup and open</string>
+    <string name="linux_setup">Open your shell, or copy this setup command and paste it into Termux for Git, Python, Clang, Make, SSH, and a projects folder.\n\n%1$s</string>
+    <string name="home_search">Search</string>
+    <string name="app_library">App Library</string>
 </resources>
