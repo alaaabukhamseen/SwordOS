@@ -98,3 +98,10 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 
 - Results: `documentation/baseline-stock.md`. Headline numbers: boot 52.6 s, idle MemAvailable 990 MB, median launch 831 ms, scroll jank 0.6 %, eMMC 205 MB/s write and 170 MB/s read.
 - Fixed a harness bug: `| grep -q` under `pipefail` gave false negatives (SIGPIPE upstream), so the run hung at the unlock wait. I restarted it with `--no-reboot` and merged in the boot data. Because of that, idle was measured at about 14 minutes uptime.
+
+## 2026-12-13 — Debloat review list (proposal only)
+
+- Inventoried all 275 system packages, read-only (`android/debloat/collect.sh` + `inventory.py`). Pulled 84 APKs one at a time for labels and permissions; 20 vendor/odm APKs are not pullable without root, and all of those are kept.
+- **[V] Default role holders:** dialer = `com.sh.smart.caller` (labelled "Phone"), SMS = Google Messages, home = itel launcher, browser = Chrome, emergency = Safety Hub, gallery = Photos Go. These are added to the tool's protected list.
+- Wrote `documentation/debloat-review.md` and three profiles: tier 1 (8 packages, recommended), tier 2 (9, one at a time), tier 3 (optional, all commented out).
+- Wrote `debloat.sh` (plan/apply/restore, state file, protected list). Its `plan` output was verified on the device for tiers 1 and 2, and protected packages were confirmed to be refused. **Nothing has been applied.**

@@ -1,0 +1,276 @@
+package	label	partition	path	version	updated	priv	persistent	enabled	launcher	boot_rx	idle_whitelist	rss_kb	overlay_target
+android		system	/system/framework/framework-res.apk	14		Y	Y	0		1			
+android.auto_generated_rro_product__		product	/product/overlay/framework-res__auto_generated_rro_product.apk	1.0				0					android
+android.autoinstalls.config.transsion.device	PlayAutoInstall	data	/data/app/~~OnefQTTe7ftoeneXVnuIdA==/android.autoinstalls.config.transsion.device-qpDU_0DLrfLdsnMjuPf7BA==/base.apk	1006	Y			0					
+android.overlay.bluetoothres		vendor	/vendor/overlay/AospBtOverlay/AospBtOverlay.apk	13				0					com.android.bluetooth
+android.overlay.bluetoothres.sharkl3		vendor	/vendor/overlay/AospBtOverlay_Sharkl3/AospBtOverlay_Sharkl3.apk	13				0					com.android.bluetooth
+android.overlay.framework		product	/product/overlay/FrameworkResOverlay.apk	14				0					android
+android.overlay.multiuser		vendor	/vendor/overlay/MultiuserOverlays.apk	13				0					android
+android.overlay.systemui.go		product	/product/overlay/SysuiGoConfigOverlay.apk	1.0				0					com.android.systemui
+android.unisoc.color_display.overlay		vendor	/vendor/overlay/unisoc_overlay_colordisplay.apk	13				0					android
+android.unisoc.core.go.overlay		vendor	/vendor/overlay/unisoc_overlay_core_go.apk	13				0					android
+android.unisoc.core.max_cached_processed.overlay		odm	/odm/overlay/unisoc_overlay_core_max_cached_processed_16.apk	13				0					android
+android.unisoc.core.overlay		vendor	/vendor/overlay/unisoc_overlay_core.apk	13				0					android
+android.unisoc.core.swipe_up_gesture.overlay		vendor	/vendor/overlay/unisoc_overlay_core_disable_swipe_up_gesture.apk	13				0					android
+android.unisoc.core.wifi_display.overlay		vendor	/vendor/overlay/unisoc_overlay_core_wifi_display.apk	13				0					android
+android.unisoc.display_doze.overlay		vendor	/vendor/overlay/unisoc_overlay_display_doze.apk	13				0					android
+android.unisoc.phone_core.overlay		vendor	/vendor/overlay/unisoc_overlay_phone_core.apk	13				0					android
+android.unisoc.power_sharkl3.overlay		vendor	/vendor/overlay/unisoc_overlay_power_sharkl3.apk	13				0					android
+android.vendor.overlay.framework		vendor	/vendor/overlay/FrameworkResVendorOverlay.apk	13				0					android
+com.android.backupconfirm		system	/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk	14		Y		0					
+com.android.bips		system	/system/priv-app/BuiltInPrintService/BuiltInPrintService.apk	14		Y		0					
+com.android.bluetooth		apex	/apex/com.android.btservices/app/Bluetooth@UP1A.231005.007/Bluetooth.apk	14		Y		0				56268	
+com.android.bluetoothmidiservice		system	/system/app/BluetoothMidiService/BluetoothMidiService.apk	14				0					
+com.android.bookmarkprovider		system	/system/app/BookmarkProvider/BookmarkProvider.apk	14				0					
+com.android.calllogbackup		system	/system/priv-app/CallLogBackup/CallLogBackup.apk	14		Y		0					
+com.android.cameraextensions		system	/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk	14				0					
+com.android.carrierconfig		system_ext	/system_ext/priv-app/CarrierConfig/CarrierConfig.apk	1.0.0		Y		0					
+com.android.carrierdefaultapp		system	/system/app/CarrierDefaultApp/CarrierDefaultApp.apk	14				0					
+com.android.certinstaller		system	/system/app/CertInstaller/CertInstaller.apk	14				0					
+com.android.chrome		data	/data/app/~~LQxq8cCvrWYvV9P2i-X44Q==/com.android.chrome-XfpuJETcHX7gjYkNTqgNlA==/base.apk	148.0.7778.167	Y			0	Y				
+com.android.companiondevicemanager		system	/system/app/CompanionDeviceManager/CompanionDeviceManager.apk	14				0					
+com.android.credentialmanager		system	/system/priv-app/CredentialManager/CredentialManager.apk	14		Y		0					
+com.android.cts.ctsshim		apex	/apex/com.android.apex.cts.shim/app/CtsShim@MASTER/CtsShim.apk	14-10093150				0					
+com.android.cts.priv.ctsshim		apex	/apex/com.android.apex.cts.shim/priv-app/CtsShimPriv@MASTER/CtsShimPriv.apk	14-10093150		Y		0					
+com.android.customization.themes		product	/product/app/ThemesStub/ThemesStub.apk	14				0					
+com.android.dreams.basic		system	/system/app/BasicDreams/BasicDreams.apk	14				0					
+com.android.dynsystem		system	/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk	14		Y		0		1			
+com.android.egg		system	/system/app/EasterEgg/EasterEgg.apk	1.0				0					
+com.android.emergency		system_ext	/system_ext/priv-app/EmergencyInfoGms/EmergencyInfoGms.apk	14		Y		0			Y		
+com.android.externalstorage		system	/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk	14		Y		0					
+com.android.htmlviewer		system	/system/app/HTMLViewer/HTMLViewer.apk	14				0					
+com.android.imsserviceentitlement		product	/product/priv-app/ImsServiceEntitlement/ImsServiceEntitlement.apk	14		Y		0		1	Y		
+com.android.inputdevices		system	/system/priv-app/InputDevices/InputDevices.apk	14		Y		0					
+com.android.intentresolver		system	/system/priv-app/IntentResolver/IntentResolver.apk	2021-11		Y		0					
+com.android.internal.display.cutout.emulation.corner		product	/product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk	1.0				0					android
+com.android.internal.display.cutout.emulation.double		product	/product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk	1.0				0					android
+com.android.internal.display.cutout.emulation.hole		product	/product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk	1.0				0					android
+com.android.internal.display.cutout.emulation.tall		product	/product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk	1.0				0					android
+com.android.internal.display.cutout.emulation.waterfall		product	/product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk	1.0				0					android
+com.android.internal.systemui.navbar.gestural		product	/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk	1.0				0					android
+com.android.internal.systemui.navbar.gestural_extra_wide_back		product	/product/overlay/NavigationBarModeGesturalExtraWideBack/NavigationBarModeGesturalOverlayExtraWideBack.apk	1.0				0					android
+com.android.internal.systemui.navbar.gestural_narrow_back		product	/product/overlay/NavigationBarModeGesturalNarrowBack/NavigationBarModeGesturalOverlayNarrowBack.apk	1.0				0					android
+com.android.internal.systemui.navbar.gestural_wide_back		product	/product/overlay/NavigationBarModeGesturalWideBack/NavigationBarModeGesturalOverlayWideBack.apk	1.0				0					android
+com.android.internal.systemui.navbar.threebutton		product	/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk	1.0				0					android
+com.android.internal.systemui.navbar.transparent		product	/product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk	1.0				0					android
+com.android.keychain		system	/system/app/KeyChain/KeyChain.apk	14				0					
+com.android.launcher3		system_ext	/system_ext/priv-app/SecondaryDisplayLauncher/SecondaryDisplayLauncher.apk	14		Y		0					
+com.android.localtransport		system	/system/priv-app/LocalTransport/LocalTransport.apk	14		Y		0					
+com.android.location.fused		system	/system/priv-app/FusedLocation/FusedLocation.apk	14		Y		0					
+com.android.managedprovisioning		system	/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk	14		Y		0		1			
+com.android.mms.service		system	/system/priv-app/MmsService/MmsService.apk	14		Y		0					
+com.android.mtp		system	/system/priv-app/MtpService/MtpService.apk	14		Y		0		1			
+com.android.musicfx		system	/system/priv-app/MusicFX/MusicFX.apk	1.4		Y		0					
+com.android.networkstack.overlay		vendor	/vendor/overlay/NetworkStackOverlayGsi.apk	13				0					
+com.android.networkstack.tethering.inprocess.overlay		vendor	/vendor/overlay/TetheringConfigOverlayGo.apk	13				0					
+com.android.networkstack.tethering.overlay		vendor	/vendor/overlay/TetheringConfigOverlayGsi.apk	13				0					
+com.android.nfc		system	/system/app/NfcNci/NfcNci.apk	14				2					
+com.android.ons		system	/system/priv-app/ONS/ONS.apk	14		Y	Y	0					
+com.android.overlay.wallpaperconfig		product	/product/overlay/WallpaperOverlay.apk	1.0				0					android
+com.android.pacprocessor		system	/system/app/PacProcessor/PacProcessor.apk	14				0					
+com.android.phone		system	/system/priv-app/TeleService/TeleService.apk	14		Y	Y	0		2		64892	
+com.android.phone.injection		product	/product/overlay/TeleServiceOverlay.apk	14				0					com.android.phone
+com.android.phone.resoverlay		product	/product/overlay/TelephonyResOverlay/TelephonyResOverlay.apk	14				0					com.android.phone
+com.android.printspooler		system	/system/app/PrintSpooler/PrintSpooler.apk	14				0					
+com.android.providers.blockednumber		system	/system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk	14		Y		0					
+com.android.providers.calendar		system	/system/priv-app/CalendarProvider/CalendarProvider.apk	14		Y		0		1	Y		
+com.android.providers.contacts		system_ext	/system_ext/priv-app/SprdContactsProvider/SprdContactsProvider.apk	14		Y		0			Y		
+com.android.providers.downloads		system	/system/priv-app/DownloadProvider/DownloadProvider.apk	14		Y		0		1	Y		
+com.android.providers.downloads.ui		system	/system/priv-app/DownloadProviderUi/DownloadProviderUi.apk	14		Y		0					
+com.android.providers.media		system	/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk	14		Y		0					
+com.android.providers.partnerbookmarks		system	/system/app/PartnerBookmarksProvider/PartnerBookmarksProvider.apk	14				0					
+com.android.providers.settings		system	/system/priv-app/SettingsProvider/SettingsProvider.apk	14		Y		0					
+com.android.providers.settings.auto_generated_rro_product__		product	/product/overlay/SettingsProvider__auto_generated_rro_product.apk	1.0				0					com.android.providers.settings
+com.android.providers.settings.overlay		vendor	/vendor/overlay/SettingsProviderOverlay.apk	13				0					com.android.providers.settings
+com.android.providers.telephony		system	/system/priv-app/TelephonyProvider/TelephonyProvider.apk	14		Y		0					
+com.android.providers.userdictionary		system	/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk	14		Y		0					
+com.android.proxyhandler		system	/system/priv-app/ProxyHandler/ProxyHandler.apk	14		Y		0			Y		
+com.android.rkpdapp		apex	/apex/com.android.rkpd/priv-app/rkpdapp@UP1A.231005.007/rkpdapp.apk	14		Y		0		2			
+com.android.role.notes.enabled		product	/product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk	1.0				0					android
+com.android.server.telecom		system	/system/priv-app/Telecom/Telecom.apk	14		Y		0					
+com.android.settings		system_ext	/system_ext/priv-app/TranSettings_YJ/TranSettings_YJ.apk	6.0.0.161		Y		0	Y	6			
+com.android.settings.intelligence		system_ext	/system_ext/app/TranSettingsIntelligence/TranSettingsIntelligence.apk	12.2.0.019				0					
+com.android.settings.resoverlay		product	/product/overlay/ItelSettingsResOverlay/ItelSettingsResOverlay.apk	14				0					com.android.settings
+com.android.sharedstoragebackup		system	/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk	14		Y		0					
+com.android.shell		system	/system/priv-app/Shell/Shell.apk	14		Y		0		1	Y		
+com.android.simappdialog		system	/system/app/SimAppDialog/SimAppDialog.apk	14				0					
+com.android.soundpicker		system	/system/priv-app/SoundPicker/SoundPicker.apk	14		Y		0					
+com.android.soundpicker.auto_generated_rro_product__		product	/product/overlay/SoundPicker__auto_generated_rro_product.apk	1.0				0					com.android.soundpicker
+com.android.stk		system_ext	/system_ext/app/UnisocStk/UnisocStk.apk	14				0	Y	1			
+com.android.storagemanager		system_ext	/system_ext/priv-app/StorageManager/StorageManager.apk	14		Y		0					
+com.android.systemui		system_ext	/system_ext/priv-app/TranSystemUI/TranSystemUI.apk	14.0.1.215		Y	Y	0				129064	android
+com.android.systemui.accessibility.accessibilitymenu		system_ext	/system_ext/priv-app/AccessibilityMenu/AccessibilityMenu.apk	14		Y		0					
+com.android.systemui.os.overlay		product	/product/overlay/SystemUIOverlay.apk	1.1.0				0					com.android.systemui
+com.android.theme.font.notoserifsource		product	/product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk	1.0				0					android
+com.android.traceur		system	/system/app/Traceur/Traceur.apk	1.0				0		1			
+com.android.unisoc.phone.overlay		vendor	/vendor/overlay/unisoc_overlay_phone.apk	13				0					com.android.phone
+com.android.unisoc.telephony.server		system_ext	/system_ext/priv-app/radio_interactor_service/radio_interactor_service.apk	14		Y	Y	0					
+com.android.vending		data	/data/app/~~bb17HTMOkm_QDGvTk_-PTQ==/com.android.vending-Nb6lyCJLcbeyHkwJqDqPlQ==/base.apk	54.9.12-34 [0] [PR] 1037628243	Y	Y		0	Y	1	Y	404664	
+com.android.virtualmachine.res		apex	/apex/com.android.virt/app/android.system.virtualmachine.res@UP1A.231005.007/android.system.virtualmachine.res.apk	14				0					
+com.android.vpndialogs		system	/system/priv-app/VpnDialogs/VpnDialogs.apk	14		Y		0					
+com.android.wallpaper		system_ext	/system_ext/priv-app/ThemePicker/ThemePicker.apk	14		Y		0					
+com.android.wallpaperbackup		system	/system/app/WallpaperBackup/WallpaperBackup.apk	14				0					
+com.android.wallpapercropper		system_ext	/system_ext/priv-app/WallpaperCropper/WallpaperCropper.apk	14		Y		0					
+com.android.wallpaperpicker		system_ext	/system_ext/app/TRWallpaperPicker/TRWallpaperPicker.apk	2.0.20.5				0					
+com.android.wifi.resources.uni		vendor	/vendor/overlay/AospWifiOverlay.apk	1.0				0					
+com.android.wifi.resources.uni.mainline		vendor	/vendor/overlay/AospWifiOverlay_Mainline.apk	1.0				0					com.google.android.wifi.resources
+com.android.wifi.uniresources.sharkl3		vendor	/vendor/overlay/UniWifiOverlay_Sharkl3/UniWifiOverlay_Sharkl3.apk	1.0				0					
+com.facebook.appmanager	Meta App Manager	data	/data/app/~~FX1IjjoHW8Mvj3oGh1kRyA==/com.facebook.appmanager-R1liyn41b6YP3ToiNToyjQ==/base.apk	142.0.74	Y			0		1	Y		
+com.facebook.services	Meta Services	data	/data/app/~~pZ-7u8xOtwBAk2t6LcpB4g==/com.facebook.services-JHqqzdVE2jA3zJne9XZ-4w==/base.apk	195.0.38	Y	Y		0		2	Y		
+com.facebook.system	Meta App Installer	data	/data/app/~~gxhi3neqtt-4KVtL18khjw==/com.facebook.system-kRjWw6A-Ed8LhPTV6TGd_A==/base.apk	142.0.74	Y	Y		0		2			
+com.focaltech.fingerprintmmitest	FocalFingerprintmmitest	system_ext	/system_ext/app/fpsensormmitest_focaltech/fpsensormmitest_focaltech.apk	1.0				0					
+com.fpsensor.fpSensorExtensionSvc2		system_ext	/system_ext/app/fpExtensionSvc2/fpExtensionSvc2.apk	1.7.4				0					
+com.gallery20	AI Gallery	system_ext	/system_ext/app/AiGallery/AiGallery.apk	4.4.0.071				0	Y				
+com.google.android.apps.adm		data	/data/app/~~-OVgfVdUlLvC-SM3aE95vw==/com.google.android.apps.adm-GCKvdUB0ElBPdWgcDbAxcQ==/base.apk	3.1.608-5	Y			0	Y				
+com.google.android.apps.assistant		data	/data/app/~~9yMuWqDT3YzNoVRGQrtVnQ==/com.google.android.apps.assistant-NucMc4JJ8EGdGvcL5ljcVg==/base.apk	2.19.0.911905029.armeabi-v7a.31release	Y	Y		0	Y	1			
+com.google.android.apps.docs		data	/data/app/~~plCXDEPZhg2yejq2cW1B_A==/com.google.android.apps.docs-tx8C4D0DoIZEwVlYQYcqUA==/base.apk	2.26.187.1.all.alldpi	Y			0	Y	2			
+com.google.android.apps.maps		data	/data/app/~~jzY0TPz-IJ3S_8lSbsgvJg==/com.google.android.apps.maps-D3d0iJWhuXS83PgdcsSihg==/base.apk	26.19.06.908805368	Y			0	Y	9			
+com.google.android.apps.messaging		data	/data/app/~~dBQ4oR5Fswcn5mSfpHNpiA==/com.google.android.apps.messaging-Vo_vsL3cup9CmHyoa7aIIA==/base.apk	messages.android_20260428_00_RC02.phone.go_dynamic	Y	Y		0	Y	2			
+com.google.android.apps.nbu.files		data	/data/app/~~AYyKXRwnXX_6ta0KNUu5iQ==/com.google.android.apps.nbu.files-npKZvrLo5XmfUshRBg9MPQ==/base.apk	1.11051.902106514.0-release	Y	Y		0	Y	8			
+com.google.android.apps.photosgo		data	/data/app/~~l_Z69oJUj4RELmscC7_uHg==/com.google.android.apps.photosgo-ZNEVsWhJuqCQAYdISnTPUA==/base.apk	1.9.3.898908538 release	Y			0	Y	1			
+com.google.android.apps.restore		data	/data/app/~~wZmAYsXCgWQZtzLtHWV9Ow==/com.google.android.apps.restore-z8sGJHFs_j_Q5LvniDNjyA==/base.apk	1.0.902528171	Y	Y		0		1			
+com.google.android.apps.safetyhub		data	/data/app/~~QB0Am8m3JlyHYoW7ayQuAQ==/com.google.android.apps.safetyhub-7H-UMtwHEozgdOtw0w3tOA==/base.apk	2026.04.16.900618582.0-release_gms	Y	Y		0	Y	2	Y		
+com.google.android.apps.searchlite		data	/data/app/~~LrYCujn_rr0ArEc9EtRFzg==/com.google.android.apps.searchlite-ZIt6pya2Gb1vlC95P_wIOg==/base.apk	3.139.902698214.31release.go	Y	Y		0	Y	2			
+com.google.android.apps.tachyon		data	/data/app/~~QzBTx7FwA0yf1fRpk8E0Tg==/com.google.android.apps.tachyon-5T0iK8cqm8cIVtBvlpasqA==/base.apk	357.0.910270709.duo.android_20260427.00_p4.n	Y			0	Y	2			
+com.google.android.apps.wellbeing		data	/data/app/~~w-UgeSS-VcSOZofpPUXRNA==/com.google.android.apps.wellbeing--Lkh_pByjoL1ZAs3JqdOOg==/base.apk	1.42.900698277 (831727)	Y	Y		0		2			
+com.google.android.apps.youtube.music		data	/data/app/~~yZEBFGB0wS1XG-OgUsuDug==/com.google.android.apps.youtube.music-HBn0rAu8JCU9PDRvt0jilA==/base.apk	9.19.50	Y			0	Y	1			
+com.google.android.as.oss		data	/data/app/~~Lu24DEEO_RJwedjmJu0hCA==/com.google.android.as.oss-00_duKNt2qxoY8wRwY_EzA==/base.apk	1.0.release.717856639	Y	Y		0		1			
+com.google.android.calendar		data	/data/app/~~64V8HZq4nBZqXuujp-6J5Q==/com.google.android.calendar-8H53OIvtOmyo6i2t4A4Oow==/base.apk	2026.17.0-909654459-release	Y			0	Y	4			
+com.google.android.cellbroadcastreceiver		apex	/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@341410010/GoogleCellBroadcastApp.apk	R-initial		Y		0		1	Y		
+com.google.android.cellbroadcastservice		apex	/apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastServiceModule@341410010/GoogleCellBroadcastServiceModule.apk	R-initial		Y	Y	0					
+com.google.android.configupdater		product	/product/priv-app/ConfigUpdater/ConfigUpdater.apk	14-11162970		Y		0		14			
+com.google.android.connectivity.resources		apex	/apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@341411060/ServiceConnectivityResourcesGoogle.apk	S-initial		Y		0					
+com.google.android.devicelockcontroller		apex	/apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@343201000/DeviceLockControllerGoogle.apk	16		Y		2			Y		
+com.google.android.ext.services		apex	/apex/com.android.extservices/priv-app/GoogleExtServices@341414010/GoogleExtServices.apk	aml_ext_341414010		Y		0				45364	
+com.google.android.ext.shared		system_ext	/system_ext/app/GoogleExtShared/GoogleExtShared.apk	1				0					
+com.google.android.federatedcompute		apex	/apex/com.android.ondevicepersonalization/app/FederatedComputeGoogle@361153320/FederatedComputeGoogle.apk	16				0		1			
+com.google.android.feedback		system_ext	/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk	14-10347885		Y		0					
+com.google.android.gm		data	/data/app/~~G142F1gFYSxoHKcrhflKpQ==/com.google.android.gm-rSa-xR1YJBn26ggqMocHjw==/base.apk	2026.05.04.911572269.Release	Y			0	Y	6			
+com.google.android.gms		data	/data/app/~~TXq2AcumklWujAcejOE9zA==/com.google.android.gms-VwbzzttUqPbuY_kN6bL_Qw==/base.apk	26.18.33 (200300-913931251)	Y	Y		0		1	Y	140376	
+com.google.android.gms.location.history		product	/product/app/GoogleLocationHistory/GoogleLocationHistory.apk	1.2				0					
+com.google.android.gms.supervision		product	/product/priv-app/FamilyLinkParentalControls/FamilyLinkParentalControls.apk	0.1.453788429		Y		2					
+com.google.android.go.captiveportallogin		system	/system/app/CaptivePortalLoginGoogleGo/CaptivePortalLoginGoogleGo.apk	14-11181361				0					
+com.google.android.go.documentsui		data	/data/app/~~beBPkXSiOeG9rvojFfAGXw==/com.google.android.go.documentsui-oz8BblFmTVtAnqDux7yRxQ==/base.apk	16	Y	Y		0					
+com.google.android.go.networkstack		system	/system/priv-app/NetworkStackGoogleGo/NetworkStackGoogleGo.apk	14-11476654		Y	Y	0					
+com.google.android.go.networkstack.overlay		vendor	/vendor/overlay/NetworkStackOverlayGo.apk	13				0					com.google.android.go.networkstack
+com.google.android.gsf		system_ext	/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk	14-10347885		Y		0					
+com.google.android.health.connect.backuprestore		apex	/apex/com.android.healthfitness/app/HealthConnectBackupRestoreGoogle@341415040/HealthConnectBackupRestoreGoogle.apk	14-11302684				0					
+com.google.android.healthconnect.controller		apex	/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@341415040/HealthConnectControllerGoogle.apk	14-11302684		Y		0		1			
+com.google.android.hotspot2.osulogin		apex	/apex/com.android.wifi/app/OsuLoginGoogle@341410080/OsuLoginGoogle.apk	14-11280879				0					
+com.google.android.inputmethod.latin		data	/data/app/~~du9z6m3mIdRNZtz1dbvfCg==/com.google.android.inputmethod.latin-DA75WsKmDAfQ_gt4yjEzcA==/base.apk	17.2.7.895242737-lite_release-armeabi-v7a	Y			0		1		80548	
+com.google.android.marvin.talkback		data	/data/app/~~q7P3JmULHTxGyTmr3RRahQ==/com.google.android.marvin.talkback-T2sc6EbKIAVf90qPRF0tFw==/base.apk	17.0.1.911806202	Y			0					
+com.google.android.networkstack.tethering		apex	/apex/com.android.tethering/priv-app/TetheringGoogle@341411060/TetheringGoogle.apk	14-11267313		Y	Y	0					
+com.google.android.ondevicepersonalization.services		apex	/apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@361153320/OnDevicePersonalizationGoogle.apk	16		Y		0		1			
+com.google.android.onetimeinitializer		product	/product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk	14-10347885		Y		0		1			
+com.google.android.overlay.devicelockcontroller		product	/product/overlay/GoogleDeviceLockControllerOverlay.apk	1.0				0					com.google.android.devicelockcontroller
+com.google.android.overlay.gmsconfig.common		product	/product/overlay/GmsConfigOverlayCommon.apk	1.0				0					android
+com.google.android.overlay.gmsconfig.commsgo		product	/product/overlay/GmsConfigOverlayCommsGo.apk	1.0				0					android
+com.google.android.overlay.gmsconfig.gallerygo		product	/product/overlay/GmsConfigOverlayGalleryGo.apk	1.0				0					android
+com.google.android.overlay.gmsconfig.geotz		product	/product/overlay/GmsConfigOverlayGeotz.apk	1.0				0					android
+com.google.android.overlay.gmsconfig.go		product	/product/overlay/GmsConfigOverlayGo.apk	1.0				0					android
+com.google.android.overlay.gmsconfig.personalsafety		product	/product/overlay/GmsConfigOverlayPersonalSafety.apk	1.0				0					android
+com.google.android.overlay.gmsconfig.searchgo		product	/product/overlay/GmsConfigOverlaySearchGo.apk	1.0				0					android
+com.google.android.overlay.modules.documentsui		product	/product/overlay/GoogleDocumentsUIOverlay.apk	1.0				0					com.google.android.go.documentsui
+com.google.android.overlay.modules.ext.services		product	/product/overlay/GoogleExtServicesConfigOverlay.apk	1.0				0					android
+com.google.android.overlay.modules.modulemetadata.forframework		product	/product/overlay/ModuleMetadataGoogleOverlay.apk	1.0				0					android
+com.google.android.overlay.modules.packageinstaller		product	/product/overlay/TranGooglePackageInstallerOverlay.apk	31.2.210916				0					com.google.android.packageinstaller
+com.google.android.overlay.modules.permissioncontroller		product	/product/overlay/TranGooglePermissionControllerOverlay.apk	31.1.210916				0					com.google.android.permissioncontroller
+com.google.android.overlay.modules.permissioncontroller.forframework		product	/product/overlay/GooglePermissionControllerFrameworkOverlay.apk	1.0				0					android
+com.google.android.packageinstaller		system_ext	/system_ext/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk	14-12909335		Y		0		1			
+com.google.android.partnersetup		data	/data/app/~~dIaevZ1p9S3hxc36pDkpiQ==/com.google.android.partnersetup-SsyObsRlGNz7QwNQ2aOGhQ==/base.apk	100.874117303	Y	Y		0		2			
+com.google.android.permissioncontroller		apex	/apex/com.android.permission/priv-app/GooglePermissionController@361524160/GooglePermissionController.apk	aml_361524160		Y		0		8			
+com.google.android.printservice.recommendation		system_ext	/system_ext/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk	1.3.0				0					
+com.google.android.providers.media.module		apex	/apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@341411070/MediaProviderGoogle.apk	14-11346132		Y		0		1		51584	
+com.google.android.safetycenter.resources		apex	/apex/com.android.permission/priv-app/GoogleSafetyCenterResources@361524160/GoogleSafetyCenterResources.apk	33 system image		Y		0					
+com.google.android.sdksandbox		apex	/apex/com.android.adservices/app/SdkSandboxGoogle@361153320/SdkSandboxGoogle.apk	T-initial				0					
+com.google.android.setupwizard		system_ext	/system_ext/priv-app/SetupWizard/SetupWizard.apk	234.609610635		Y		0		1			
+com.google.android.tts		data	/data/app/~~ZRpiF1VYLL-n5VzsmSZQLw==/com.google.android.tts-3wALWWUHLnrLWTgcq-nVFg==/base.apk	googletts.google-speech-apk_20260414.00_p1.907014995	Y			0		1			
+com.google.android.uwb.resources		apex	/apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@341310300/ServiceUwbResourcesGoogle.apk	T-initial		Y		0					
+com.google.android.videos		data	/data/app/~~DEL_sPzyDZ8zKGkejr3Fpg==/com.google.android.videos-wEec9obGQCbdvAhkcIYoeA==/base.apk	4.39.4323.905973084.8-release	Y			0	Y	2			
+com.google.android.webview		data	/data/app/~~ksMFnlkwrJoFpRSiKMYQZg==/com.google.android.webview-lwmafLVYYc9rA4W4VKS33w==/base.apk	148.0.7778.120	Y			0					
+com.google.android.wifi.dialog		apex	/apex/com.android.wifi/app/WifiDialogGoogle@341410080/WifiDialogGoogle.apk	14-11280879				0					
+com.google.android.wifi.resources		apex	/apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@341410080/ServiceWifiResourcesGoogle.apk	R-initial		Y		0					
+com.google.android.youtube		data	/data/app/~~esQVATnIBIqmhZlJdZ6Cuw==/com.google.android.youtube-vy6MxMVEVk45CNww3DtuDw==/base.apk	21.19.286	Y			0	Y	3			
+com.google.mainline.go.primary		data	/data/app/~~Hc9FEOAr6CyL0F1u9MMdHw==/com.google.mainline.go.primary-o_ZfWZZC1smxmP3nP_d1qA==/base.apk	2026-03-01T+	Y	Y		0					
+com.google.mainline.go.telemetry		data	/data/app/~~D1J6FS6esIr9-I1x0knv-Q==/com.google.mainline.go.telemetry-1mxT-n-uKDbiE9cmuph6rw==/base.apk	2026-02-01T+	Y			0					
+com.hoffnung	TPMS	system_ext	/system_ext/app/Hoffnung/Hoffnung.apk	6.0.2.89				0		1		71668	
+com.idea.questionnaire	Feedback	system_ext	/system_ext/app/OS_questionnaire/OS_questionnaire.apk	V3.1.12.45				0					
+com.itel		product	/product/app/ItelLauncher_res/ItelLauncher_res.apk	14				0					
+com.mediatek.batterywarning		system_ext	/system_ext/app/BatteryWarning2/BatteryWarning2.apk	14				0		1			
+com.mediatek.schpwronoff	Scheduled Power On/Off and Restart	system_ext	/system_ext/priv-app/TranSchedulePowerOnOff/TranSchedulePowerOnOff.apk	12.1.0.113		Y		0		1			
+com.reallytek.wg	UnifiedMidTest	system	/system/app/UnifiedMidTest/UnifiedMidTest.apk	U.U-1.0				0		1			
+com.scorpio.securitycom	SecurityPlugin	product	/product/priv-app/SecurityCom/SecurityCom.apk	1.0.3.030		Y		0		1	Y		
+com.sh.smart.caller	Phone	system_ext	/system_ext/priv-app/SmartCaller/SmartCaller.apk	V5.5.0.207		Y		0	Y	2			
+com.sprd.android.networkstack.overlay	UnisocNetworkStackOverlayGsi	product	/product/overlay/UnisocNetworkStackOverlayGsi.apk	14				0					
+com.sprd.cameracalibration	CameraCalibration	system_ext	/system_ext/app/CameraCalibration/CameraCalibration.apk	1.0				0					
+com.sprd.camta	CamTA	system_ext	/system_ext/app/CamTa/CamTa.apk	1.0_20231012				0					
+com.sprd.engineermode		vendor	/vendor/app/EngineerMode/EngineerMode.apk	2.0				0		1			
+com.sprd.flashcontrol		system	/system/app/FlashControlService/FlashControlService.apk	14				0					
+com.sprd.linkturbo		system_ext	/system_ext/app/LinkTurbo/LinkTurbo.apk	14				0		1			
+com.sprd.logmanager		vendor	/vendor/app/LogManager/LogManager.apk	2.0				0		1			
+com.sprd.omacp	OtaOmaHandler	system_ext	/system_ext/priv-app/Omacp/Omacp.apk	1.0		Y		0		1			
+com.sprd.providers.photos	Photos Types Storage	system_ext	/system_ext/app/USCPhotosProvider/USCPhotosProvider.apk	14		Y		0					
+com.sprd.uasetting		vendor	/vendor/app/UASetting/UASetting.apk	1.0				0					
+com.sprd.validationtools	ValidationTools	system_ext	/system_ext/app/ValidationTools/ValidationTools.apk	1.0				0		1			
+com.spreadtrum.ims		system_ext	/system_ext/priv-app/ims/ims.apk	14		Y		0				44560	
+com.spreadtrum.proxy.nfwlocation		vendor	/vendor/app/ProxyNFwLocation/ProxyNFwLocation.apk	13				0					
+com.spreadtrum.sgps		vendor	/vendor/app/SGPS/SGPS.apk	1.0				0					
+com.talpa.hibrowser	Hola	data	/data/app/~~Ppl-1hI8a1d1oDKl4nOd2g==/com.talpa.hibrowser-Mn2yByTpEdgrBsjn5bD08A==/base.apk	v3.00.12.02	Y			0	Y				
+com.tencent.soter.soterserver	soter_server	system_ext	/system_ext/app/SoterService/SoterService.apk	2.6.0				0					
+com.theme.icondefaultshape		product	/product/overlay/IconDefaultShape.apk	1.0				0					android
+com.transsion		system	/system/framework/transsion-res.apk	14		Y		0					
+com.transsion.agingfunction	AgingFunction	system	/system/app/AgingFunction/AgingFunction.apk	14				0		1			
+com.transsion.aichargeprovider		product	/product/app/AIChargeProvider/AIChargeProvider.apk	14				0					
+com.transsion.autotest.factory	Factory	system	/system/app/Factory/Factory.apk	1.8.0(240125_1902)				0		1			
+com.transsion.batterylab	Battery lab	system_ext	/system_ext/priv-app/BatteryLab/BatteryLab.apk	3.1.2.075		Y		0		1		64232	
+com.transsion.camera	Camera	system_ext	/system_ext/app/TranssionCamera/TranssionCamera.apk	12.0.01.001				0	Y			66160	
+com.transsion.carlcare	Carlcare	data	/data/app/~~lzrBsaRPbiCL1tkcakiiOA==/com.transsion.carlcare-X9QRhWXnitIneAFoQjaQEw==/base.apk	V6.6.3	Y	Y		0	Y				
+com.transsion.chromecustomization	Chrome Assistant	product	/product/app/ChromeAssistant/ChromeAssistant.apk	3.2				0					
+com.transsion.deskclock	Clock	system_ext	/system_ext/app/TranssionDeskClock/TranssionDeskClock.apk	8.6.8.031				0	Y	1			
+com.transsion.dynamicbar	Dynamic Bar	system_ext	/system_ext/app/TranDynamicBar/TranDynamicBar.apk	2.0.0.083				0					
+com.transsion.faceid	Face Unlock	system_ext	/system_ext/app/FaceID/FaceID.apk	4.3.0.114				0					
+com.transsion.fmradio	WOW FM	system_ext	/system_ext/app/TranssionFMRadio/TranssionFMRadio.apk	3.0.0.302				0					
+com.transsion.hamal	TranHamal	system	/system/app/TranHamal/TranHamal.apk	2.24.01.012				0					
+com.transsion.itel.launcher	itel OS Launcher	system_ext	/system_ext/app/ItelLauncher/ItelLauncher.apk	Lite_13.5.0.69				0				81984	
+com.transsion.keyguardclock	KeyguardClock	system_ext	/system_ext/app/KeyguardClock/KeyguardClock.apk	1.0.0.036				0					
+com.transsion.letswitch	Mobile Cloner	system_ext	/system_ext/app/LetsSwitch/LetsSwitch.apk	2.2.2.087				0	Y				
+com.transsion.manualguide	Manual Guide	system_ext	/system_ext/app/ManualGuideAPK/ManualGuideAPK.apk	2.0.0.004				0					
+com.transsion.microintelligence	i-Smart	system_ext	/system_ext/app/MicroIntelligence/MicroIntelligence.apk	1.4.4.381				0					
+com.transsion.nephilim	Nephilim	product	/product/priv-app/Nephilim/Nephilim.apk	1.0.22		Y		0					
+com.transsion.ossettingsext	OSSettings	system_ext	/system_ext/app/OSSettingsExt/OSSettingsExt.apk	v4.2.1.890				0					
+com.transsion.overlaysuw	OOBE	system_ext	/system_ext/app/OOBE/OOBE.apk	5.4.1.053				0					
+com.transsion.overlaysuw.resoverlay		product	/product/overlay/OOBEResOverlay/OOBEResOverlay.apk	14				0					com.transsion.overlaysuw
+com.transsion.phonemanager	PhoneMaster Services	system_ext	/system_ext/app/HiManager/HiManager.apk	3.3.1.0007				0					
+com.transsion.phonemaster	Phone Master	system_ext	/system_ext/app/PhoneMaster/PhoneMaster.apk	5.7.1.14078				0	Y		Y		
+com.transsion.plat.appupdate	App Update	data	/data/app/~~IsUgQ5QpxbTH5_R6a_5vzQ==/com.transsion.plat.appupdate-lx1hnFMxTynwsKgNZYwfLw==/base.apk	V4.8.1.108	Y	Y		0		2	Y	55256	
+com.transsion.resolver	TranResolver	system_ext	/system_ext/priv-app/TranResolver/TranResolver.apk	14.0.1.071		Y		0					
+com.transsion.screenrecorder	Screen Recorder	system_ext	/system_ext/app/TranScreenRecord/TranScreenRecord.apk	13.0.0.067				0					
+com.transsion.spl		system_ext	/system_ext/app/TranPluginApp/TranPluginApp.apk	1.0.0.1				0					
+com.transsion.spld		system_ext	/system_ext/app/TranDaemonApp/TranDaemonApp.apk	1.0.0.1				0					
+com.transsion.sru	SRU	system_ext	/system_ext/app/TranSru/TranSru.apk	2.0.3.008				0					
+com.transsion.standby	Landscape Display	system_ext	/system_ext/priv-app/TranStandby/TranStandby.apk	1.0.2		Y		0					
+com.transsion.statisticalsales	SalesStatistics	system	/system/app/SysStasl/SysStasl.apk	3.1.1.1				0		1			
+com.transsion.succ	StabilityUniCloudControl	system_ext	/system_ext/app/TranSucc/TranSucc.apk	2.1.6.004				0					
+com.transsion.systemupdate	System update	system	/system/app/SystemUpdate/SystemUpdate.apk	13.14.27				0		1			
+com.transsion.tabe	APPIOT	system_ext	/system_ext/priv-app/TranAbe/TranAbe.apk	4.1.1.0826		Y		0					
+com.transsion.teop	TEOP	product	/product/priv-app/TEOP/TEOP.apk	2.0.5		Y		0					
+com.transsion.theme.icon		product	/product/app/OSIcon/OSIcon.apk	1.0				0					
+com.transsion.thub.res		system	/system/framework/thub-res.apk	14		Y		0					
+com.transsion.thub.res.auto_generated_rro_product__		product	/product/overlay/thub-res__auto_generated_rro_product.apk	1.0				0					com.transsion.thub.res
+com.transsion.trancare	Trancare	system_ext	/system_ext/priv-app/Trancare/Trancare.apk	24.01.12.1323		Y		0				55152	
+com.transsion.tranengine	TranEngine	system	/system/app/TranEngine/TranEngine.apk	33.1.1.154				0		1			
+com.transsion.tranfacmode	TranfacMode	system	/system/app/TranfacMode/TranfacMode.apk	34.1.0.016				0		1			
+com.transsion.uxdetector	Uxdetector	system_ext	/system_ext/app/Uxdetector/Uxdetector.apk	1.1.0.9				0		1		61676	
+com.transsnet.store	Palm Store	product	/product/priv-app/PalmStore/PalmStore.apk	9.2.7.100		Y		0	Y	1	Y	66376	
+com.unisoc	unisoc system	system_ext	/system_ext/framework/unisoc-res.apk	14		Y		0					
+com.unisoc.android.go.networkstack.overlay	UnisocNetworkStackOverlayGo	product	/product/overlay/UnisocNetworkStackOverlayGo.apk	14				0					com.google.android.go.networkstack
+com.unisoc.android.networkstack.overlay	UnisocNetworkStackOverlay	product	/product/overlay/UnisocNetworkStackOverlay.apk	14				0					
+com.unisoc.color_display.overlay		vendor	/vendor/overlay/unisoc_res_overlay_colordisplay.apk	13				0					com.unisoc
+com.unisoc.networksliceserver	NetworkSliceAgent	system_ext	/system_ext/priv-app/NetworkSliceAgent/NetworkSliceAgent.apk	14		Y		0		1			
+com.unisoc.phone		system_ext	/system_ext/priv-app/UniTelephony/UniTelephony.apk	14		Y		0					
+com.unisoc.power_sharkl3.overlay		vendor	/vendor/overlay/unisoc_res_overlay_power_sharkl3.apk	13				0					com.unisoc
+com.unisoc.silent.reboot	ROR	system_ext	/system_ext/priv-app/UniSilentReboot/UniSilentReboot.apk	14		Y		0		1			
+com.unisoc.tui	tuiAuxi_server	system_ext	/system_ext/app/TuiAuxiService/TuiAuxiService.apk	1.1.0				0					
+com.unisoc.wifi		system_ext	/system_ext/priv-app/UniWifi/UniWifi.apk	14		Y		0		1			
+org.ifaa.aidl.manager	ifaa_manager_service	system_ext	/system_ext/app/IfaaManagerService/IfaaManagerService.apk	2.6.0				0					
+tech.palm.id	itel ID	system_ext	/system_ext/app/PalmId/PalmId.apk	2.1.0.90				0					

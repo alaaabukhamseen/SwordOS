@@ -1,0 +1,10 @@
+# Tier 1: recommended. The function is clear, and Google/AOSP equivalents stay installed.
+# Format: package  # label | evidence | effect when disabled
+com.transsnet.store                       # Palm Store | app store; 98 MB RSS idle; INSTALL_PACKAGES, boot receiver | Play Store remains
+com.transsion.plat.appupdate              # App Update | 2 processes, 160 MB RSS idle; INSTALL/DELETE_PACKAGES | itel apps stop self-updating via this channel; system OTA (com.transsion.systemupdate) unaffected
+com.idea.questionnaire                    # Feedback | survey app; 92 MB PSS seen 2026-12-12; READ_CONTACTS, CAMERA, boot receiver | no itel surveys
+com.facebook.appmanager                   # Meta App Manager | Meta preload updater; boot receiver | Facebook Lite still updates from Play
+com.facebook.services                     # Meta Services | Meta preload service; boot receiver | as above
+com.facebook.system                       # Meta App Installer | INSTALL/DELETE_PACKAGES, boot receiver | as above
+com.talpa.hibrowser                       # Hola browser | 2nd browser; Chrome is default | Hola gone
+android.autoinstalls.config.transsion.device  # PlayAutoInstall | setup-time list of promoted apps | none after setup

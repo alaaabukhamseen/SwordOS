@@ -1,0 +1,10 @@
+# Tier 2: resident itel services. Exact function is undocumented; disable ONE AT A TIME and test.
+com.hoffnung                              # TPMS | 2 processes, 138 MB RSS idle; DELETE_PACKAGES, usage stats, location, WRITE_SECURE_SETTINGS | assumed itel push/marketing service; possible loss of itel push messages
+com.transsion.statisticalsales            # SalesStatistics | 69 MB RSS idle; boot receiver | sales/activation reporting; check warranty status in Carlcare first
+com.transsion.trancare                    # Trancare | 73 MB RSS idle; usage stats, phone state | assumed telemetry/diagnostics
+com.transsion.uxdetector                  # Uxdetector | 53 MB RSS idle; QUERY_ALL_PACKAGES | assumed UX telemetry
+com.transsion.batterylab                  # Battery lab | 54 MB RSS idle; location, internet | may affect itel battery-saving features; measure battery
+com.transsion.dynamicbar                  # Dynamic Bar | 96 MB PSS seen 2026-12-12 | the "dynamic island"-style bar disappears
+com.transsion.phonemaster                 # Phone Master | cleaner/booster app; usage stats | Settings shortcuts into Phone Master may stop working
+com.transsion.phonemanager                # PhoneMaster Services | companion of Phone Master | as above
+com.transsion.carlcare                    # Carlcare | service-centre app | no Carlcare app (warranty lookup is also on the website)

@@ -1,0 +1,18 @@
+# Tier 3: user-facing apps. Not running at idle, so little RAM gain. Purely your choice.
+# Everything is commented out: remove the leading "#" on lines you want.
+#com.google.android.apps.tachyon          # Google Meet
+#com.google.android.videos                # Google TV / Play Movies
+#com.google.android.apps.youtube.music    # YouTube Music
+#com.google.android.apps.docs             # Google Drive
+#com.google.android.apps.maps             # Google Maps
+#com.google.android.youtube               # YouTube
+#com.google.android.gm                    # Gmail
+#com.google.android.calendar              # Google Calendar
+#com.google.android.apps.assistant        # Assistant Go
+#com.transsion.letswitch                  # Mobile Cloner
+#com.transsion.fmradio                    # WOW FM radio
+#com.transsion.screenrecorder             # Screen Recorder
+#com.transsion.faceid                     # Face Unlock
+#tech.palm.id                             # itel ID account
+#com.transsion.manualguide                # Manual Guide
+#com.transsion.standby                    # Landscape Display
