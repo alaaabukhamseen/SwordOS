@@ -17,6 +17,8 @@ mkdir -p "$OUTDIR"
 log() { echo "[build] $*"; }
 dfs() { "$DFS" -w -R "$1" "$IMG" >/dev/null 2>"$T/dfs.err" || { cat "$T/dfs.err"; exit 1; }; }
 dfs_ro() { "$DFS" -R "$1" "$IMG" 2>/dev/null; }
+# exists PATH -> 0 if the path exists in the image (no `| grep -q` under pipefail)
+exists() { local o; o="$(dfs_ro "stat $1")"; [[ "$o" == *"Inode:"* ]]; }
 
 log "verifying base"
 echo "$BASE_SHA  $BASE" | sha256sum -c --quiet -
@@ -38,7 +40,7 @@ rm_tree() {   # $1 = absolute path inside image
   dfs "rmdir $p"
 }
 grep -vE '^\s*(#|$)' "$ROOT/android/gsi/remove.txt" | awk '{print $1}' | while read -r path; do
-  if dfs_ro "stat $path" | grep -q "Inode:"; then log "remove $path"; rm_tree "$path"; else log "skip (absent) $path"; fi
+  if exists "$path"; then log "remove $path"; rm_tree "$path"; else log "skip (absent) $path"; fi
 done
 
 # ---- add files with Android ownership/mode/SELinux label -------------------
@@ -57,6 +59,24 @@ LAUNCHER="$ROOT/builds/launcher/SwordLauncher.apk"
 log "add SwordLauncher"
 add_dir /system/product/app/SwordLauncher
 add_file "$LAUNCHER" /system/product/app/SwordLauncher/SwordLauncher.apk 0100644
+
+# ---- Linux layer: Termux (F-Droid build, GPG-verified) + SwordOS setup ----
+TERMUX="$ROOT/linux/prebuilt/com.termux_1002.apk"
+TERMUX_SHA=e6265a57eb5ca363808488e3b01955958bed93bc0c8a0d281849b363b11027ec
+echo "$TERMUX_SHA  $TERMUX" | sha256sum -c --quiet -
+log "add Termux 0.118.3 (system app, armeabi-v7a libs in lib/arm)"
+add_dir /system/product/app/Termux
+add_file "$TERMUX" /system/product/app/Termux/Termux.apk 0100644
+add_dir /system/product/app/Termux/lib
+add_dir /system/product/app/Termux/lib/arm
+mkdir -p "$T/termuxlib"
+unzip -q -j -o "$TERMUX" 'lib/armeabi-v7a/*.so' -d "$T/termuxlib"
+for so in "$T"/termuxlib/*.so; do
+  add_file "$so" "/system/product/app/Termux/lib/arm/$(basename "$so")" 0100644
+done
+log "add SwordOS Linux setup script"
+exists /system/product/etc/swordos || add_dir /system/product/etc/swordos
+add_file "$ROOT/linux/swordos-linux.sh" /system/product/etc/swordos/swordos-linux.sh 0100644
 
 log "append SwordOS properties"
 dfs_ro "cat /system/product/etc/build.prop" > "$T/build.prop"

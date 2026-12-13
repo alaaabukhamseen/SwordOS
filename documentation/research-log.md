@@ -133,3 +133,19 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 - **[V]** Runs with no crashes (crash buffer empty). Process-cold start: 659–913 ms (3 runs).
 - **[V]** Memory in the foreground once settled: about 33–40 MB PSS (native heap 18 MB, mostly icon bitmaps; Java heap 4 MB). Startup peak was 132 MB. For reference, the itel launcher showed 149 MB PSS, 115 MB of it swapped out while in the background, so this is not a like-for-like comparison. To be measured with `run_baseline.sh` once SwordOS is set as home.
 - **[V] 0.1.1 fix:** white labels were unreadable on a light wallpaper. Added a dark tint to the glass and a static text shadow, which adds no per-frame cost.
+
+## 2026-12-13 — SwordOS 0.2.0: Linux layer
+
+- **[V] Memory props.**
+  - `dalvik.vm.heap*` are set by vendor `/vendor/etc/init/init.md.rc` (by DDR size), so they survive a GSI.
+  - `ro.config.low_ram` and `ro.lmk.*` come from the stock system image and **will not** carry over. Stock values are saved in `android/props/stock-memory-props.txt`. They'll be applied only after testing on the device, because Go mode on a full AOSP image changes behaviour.
+- **[V] Termux:**
+  - Version 0.118.3 is the stable release and supports armeabi-v7a.
+  - The GitHub builds are signed with a public test key, so they're rejected.
+  - **The F-Droid build is used instead,** with its GPG signature verified (good signature, F-Droid key `37D2…2E89`).
+  - proot-distro v5.11.0 (Dec 2026) maps armv7l to `arm`.
+- **[V] Image `swordos-system-0.2.0.img`** (1.60 GB, fsck clean, SHA-256 `68172a54…480f`), verified inside:
+  - Termux is in `/system/product/app/Termux`, byte-identical to the verified APK, with its armeabi-v7a libs in `lib/arm/`.
+  - `/system/product/etc/swordos/swordos-linux.sh` is present.
+  - Everything is labelled `system_file`, root-owned, mode 0644.
+- Untested on the device (blocked by the bootloader).

@@ -1,6 +1,6 @@
 # SwordOS product properties (appended to /system/product/etc/build.prop).
 # Kept deliberately small for v0.1: tuning props are added only after they
 # are measured on the device (see benchmarks/).
-ro.swordos.version=0.1.0
+ro.swordos.version=0.2.0
 ro.swordos.base=treble_a64_bvS-15.0.0_r26
 ro.swordos.device=itel-A669L
