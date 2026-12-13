@@ -192,3 +192,35 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
   - The fast-scroll bar shows.
   - No crashes; PSS 28.7 MB.
 - **Built but not yet exercised on the device:** column/icon-size changes, hide/unhide, backup/restore, Arabic UI.
+
+## 2026-12-13 — Launcher 0.4.0 (batch 2)
+
+- **Model v2:** pages (max 5), folder colour, widget ids. v1 layouts migrate automatically ([V] your layout survived).
+- **Added:**
+  - View drag-and-drop: reorder, app-on-app makes a folder, drop onto a folder, home↔dock, drag to the screen edge flips page or creates one
+  - pages with dots and horizontal swipe
+  - folder colours
+  - icon packs (ADW/Nova `appfilter.xml`)
+  - notification dots (NotificationListenerService)
+  - AppWidgetHost widgets on page 1 (max 3)
+  - gestures: double-tap and two-finger up/down → flashlight, camera, search, notifications, quick settings, SwordOS settings
+  - drawer category chips (ApplicationInfo.category)
+  - universal search: BigDecimal calculator, 20 Settings pages with EN/AR keywords, contacts with runtime permission
+  - app shortcuts in long-press menus (LauncherApps.getShortcuts, only when SwordOS is the default home)
+- **[V] On the phone:**
+  - drag reorder works
+  - Chrome dropped from the dock onto Settings made "Folder", and Chrome left the dock
+  - folder colour works (mint)
+  - the empty-space menu works
+  - Add page now works (bug found and fixed: refreshHome was deleting the new empty page)
+  - page dots show
+  - category chip "Games" filters to 4 apps
+  - `12*3+4` gives "= 40"; "wifi" finds the Wi-Fi settings page
+  - double-tap opens search with the keyboard
+  - no crashes
+- **PSS 51 MB** with the settings screen open in the same process (was 29 MB). To be checked in a clean benchmark.
+- **Still needs one of your actions:**
+  - widgets: the system Allow dialog
+  - badges: Notification access
+  - shortcuts: SwordOS set as the default home
+  - icon packs: install a pack

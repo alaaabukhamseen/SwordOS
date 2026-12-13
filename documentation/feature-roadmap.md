@@ -23,17 +23,17 @@
 ## Batch 2: home screen power features (Now)
 | # | Feature | Status |
 |---|---|---|
-| 1 | Drag and drop | ☐ |
-| 2 | Multiple home pages | ☐ |
-| 4 | Drop app on app = folder | ☐ |
-| 5 | Folder colours and icons | ☐ |
-| 8 | Icon packs | ☐ |
-| 9 | Notification badges | ☐ |
-| 10 | Widgets | ☐ |
-| 13 | Gesture shortcuts | ☐ |
-| 14 | Drawer categories | ☐ |
-| 17 | Universal search (contacts, settings, calculator) | ☐ |
-| 21 | App shortcuts on long-press | ☐ |
+| 1 | Drag and drop | ☑ |
+| 2 | Multiple home pages | ☑ |
+| 4 | Drop app on app = folder | ☑ |
+| 5 | Folder colours and icons | ☑ (colours) |
+| 8 | Icon packs | ◐ built; no icon pack installed to test |
+| 9 | Notification badges | ◐ built; needs Notification access to test |
+| 10 | Widgets | ◐ built; needs your Allow tap to test |
+| 13 | Gesture shortcuts | ☑ (double-tap verified) |
+| 14 | Drawer categories | ☑ |
+| 17 | Universal search (contacts, settings, calculator) | ☑ calculator + settings; contacts need permission |
+| 21 | App shortcuts on long-press | ◐ built; needs SwordOS as default home |
 
 ## Batch 3: productivity, wellbeing, tools (Now)
 | # | Feature | Status |
