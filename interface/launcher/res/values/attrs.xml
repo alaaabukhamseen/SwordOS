@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="swordText" format="color" />
+    <attr name="swordTextSecondary" format="color" />
+    <attr name="swordShadow" format="color" />
+    <attr name="swordGlassTop" format="color" />
+    <attr name="swordGlassBottom" format="color" />
+    <attr name="swordGlassStroke" format="color" />
+    <attr name="swordDrawerTop" format="color" />
+    <attr name="swordDrawerBottom" format="color" />
+    <attr name="swordPanelTop" format="color" />
+    <attr name="swordPanelBottom" format="color" />
+</resources>

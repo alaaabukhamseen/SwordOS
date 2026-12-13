@@ -78,12 +78,14 @@ public final class HomeActivity extends Activity {
 
     private Apps apps;
     private HomeStore store;
+    private Prefs prefs;
+    private int seenGen, iconPx;
     private TileAdapter homeAdapter, allAdapter;
 
     private View homeLayer, drawer, recentSection;
-    private TextView clock, date, homeHint, recentEnable;
+    private TextView clock, date, hijri, homeHint, recentEnable, mostTitle;
     private GridView homeGrid, allGrid;
-    private LinearLayout dock, recentRow;
+    private LinearLayout dock, recentRow, mostRow;
     private EditText search;
     private DateFormat timeFmt;
     private final SimpleDateFormat dateFmt = new SimpleDateFormat("EEEE, d MMMM", Locale.getDefault());
@@ -107,8 +109,12 @@ public final class HomeActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle state) {
+        prefs = new Prefs(this);
+        setTheme(prefs.isLight(this) ? R.style.Theme_Sword_Light : R.style.Theme_Sword);
         super.onCreate(state);
         setContentView(R.layout.activity_home);
+        seenGen = prefs.generation();
+        iconPx = dp(prefs.iconDp());
         apps = new Apps(this, worker, main);
         store = HomeStore.load(this);
 
@@ -116,21 +122,29 @@ public final class HomeActivity extends Activity {
         drawer = findViewById(R.id.drawer);
         clock = findViewById(R.id.clock);
         date = findViewById(R.id.date);
+        hijri = findViewById(R.id.hijri);
         homeGrid = findViewById(R.id.home_grid);
         homeHint = findViewById(R.id.home_hint);
         dock = findViewById(R.id.dock);
         search = findViewById(R.id.search);
-        recentSection = findViewById(R.id.recent_section);
+        recentSection = findViewById(R.id.usage_sections);
+        mostTitle = findViewById(R.id.most_title);
+        mostRow = findViewById(R.id.most_row);
         recentRow = findViewById(R.id.recent_row);
         recentEnable = findViewById(R.id.recent_enable);
         allGrid = findViewById(R.id.all_grid);
         timeFmt = android.text.format.DateFormat.getTimeFormat(this);
 
         LayoutInflater inf = getLayoutInflater();
-        homeAdapter = new TileAdapter(inf, apps);
-        allAdapter = new TileAdapter(inf, apps);
+        homeAdapter = new TileAdapter(inf, apps, iconPx);
+        allAdapter = new TileAdapter(inf, apps, iconPx);
+        homeGrid.setNumColumns(prefs.columns());
+        allGrid.setNumColumns(prefs.columns());
         homeGrid.setAdapter(homeAdapter);
         allGrid.setAdapter(allAdapter);
+        applyAccent();
+        findViewById(R.id.btn_settings).setOnClickListener(v -> openSettings());
+        findViewById(R.id.btn_linux).setOnClickListener(v -> openLinux());
 
         homeGrid.setOnItemClickListener((p, v, pos, id) -> {
             Object it = homeAdapter.getItem(pos);
@@ -174,6 +188,9 @@ public final class HomeActivity extends Activity {
                 float dy = e2.getY() - e1.getY();
                 if (Math.abs(dy) < Math.abs(e2.getX() - e1.getX())) return false;
                 if (!drawerOpen && dy < -dp(80) && vy < -600) { openDrawer(); return true; }
+                if (!drawerOpen && dy > dp(80) && vy > 600 && prefs.swipeDown() == Prefs.SWIPE_NOTIFICATIONS) {
+                    expandNotifications(); return true;
+                }
                 if (drawerOpen && dy > dp(80) && vy > 600 && !allGrid.canScrollVertically(-1)) {
                     closeDrawer(); return true;
                 }
@@ -204,6 +221,7 @@ public final class HomeActivity extends Activity {
         f.addAction(Intent.ACTION_TIME_CHANGED);
         f.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         registerReceiver(timeReceiver, f);
+        if (prefs.generation() != seenGen) { recreate(); return; }
         updateClock();
         if (drawerOpen) refreshRecent();
     }
@@ -245,7 +263,7 @@ public final class HomeActivity extends Activity {
     // ------------------------------------------------------------------ data
 
     private void reload() {
-        apps.reload(() -> {
+        apps.reload(prefs, () -> {
             if (!store.initialized) seedDefaults();
             refreshHome();
             refreshAllApps();
@@ -299,7 +317,7 @@ public final class HomeActivity extends Activity {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             lp.gravity = Gravity.CENTER_VERTICAL;
             v.setLayoutParams(lp);
-            TileAdapter.bind(v, a, apps);
+            TileAdapter.bind(v, a, apps, iconPx);
             v.setOnClickListener(x -> launch(a));
             v.setOnLongClickListener(x -> { dockMenu(x, a); return true; });
             dock.addView(v);
@@ -310,10 +328,10 @@ public final class HomeActivity extends Activity {
     private void refreshAllApps() {
         String q = search.getText().toString().trim().toLowerCase(Locale.ROOT);
         if (q.isEmpty()) {
-            allAdapter.set(apps.all());
+            allAdapter.set(apps.visible());
         } else {
             List<Apps.App> prefix = new ArrayList<>(), contains = new ArrayList<>();
-            for (Apps.App a : apps.all()) {
+            for (Apps.App a : apps.visible()) {
                 if (a.search.startsWith(q)) prefix.add(a);
                 else if (a.search.contains(q)) contains.add(a);
             }
@@ -348,10 +366,25 @@ public final class HomeActivity extends Activity {
             List<Apps.App> recent = new ArrayList<>();
             for (String p : pkgs) {
                 Apps.App a = apps.byPackage(p);
-                if (a != null && !isHomeApp(p)) recent.add(a);
+                if (a != null && !a.hidden && !isHomeApp(p)) recent.add(a);
                 if (recent.size() == RECENT_COUNT) break;
             }
-            main.post(() -> showRecent(recent));
+            List<Apps.App> most = new ArrayList<>();
+            if (usage) {
+                UsageStatsManager usm = getSystemService(UsageStatsManager.class);
+                long now = System.currentTimeMillis();
+                java.util.Map<String, UsageStats> agg = usm.queryAndAggregateUsageStats(now - 7L * 24 * 3600 * 1000, now);
+                List<UsageStats> byTime = new ArrayList<>(agg.values());
+                byTime.sort((x, y) -> Long.compare(y.getTotalTimeInForeground(), x.getTotalTimeInForeground()));
+                for (UsageStats s : byTime) {
+                    Apps.App a = apps.byPackage(s.getPackageName());
+                    if (a == null || a.hidden || isHomeApp(a.pkg) || recent.contains(a)) continue;
+                    most.add(a);
+                    if (most.size() == RECENT_COUNT) break;
+                }
+            }
+            main.post(() -> { showRow(recentRow, recent); showRow(mostRow, most);
+                mostTitle.setVisibility(most.isEmpty() ? View.GONE : View.VISIBLE); });
         });
     }
 
@@ -360,24 +393,24 @@ public final class HomeActivity extends Activity {
                 || pkg.equals(getPackageName());
     }
 
-    private void showRecent(List<Apps.App> recent) {
-        recentRow.removeAllViews();
+    private void showRow(LinearLayout row, List<Apps.App> recent) {
+        row.removeAllViews();
         LayoutInflater inf = getLayoutInflater();
         for (Apps.App a : recent) {
-            View v = inf.inflate(R.layout.item_app, recentRow, false);
+            View v = inf.inflate(R.layout.item_app, row, false);
             v.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TileAdapter.bind(v, a, apps);
+            TileAdapter.bind(v, a, apps, iconPx);
             v.setOnClickListener(x -> launch(a));
             v.setOnLongClickListener(x -> { drawerMenu(x, a); return true; });
-            recentRow.addView(v);
+            row.addView(v);
         }
         // Keep cells the same width as the All-apps grid when fewer than 4.
         for (int i = recent.size(); i < RECENT_COUNT; i++) {
             View spacer = new View(this);
             spacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
-            recentRow.addView(spacer);
+            row.addView(spacer);
         }
-        recentRow.setVisibility(recent.isEmpty() ? View.GONE : View.VISIBLE);
+        row.setVisibility(recent.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     // ------------------------------------------------------------------ drawer
@@ -411,16 +444,21 @@ public final class HomeActivity extends Activity {
     private void drawerMenu(View anchor, Apps.App a) {
         PopupMenu m = new PopupMenu(this, anchor);
         boolean onHome = store.onHome(a.key);
-        if (!onHome) m.getMenu().add(0, 1, 0, "Add to home");
-        if (!store.dock.contains(a.key)) m.getMenu().add(0, 2, 0, "Add to dock");
-        m.getMenu().add(0, 3, 0, "Add to folder…");
-        m.getMenu().add(0, 9, 0, "App info");
+        if (!onHome) m.getMenu().add(0, 1, 0, R.string.m_add_home);
+        if (!store.dock.contains(a.key)) m.getMenu().add(0, 2, 0, R.string.m_add_dock);
+        m.getMenu().add(0, 3, 0, R.string.m_add_folder);
+        m.getMenu().add(0, 10, 0, R.string.m_rename);
+        m.getMenu().add(0, 11, 0, R.string.m_hide);
+        m.getMenu().add(0, 9, 0, R.string.m_app_info);
         m.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case 1: addToHome(a.key); break;
                 case 2: addToDock(a.key); break;
                 case 3: chooseFolder(a.key); break;
                 case 9: appInfo(a); break;
+                case 10: renameApp(a); break;
+                case 11: prefs.setHidden(a.key, true); seenGen = prefs.generation();
+                         toast(getString(R.string.t_hidden, a.label)); reload(); break;
             }
             return true;
         });
@@ -430,12 +468,12 @@ public final class HomeActivity extends Activity {
     private void homeMenu(View anchor, Object item) {
         PopupMenu m = new PopupMenu(this, anchor);
         int idx = store.home.indexOf(item instanceof Apps.App ? ((Apps.App) item).key : item);
-        if (idx > 0) m.getMenu().add(0, 5, 0, "Move left");
-        if (idx >= 0 && idx < store.home.size() - 1) m.getMenu().add(0, 6, 0, "Move right");
+        if (idx > 0) m.getMenu().add(0, 5, 0, R.string.m_move_left);
+        if (idx >= 0 && idx < store.home.size() - 1) m.getMenu().add(0, 6, 0, R.string.m_move_right);
         if (item instanceof HomeStore.Folder) {
             HomeStore.Folder f = (HomeStore.Folder) item;
-            m.getMenu().add(0, 7, 0, "Rename folder");
-            m.getMenu().add(0, 8, 0, "Ungroup folder");
+            m.getMenu().add(0, 7, 0, R.string.m_rename_folder);
+            m.getMenu().add(0, 8, 0, R.string.m_ungroup);
             m.setOnMenuItemClickListener(mi -> {
                 switch (mi.getItemId()) {
                     case 5: move(idx, -1); break;
@@ -447,10 +485,11 @@ public final class HomeActivity extends Activity {
             });
         } else {
             Apps.App a = (Apps.App) item;
-            m.getMenu().add(0, 3, 0, "Add to folder…");
-            if (!store.dock.contains(a.key)) m.getMenu().add(0, 2, 0, "Add to dock");
-            m.getMenu().add(0, 4, 0, "Remove from home");
-            m.getMenu().add(0, 9, 0, "App info");
+            m.getMenu().add(0, 3, 0, R.string.m_add_folder);
+            if (!store.dock.contains(a.key)) m.getMenu().add(0, 2, 0, R.string.m_add_dock);
+            m.getMenu().add(0, 4, 0, R.string.m_remove_home);
+            m.getMenu().add(0, 10, 0, R.string.m_rename);
+            m.getMenu().add(0, 9, 0, R.string.m_app_info);
             m.setOnMenuItemClickListener(mi -> {
                 switch (mi.getItemId()) {
                     case 2: addToDock(a.key); break;
@@ -459,6 +498,7 @@ public final class HomeActivity extends Activity {
                     case 5: move(idx, -1); break;
                     case 6: move(idx, +1); break;
                     case 9: appInfo(a); break;
+                    case 10: renameApp(a); break;
                 }
                 return true;
             });
@@ -469,10 +509,10 @@ public final class HomeActivity extends Activity {
     private void dockMenu(View anchor, Apps.App a) {
         PopupMenu m = new PopupMenu(this, anchor);
         int idx = store.dock.indexOf(a.key);
-        if (idx > 0) m.getMenu().add(0, 5, 0, "Move left");
-        if (idx < store.dock.size() - 1) m.getMenu().add(0, 6, 0, "Move right");
-        m.getMenu().add(0, 4, 0, "Remove from dock");
-        m.getMenu().add(0, 9, 0, "App info");
+        if (idx > 0) m.getMenu().add(0, 5, 0, R.string.m_move_left);
+        if (idx < store.dock.size() - 1) m.getMenu().add(0, 6, 0, R.string.m_move_right);
+        m.getMenu().add(0, 4, 0, R.string.m_remove_dock);
+        m.getMenu().add(0, 9, 0, R.string.m_app_info);
         m.setOnMenuItemClickListener(mi -> {
             switch (mi.getItemId()) {
                 case 4: store.dock.remove(a.key); commit(); break;
@@ -491,17 +531,17 @@ public final class HomeActivity extends Activity {
 
     private void addToHome(String key) {
         if (store.onHome(key)) return;
-        if (store.home.size() >= HomeStore.MAX_HOME) {
-            toast("Home screen is full — put some apps in a folder");
+        if (store.home.size() >= maxHome()) {
+            toast(getString(R.string.t_home_full));
             return;
         }
         store.home.add(key);
         commit();
-        toast("Added to home");
+        toast(getString(R.string.t_added_home));
     }
 
     private void addToDock(String key) {
-        if (store.dock.size() >= HomeStore.MAX_DOCK) { toast("Dock is full (5 apps)"); return; }
+        if (store.dock.size() >= HomeStore.MAX_DOCK) { toast(getString(R.string.t_dock_full)); return; }
         store.dock.add(key);
         commit();
     }
@@ -518,14 +558,14 @@ public final class HomeActivity extends Activity {
         String[] names = new String[folders.size() + 1];
         for (int i = 0; i < folders.size(); i++) names[i] = folders.get(i).name;
         names[folders.size()] = getString(R.string.new_folder);
-        dialog().setTitle("Add to folder").setItems(names, (d, which) -> {
+        dialog().setTitle(R.string.add_to_folder).setItems(names, (d, which) -> {
             if (which < folders.size()) putInFolder(folders.get(which), key);
             else askName(null, name -> {
                 HomeStore.Folder f = new HomeStore.Folder(name);
                 int at = store.home.indexOf(key);
                 if (at >= 0) store.home.set(at, f);
-                else if (store.home.size() < HomeStore.MAX_HOME) store.home.add(f);
-                else { toast("Home screen is full"); return; }
+                else if (store.home.size() < maxHome()) store.home.add(f);
+                else { toast(getString(R.string.t_home_full)); return; }
                 putInFolder(f, key);
             });
         }).show();
@@ -545,7 +585,7 @@ public final class HomeActivity extends Activity {
     private void ungroup(HomeStore.Folder f) {
         int at = store.home.indexOf(f);
         store.home.remove(f);
-        for (String k : f.keys) if (!store.home.contains(k) && store.home.size() < HomeStore.MAX_HOME)
+        for (String k : f.keys) if (!store.home.contains(k) && store.home.size() < maxHome())
             store.home.add(Math.min(at++, store.home.size()), k);
         commit();
     }
@@ -559,7 +599,7 @@ public final class HomeActivity extends Activity {
         if (initial != null) { input.setText(initial); input.selectAll(); }
         int pad = dp(20);
         input.setPadding(pad, pad / 2, pad, pad / 2);
-        AlertDialog d = dialog().setTitle(initial == null ? "New folder" : "Rename folder")
+        AlertDialog d = dialog().setTitle(initial == null ? R.string.new_folder_title : R.string.m_rename_folder)
                 .setView(input)
                 .setPositiveButton(android.R.string.ok, (x, w) -> {
                     String name = input.getText().toString().trim();
@@ -579,7 +619,8 @@ public final class HomeActivity extends Activity {
         View content = getLayoutInflater().inflate(R.layout.folder_view, null);
         ((TextView) content.findViewById(R.id.folder_title)).setText(f.name);
         GridView grid = content.findViewById(R.id.folder_grid);
-        TileAdapter adapter = new TileAdapter(getLayoutInflater(), apps);
+        grid.setNumColumns(prefs.columns());
+        TileAdapter adapter = new TileAdapter(getLayoutInflater(), apps, iconPx);
         List<Apps.App> members = new ArrayList<>();
         for (String k : f.keys) { Apps.App a = apps.byKey(k); if (a != null) members.add(a); }
         adapter.set(members);
@@ -588,8 +629,8 @@ public final class HomeActivity extends Activity {
         grid.setOnItemLongClickListener((p, v, pos, id) -> {
             Apps.App a = members.get(pos);
             PopupMenu m = new PopupMenu(this, v);
-            m.getMenu().add(0, 1, 0, "Remove from folder");
-            m.getMenu().add(0, 9, 0, "App info");
+            m.getMenu().add(0, 1, 0, R.string.m_remove_folder);
+            m.getMenu().add(0, 9, 0, R.string.m_app_info);
             m.setOnMenuItemClickListener(mi -> {
                 if (mi.getItemId() == 1) {
                     f.keys.remove(a.key);
@@ -630,7 +671,7 @@ public final class HomeActivity extends Activity {
             store.recordLaunch(a.key);
             if (drawerOpen) main.postDelayed(this::closeDrawer, 300);
         } catch (RuntimeException e) {
-            toast("Can't open " + a.label);
+            toast(getString(R.string.t_cant_open, a.label));
             reload();
         }
     }
@@ -639,6 +680,55 @@ public final class HomeActivity extends Activity {
         Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", a.pkg, null));
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);
+    }
+
+    private int maxHome() { return prefs.columns() * 5; }
+
+    private void renameApp(Apps.App a) {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setText(a.label);
+        input.selectAll();
+        int pad = dp(20);
+        input.setPadding(pad, pad / 2, pad, pad / 2);
+        AlertDialog d = dialog().setTitle(R.string.m_rename).setView(input)
+                .setPositiveButton(android.R.string.ok, (x, w) -> {
+                    String name = input.getText().toString().trim();
+                    prefs.setRename(a.key, name.equals(a.original) ? null : name);
+                    seenGen = prefs.generation();
+                    reload();
+                })
+                .setNegativeButton(android.R.string.cancel, null).create();
+        Window w = d.getWindow();
+        if (w != null) w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        d.show();
+    }
+
+    private void openSettings() {
+        startActivity(new Intent(this, SettingsActivity.class));
+    }
+
+    private void openLinux() {
+        Intent i = getPackageManager().getLaunchIntentForPackage("com.termux");
+        if (i == null) { toast(getString(R.string.t_no_termux)); return; }
+        startActivity(i);
+    }
+
+    /** Pull down the notification shade (StatusBarManager, needs EXPAND_STATUS_BAR). */
+    @SuppressWarnings("JavaReflectionMemberAccess")
+    private void expandNotifications() {
+        try {
+            Object sbm = getSystemService("statusbar");
+            Class.forName("android.app.StatusBarManager").getMethod("expandNotificationsPanel").invoke(sbm);
+        } catch (Exception ignored) { }
+    }
+
+    private void applyAccent() {
+        int c = prefs.accent();
+        ((TextView) findViewById(R.id.recent_title)).setTextColor(c);
+        mostTitle.setTextColor(c);
+        ((TextView) findViewById(R.id.all_title)).setTextColor(c);
+        findViewById(R.id.grabber).getBackground().mutate().setTint(c);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -651,6 +741,14 @@ public final class HomeActivity extends Activity {
         Date now = new Date();
         clock.setText(timeFmt.format(now));
         date.setText(dateFmt.format(now));
+        if (prefs.hijri()) {
+            android.icu.util.ULocale loc = android.icu.util.ULocale.getDefault()
+                    .setKeywordValue("calendar", "islamic-umalqura");
+            hijri.setText(new android.icu.text.SimpleDateFormat("d MMMM y", loc).format(now));
+            hijri.setVisibility(View.VISIBLE);
+        } else {
+            hijri.setVisibility(View.GONE);
+        }
     }
 
     private void hideKeyboard() {

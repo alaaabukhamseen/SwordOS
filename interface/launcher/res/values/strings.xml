@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SwordOS</string>
+    <string name="settings_name">SwordOS settings</string>
+    <string name="search_hint">Search apps</string>
+    <string name="section_recent">Recent</string>
+    <string name="section_most">Most used</string>
+    <string name="section_all">All apps</string>
+    <string name="home_hint">Your home screen is empty.\nSwipe up, then long-press an app to add it here.</string>
+    <string name="swipe_hint">Swipe up for apps</string>
+    <string name="recent_enable">Tap to show recently used apps here (allow Usage access for SwordOS)</string>
+    <string name="new_folder">New folder…</string>
+    <string name="folder_name">Folder name</string>
+    <string name="linux">Linux</string>
+    <string name="settings">Settings</string>
+
+    <!-- menus -->
+    <string name="m_add_home">Add to home</string>
+    <string name="m_add_dock">Add to dock</string>
+    <string name="m_add_folder">Add to folder…</string>
+    <string name="m_app_info">App info</string>
+    <string name="m_rename">Rename</string>
+    <string name="m_hide">Hide from apps</string>
+    <string name="m_move_left">Move left</string>
+    <string name="m_move_right">Move right</string>
+    <string name="m_rename_folder">Rename folder</string>
+    <string name="m_ungroup">Ungroup folder</string>
+    <string name="m_remove_home">Remove from home</string>
+    <string name="m_remove_dock">Remove from dock</string>
+    <string name="m_remove_folder">Remove from folder</string>
+    <string name="m_sword_settings">SwordOS settings</string>
+
+    <!-- messages -->
+    <string name="t_added_home">Added to home</string>
+    <string name="t_home_full">Home screen is full — put some apps in a folder</string>
+    <string name="t_dock_full">Dock is full (5 apps)</string>
+    <string name="t_cant_open">Can\'t open %1$s</string>
+    <string name="t_hidden">%1$s hidden. Unhide it in SwordOS settings.</string>
+    <string name="t_no_termux">Linux (Termux) is not installed yet</string>
+    <string name="t_backup_ok">Home layout saved</string>
+    <string name="t_restore_ok">Home layout restored</string>
+    <string name="t_restore_bad">That file is not a SwordOS layout</string>
+    <string name="add_to_folder">Add to folder</string>
+    <string name="new_folder_title">New folder</string>
+
+    <!-- settings -->
+    <string name="s_appearance">Appearance</string>
+    <string name="s_theme">Theme</string>
+    <string name="s_theme_auto">Auto (follow system)</string>
+    <string name="s_theme_dark">Dark glass</string>
+    <string name="s_theme_light">Light glass</string>
+    <string name="s_accent">Accent colour</string>
+    <string name="s_columns">Grid columns</string>
+    <string name="s_icon_size">Icon size</string>
+    <string name="s_small">Small</string>
+    <string name="s_medium">Medium</string>
+    <string name="s_large">Large</string>
+    <string name="s_home">Home screen</string>
+    <string name="s_hijri">Show Hijri date</string>
+    <string name="s_swipe_down">Swipe down on home</string>
+    <string name="s_swipe_notifications">Open notifications</string>
+    <string name="s_swipe_nothing">Do nothing</string>
+    <string name="s_apps">Apps</string>
+    <string name="s_hidden_apps">Hidden apps</string>
+    <string name="s_hidden_none">No hidden apps</string>
+    <string name="s_hidden_count">%1$d hidden — tap to unhide</string>
+    <string name="s_renamed_apps">Renamed apps</string>
+    <string name="s_renamed_reset">Reset all renamed labels</string>
+    <string name="s_usage">Recent and Most used</string>
+    <string name="s_usage_on">Usage access is on</string>
+    <string name="s_usage_off">Off — tap to allow Usage access</string>
+    <string name="s_backup">Backup</string>
+    <string name="s_export">Save home layout to a file</string>
+    <string name="s_import">Restore home layout from a file</string>
+    <string name="s_about">About</string>
+    <string name="s_default_home">Set SwordOS as home screen</string>
+    <string name="s_version">SwordOS launcher %1$s</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+</resources>

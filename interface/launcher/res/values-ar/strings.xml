@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SwordOS</string>
+    <string name="settings_name">إعدادات SwordOS</string>
+    <string name="search_hint">ابحث عن التطبيقات</string>
+    <string name="section_recent">الأخيرة</string>
+    <string name="section_most">الأكثر استخدامًا</string>
+    <string name="section_all">كل التطبيقات</string>
+    <string name="home_hint">شاشتك الرئيسية فارغة.\nاسحب للأعلى، ثم اضغط مطولًا على تطبيق لإضافته هنا.</string>
+    <string name="swipe_hint">اسحب للأعلى لعرض التطبيقات</string>
+    <string name="recent_enable">اضغط لعرض التطبيقات المستخدمة مؤخرًا هنا (اسمح بالوصول إلى بيانات الاستخدام لـ SwordOS)</string>
+    <string name="new_folder">مجلد جديد…</string>
+    <string name="folder_name">اسم المجلد</string>
+    <string name="linux">Linux</string>
+    <string name="settings">الإعدادات</string>
+
+    <string name="m_add_home">إضافة إلى الشاشة الرئيسية</string>
+    <string name="m_add_dock">إضافة إلى الشريط السفلي</string>
+    <string name="m_add_folder">إضافة إلى مجلد…</string>
+    <string name="m_app_info">معلومات التطبيق</string>
+    <string name="m_rename">إعادة تسمية</string>
+    <string name="m_hide">إخفاء من التطبيقات</string>
+    <string name="m_move_left">نقل لليسار</string>
+    <string name="m_move_right">نقل لليمين</string>
+    <string name="m_rename_folder">إعادة تسمية المجلد</string>
+    <string name="m_ungroup">فك المجلد</string>
+    <string name="m_remove_home">إزالة من الشاشة الرئيسية</string>
+    <string name="m_remove_dock">إزالة من الشريط السفلي</string>
+    <string name="m_remove_folder">إزالة من المجلد</string>
+    <string name="m_sword_settings">إعدادات SwordOS</string>
+
+    <string name="t_added_home">تمت الإضافة إلى الشاشة الرئيسية</string>
+    <string name="t_home_full">الشاشة الرئيسية ممتلئة — ضع بعض التطبيقات في مجلد</string>
+    <string name="t_dock_full">الشريط السفلي ممتلئ (5 تطبيقات)</string>
+    <string name="t_cant_open">تعذّر فتح %1$s</string>
+    <string name="t_hidden">تم إخفاء %1$s. يمكنك إظهاره من إعدادات SwordOS.</string>
+    <string name="t_no_termux">لم يتم تثبيت Linux (Termux) بعد</string>
+    <string name="t_backup_ok">تم حفظ ترتيب الشاشة الرئيسية</string>
+    <string name="t_restore_ok">تمت استعادة ترتيب الشاشة الرئيسية</string>
+    <string name="t_restore_bad">هذا الملف ليس نسخة احتياطية من SwordOS</string>
+    <string name="add_to_folder">إضافة إلى مجلد</string>
+    <string name="new_folder_title">مجلد جديد</string>
+
+    <string name="s_appearance">المظهر</string>
+    <string name="s_theme">السمة</string>
+    <string name="s_theme_auto">تلقائي (حسب النظام)</string>
+    <string name="s_theme_dark">زجاج داكن</string>
+    <string name="s_theme_light">زجاج فاتح</string>
+    <string name="s_accent">اللون المميز</string>
+    <string name="s_columns">أعمدة الشبكة</string>
+    <string name="s_icon_size">حجم الأيقونات</string>
+    <string name="s_small">صغير</string>
+    <string name="s_medium">متوسط</string>
+    <string name="s_large">كبير</string>
+    <string name="s_home">الشاشة الرئيسية</string>
+    <string name="s_hijri">عرض التاريخ الهجري</string>
+    <string name="s_swipe_down">السحب للأسفل في الشاشة الرئيسية</string>
+    <string name="s_swipe_notifications">فتح الإشعارات</string>
+    <string name="s_swipe_nothing">لا شيء</string>
+    <string name="s_apps">التطبيقات</string>
+    <string name="s_hidden_apps">التطبيقات المخفية</string>
+    <string name="s_hidden_none">لا توجد تطبيقات مخفية</string>
+    <string name="s_hidden_count">%1$d مخفي — اضغط للإظهار</string>
+    <string name="s_renamed_apps">التطبيقات المعاد تسميتها</string>
+    <string name="s_renamed_reset">إعادة كل الأسماء الأصلية</string>
+    <string name="s_usage">الأخيرة والأكثر استخدامًا</string>
+    <string name="s_usage_on">الوصول إلى بيانات الاستخدام مفعّل</string>
+    <string name="s_usage_off">غير مفعّل — اضغط للسماح</string>
+    <string name="s_backup">النسخ الاحتياطي</string>
+    <string name="s_export">حفظ ترتيب الشاشة الرئيسية في ملف</string>
+    <string name="s_import">استعادة ترتيب الشاشة الرئيسية من ملف</string>
+    <string name="s_about">حول</string>
+    <string name="s_default_home">تعيين SwordOS كشاشة رئيسية</string>
+    <string name="s_version">مشغّل SwordOS %1$s</string>
+    <string name="on">مفعّل</string>
+    <string name="off">متوقف</string>
+</resources>

@@ -1,28 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Wallpaper shows through; no window background to draw = less overdraw. -->
+    <!-- Dark glass (default). Wallpaper shows through; no window background. -->
     <style name="Theme.Sword" parent="@android:style/Theme.DeviceDefault.NoActionBar">
         <item name="android:windowShowWallpaper">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowTranslucentStatus">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:windowAnimationStyle">@null</item>
+        <item name="swordText">#F2FFFFFF</item>
+        <item name="swordTextSecondary">#C8FFFFFF</item>
+        <item name="swordShadow">#99000000</item>
+        <item name="swordGlassTop">#3A1A2030</item>
+        <item name="swordGlassBottom">#59101420</item>
+        <item name="swordGlassStroke">#4DFFFFFF</item>
+        <item name="swordDrawerTop">#D90E121A</item>
+        <item name="swordDrawerBottom">#F20A0D13</item>
+        <item name="swordPanelTop">#E61A2030</item>
+        <item name="swordPanelBottom">#F2101420</item>
+    </style>
+
+    <!-- Light glass. -->
+    <style name="Theme.Sword.Light">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="swordText">#F2101418</item>
+        <item name="swordTextSecondary">#B3101418</item>
+        <item name="swordShadow">#66FFFFFF</item>
+        <item name="swordGlassTop">#99FFFFFF</item>
+        <item name="swordGlassBottom">#B3F2F4F8</item>
+        <item name="swordGlassStroke">#80FFFFFF</item>
+        <item name="swordDrawerTop">#E6F4F6FA</item>
+        <item name="swordDrawerBottom">#F7EEF1F6</item>
+        <item name="swordPanelTop">#F2FFFFFF</item>
+        <item name="swordPanelBottom">#F7EEF1F6</item>
+    </style>
+
+    <!-- Settings screen: opaque, follows the same palette. -->
+    <style name="Theme.Sword.Settings" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/settings_bg</item>
+        <item name="android:statusBarColor">@color/settings_bg</item>
+        <item name="android:navigationBarColor">@color/settings_bg</item>
+        <item name="android:colorAccent">@color/accent</item>
     </style>
 
     <style name="Sword" />
     <style name="Sword.Text" />
     <style name="Sword.Text.Primary">
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:shadowColor">@color/text_shadow</item>
+        <item name="android:textColor">?attr/swordText</item>
+        <item name="android:shadowColor">?attr/swordShadow</item>
         <item name="android:shadowDy">1</item>
         <item name="android:shadowRadius">3</item>
     </style>
     <style name="Sword.Text.Secondary" parent="Sword.Text.Primary">
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">?attr/swordTextSecondary</item>
         <item name="android:textSize">14sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
@@ -38,28 +70,14 @@
         <item name="android:letterSpacing">0.08</item>
         <item name="android:layout_marginTop">14dp</item>
         <item name="android:layout_marginBottom">6dp</item>
-        <item name="android:layout_marginLeft">6dp</item>
+        <item name="android:layout_marginStart">6dp</item>
     </style>
 
     <color name="accent">#FF8AB4FF</color>
-    <color name="text_primary">#F2FFFFFF</color>
-    <color name="text_secondary">#C8FFFFFF</color>
-    <color name="glass_fill_top">#3A1A2030</color>
-    <color name="glass_fill_bottom">#59101420</color>
-    <color name="glass_stroke">#4DFFFFFF</color>
-    <color name="drawer_top">#D90E121A</color>
-    <color name="drawer_bottom">#F20A0D13</color>
-    <color name="text_shadow">#99000000</color>
-
-    <string name="app_name">SwordOS</string>
-    <string name="search_hint">Search apps</string>
-    <string name="section_recent">Recent</string>
-    <string name="section_all">All apps</string>
-    <string name="home_hint">Your home screen is empty.\nSwipe up, then long-press an app to add it here.</string>
-    <string name="swipe_hint">Swipe up for apps</string>
-    <string name="recent_enable">Tap to show recently used apps here (allow Usage access for SwordOS)</string>
-    <string name="new_folder">New folder…</string>
-    <string name="folder_name">Folder name</string>
+    <color name="settings_bg">#FF0E1117</color>
+    <color name="settings_card">#FF171B24</color>
+    <color name="settings_text">#F2FFFFFF</color>
+    <color name="settings_sub">#A6FFFFFF</color>
 
     <dimen name="glass_radius">22dp</dimen>
     <dimen name="icon_size">48dp</dimen>

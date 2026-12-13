@@ -3,8 +3,7 @@
 | Layer | What | Root? | Status |
 |---|---|---|---|
 | Termux native | bash, pkg/apt, git, python, clang, make/cmake, openssh (Bionic libc) | no | shipped in image 0.2.0 |
-| Debian armhf | full Debian archive via `proot-distro` (glibc), command `debian` | no | installed by `swordos-linux.sh` |
-| chroot Debian | near-native speed, needs root (`userdebug` base allows `adb root`) | yes | planned |
+| Debian (proot / chroot) | **dropped** by owner decision 2026-12-13 | n/a | n/a |
 | Docker / LXC | **not possible**: the kernel has no USER_NS / PID_NS / IPC_NS | n/a | n/a |
 
 **Termux:**

@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Drawer backdrop: mostly opaque dark glass so it reads well over any
-     wallpaper without blur. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="270"
-        android:startColor="@color/drawer_top"
-        android:endColor="@color/drawer_bottom" />
+    <gradient android:angle="270" android:startColor="?attr/swordDrawerTop" android:endColor="?attr/swordDrawerBottom" />
 </shape>

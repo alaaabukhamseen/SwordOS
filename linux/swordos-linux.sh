@@ -1,19 +1,14 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # SwordOS Linux setup. Run inside Termux:
-#     bash /system/product/etc/swordos/swordos-linux.sh [--no-debian]
+#     bash /system/product/etc/swordos/swordos-linux.sh
 #
-# Gives two layers, both without root:
-#   1. Termux native (fast, Bionic-based): bash, apt/pkg, git, python, clang,
-#      openssh, make, cmake. Use this for everyday development.
-#   2. Debian (armhf, glibc) in proot via proot-distro: the full Debian archive
-#      for software that needs glibc or Debian packaging. Slower syscalls.
+# Installs the SwordOS developer toolset in Termux (native, no root, no proot):
+# bash, pkg/apt, git, python, clang, make/cmake, openssh and common utilities.
+# (Debian/proot and chroot were dropped from SwordOS by owner decision, 2026-12-13.)
 #
 # Kernel limits on this device (verified from /proc/config.gz): no user or PID
-# namespaces, so no Docker/LXC/podman. proot is the supported container model.
+# namespaces, so no Docker/LXC/podman.
 set -euo pipefail
-
-WITH_DEBIAN=1
-[[ "${1:-}" == "--no-debian" ]] && WITH_DEBIAN=0
 
 say() { printf '\033[1;34m[swordos-linux]\033[0m %s\n' "$*"; }
 
@@ -24,7 +19,7 @@ fi
 say "Updating package lists"
 pkg update -y
 
-say "Installing the SwordOS developer toolset (Termux native)"
+say "Installing the SwordOS developer toolset"
 pkg install -y \
   bash-completion coreutils findutils grep sed gawk less nano vim \
   git openssh curl wget rsync tar xz-utils zip unzip \
@@ -37,35 +32,4 @@ if [[ ! -d "$HOME/storage" ]]; then
   termux-setup-storage || true
 fi
 
-if (( WITH_DEBIAN )); then
-  say "Installing proot-distro"
-  pkg install -y proot-distro
-  if [[ -d "$PREFIX/var/lib/proot-distro/installed-rootfs/debian" ]]; then
-    say "Debian already installed"
-  else
-    say "Installing Debian (armhf) into proot (downloads ~100-200 MB)"
-    proot-distro install debian
-  fi
-  say "Installing base development packages inside Debian"
-  proot-distro login debian -- bash -c '
-    set -e
-    export DEBIAN_FRONTEND=noninteractive
-    apt-get update
-    apt-get install -y --no-install-recommends \
-      build-essential git python3 python3-pip python3-venv \
-      openssh-client curl ca-certificates nano less procps
-    apt-get clean
-  '
-fi
-
-# Convenience commands.
-mkdir -p "$PREFIX/bin"
-cat > "$PREFIX/bin/debian" <<'EOF'
-#!/data/data/com.termux/files/usr/bin/bash
-exec proot-distro login debian --shared-tmp "$@"
-EOF
-chmod 0755 "$PREFIX/bin/debian"
-
-say "Done."
-say "  Termux shell: you're in it (pkg install <name> for more tools)"
-(( WITH_DEBIAN )) && say "  Debian shell: type  debian"
+say "Done. You're in the SwordOS Linux shell (Termux). Use 'pkg install <name>' for more tools."

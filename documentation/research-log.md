@@ -166,3 +166,29 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
   - Crash buffer empty throughout. PSS 34.5 MB after the session.
 - **Limitation:** the live task switcher (recent tasks with previews) is system UI. It's provided by the default launcher's QuickStep, and a normal app can't supply it. To be addressed once SwordOS owns the system image.
 - Rebuilt `swordos-system-0.2.0.img` with launcher 0.2.0.
+
+## 2026-12-13 — Feature roadmap agreed; launcher 0.3.0 (batch 1)
+
+- You chose all 60 proposed features except the Debian ones (#41, #45). Roadmap: `documentation/feature-roadmap.md`. Debian removed from `linux/swordos-linux.sh`.
+- **Launcher 0.3.0 (67 KB) adds:**
+  - theme system (auto/dark/light via theme attrs, 6 accent colours)
+  - SwordOS settings screen
+  - grid 4/5 columns and S/M/L icons
+  - hide and rename apps
+  - Hijri (Umm al-Qura) date
+  - swipe down for notifications (StatusBarManager via reflection, EXPAND_STATUS_BAR)
+  - A–Z fast scroll (SectionIndexer)
+  - "Most used" (UsageStats, 7 days)
+  - Linux and Settings chips in the drawer
+  - JSON backup/restore through the Storage Access Framework
+  - Arabic strings and RTL
+- **[V] On the phone:**
+  - Auto theme picked light (system is in light mode).
+  - Hijri shows "4 Rajab 1448".
+  - Recent and Most used are populated (you had granted Usage access).
+  - The settings screen renders.
+  - Swipe down opens the shade.
+  - Rename Clock→Alarm→Clock re-sorts correctly.
+  - The fast-scroll bar shows.
+  - No crashes; PSS 28.7 MB.
+- **Built but not yet exercised on the device:** column/icon-size changes, hide/unhide, backup/restore, Arabic UI.

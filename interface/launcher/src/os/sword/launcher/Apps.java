@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 
 /** Launchable-app repository with a bounded, off-main-thread icon cache. */
@@ -23,13 +24,16 @@ final class Apps {
 
     static final class App {
         final LauncherActivityInfo info;
-        final String label, key, pkg, search;
-        App(LauncherActivityInfo info) {
+        final String label, original, key, pkg, search;
+        final boolean hidden;
+        App(LauncherActivityInfo info, String rename, boolean hidden) {
             this.info = info;
-            this.label = info.getLabel().toString();
+            this.original = info.getLabel().toString();
+            this.label = rename != null ? rename : original;
             this.key = info.getComponentName().flattenToShortString();
             this.pkg = info.getComponentName().getPackageName();
-            this.search = label.toLowerCase(Locale.ROOT);
+            this.search = (label + " " + original).toLowerCase(Locale.ROOT);
+            this.hidden = hidden;
         }
     }
 
@@ -41,7 +45,8 @@ final class Apps {
     /** ~72 px icons at hdpi; 160 entries stay well under 4 MB. */
     private final LruCache<String, Drawable> icons = new LruCache<>(160);
 
-    private volatile List<App> all = new ArrayList<>();
+    private volatile List<App> all = new ArrayList<>();      // includes hidden
+    private volatile List<App> visible = new ArrayList<>();  // drawer list
     private volatile Map<String, App> byKey = new HashMap<>();
     private volatile Map<String, App> byPkg = new HashMap<>();
 
@@ -55,16 +60,20 @@ final class Apps {
 
     LauncherApps launcherApps() { return launcherApps; }
     List<App> all() { return all; }
+    List<App> visible() { return visible; }
     App byKey(String key) { return byKey.get(key); }
     App byPackage(String pkg) { return pkg == null ? null : byPkg.get(pkg); }
 
     /** Reload on the worker thread; {@code done} runs on the main thread. */
-    void reload(Runnable done) {
+    void reload(Prefs prefs, Runnable done) {
+        final Map<String, String> renames = prefs.renames();
+        final Set<String> hidden = prefs.hidden();
         worker.execute(() -> {
-            List<App> list = new ArrayList<>();
+            List<App> list = new ArrayList<>(), vis = new ArrayList<>();
             Map<String, App> k = new HashMap<>(), p = new HashMap<>();
             for (LauncherActivityInfo info : launcherApps.getActivityList(null, Process.myUserHandle())) {
-                App a = new App(info);
+                String key = info.getComponentName().flattenToShortString();
+                App a = new App(info, renames.get(key), hidden.contains(key));
                 if (a.pkg.equals(ctx.getPackageName())) continue;
                 list.add(a);
                 k.put(a.key, a);
@@ -72,14 +81,13 @@ final class Apps {
             }
             Collator c = Collator.getInstance();
             Collections.sort(list, (x, y) -> c.compare(x.label, y.label));
+            for (App a : list) if (!a.hidden) vis.add(a);
             main.post(() -> {
-                all = list; byKey = k; byPkg = p;
+                all = list; visible = vis; byKey = k; byPkg = p;
                 done.run();
             });
         });
     }
-
-    Drawable cachedIcon(App a) { return icons.get(a.key); }
 
     /** Load synchronously (worker thread only). */
     Drawable loadIconBlocking(App a) {

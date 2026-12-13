@@ -13,8 +13,8 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:fitsSystemWindows="true"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
         android:paddingBottom="8dp">
 
         <TextView
@@ -23,20 +23,29 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:layout_marginLeft="8dp" />
+            android:layout_marginStart="8dp" />
 
         <TextView
             android:id="@+id/date"
             style="@style/Sword.Text.Secondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginStart="10dp" />
+
+        <TextView
+            android:id="@+id/hijri"
+            style="@style/Sword.Text.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:textSize="13sp"
+            android:visibility="gone" />
 
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:layout_marginTop="10dp">
 
             <GridView
                 android:id="@+id/home_grid"
@@ -77,8 +86,8 @@
             android:background="@drawable/glass_panel"
             android:gravity="center"
             android:orientation="horizontal"
-            android:paddingLeft="6dp"
-            android:paddingRight="6dp" />
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp" />
     </LinearLayout>
 
     <!-- ===== DRAWER (hidden until swipe up) ===== -->
@@ -89,11 +98,12 @@
         android:background="@drawable/drawer_bg"
         android:fitsSystemWindows="true"
         android:orientation="vertical"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
         android:visibility="gone">
 
         <View
+            android:id="@+id/grabber"
             android:layout_width="36dp"
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
@@ -101,28 +111,62 @@
             android:layout_marginBottom="12dp"
             android:background="@drawable/grabber" />
 
-        <EditText
-            android:id="@+id/search"
-            style="@style/Sword.Text.Primary"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="46dp"
-            android:background="@drawable/glass_panel"
-            android:hint="@string/search_hint"
-            android:textColorHint="@color/text_secondary"
-            android:textSize="15sp"
-            android:paddingLeft="18dp"
-            android:paddingRight="18dp"
-            android:singleLine="true"
-            android:imeOptions="actionGo|flagNoExtractUi"
-            android:inputType="text|textNoSuggestions" />
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/search"
+                style="@style/Sword.Text.Primary"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/glass_panel"
+                android:hint="@string/search_hint"
+                android:textColorHint="?attr/swordTextSecondary"
+                android:textSize="15sp"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:singleLine="true"
+                android:imeOptions="actionGo|flagNoExtractUi"
+                android:inputType="text|textNoSuggestions" />
+
+            <TextView
+                android:id="@+id/btn_linux"
+                style="@style/Sword.Text.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/chip"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/linux"
+                android:textSize="14sp"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/btn_settings"
+                style="@style/Sword.Text.Primary"
+                android:layout_width="46dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/chip"
+                android:contentDescription="@string/m_sword_settings"
+                android:gravity="center"
+                android:text="⚙"
+                android:textSize="20sp" />
+        </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/recent_section"
+            android:id="@+id/usage_sections"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/recent_title"
                 style="@style/Sword.Text.Section"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -146,6 +190,23 @@
                 android:padding="12dp"
                 android:text="@string/recent_enable"
                 android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/most_title"
+                style="@style/Sword.Text.Section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_most"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/most_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/glass_panel"
+                android:orientation="horizontal"
+                android:padding="4dp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView
@@ -166,9 +227,9 @@
             android:numColumns="4"
             android:verticalSpacing="4dp"
             android:stretchMode="columnWidth"
-            android:scrollbars="none"
+            android:scrollbarStyle="outsideOverlay"
             android:overScrollMode="never"
             android:listSelector="@android:color/transparent"
-            android:fastScrollEnabled="false" />
+            android:fastScrollEnabled="true" />
     </LinearLayout>
 </FrameLayout>

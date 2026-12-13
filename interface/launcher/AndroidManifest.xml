@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="os.sword.launcher"
-    android:versionCode="3"
-    android:versionName="0.2.0">
+    android:versionCode="4"
+    android:versionName="0.3.0">
 
     <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="35" />
 
@@ -10,12 +10,15 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <!-- Optional: "Recent" section; the user grants it in Settings > Usage access. -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <!-- Swipe down on home opens the notification shade. -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
     <application
         android:label="@string/app_name"
         android:icon="@drawable/ic_sword"
         android:theme="@style/Theme.Sword"
         android:allowBackup="false"
+        android:supportsRtl="true"
         android:hardwareAccelerated="true"
         android:largeHeap="false">
 
@@ -34,6 +37,18 @@
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/settings_name"
+            android:theme="@style/Theme.Sword.Settings"
+            android:taskAffinity="os.sword.launcher.settings"
+            android:excludeFromRecents="false">
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
     </application>
