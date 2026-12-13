@@ -1,0 +1,12 @@
+# Paths removed from the TrebleDroid A15 a64 base by scripts/build/build_system.sh.
+# Format: <path in image>   # reason. Restore = rebuild without the line.
+/system/app/EasterEgg                        # Android version easter egg; no function
+/system/app/BasicDreams                      # screensaver ("daydream") pack; unused on a 2 GB phone
+/system/product/app/PhotoTable               # photo screensaver
+/system/product/app/QuickSearchBox           # legacy AOSP search widget; SwordOS launcher has search
+/system/product/app/Music                    # legacy AOSP music player (unmaintained)
+/system/app/BookmarkProvider                 # legacy browser bookmarks provider
+/system/app/PartnerBookmarksProvider         # OEM partner bookmarks; none on this device
+/system/app/QcRilAm                          # Qualcomm RIL helper; this phone is Unisoc
+/system/priv-app/MtkInCallService            # MediaTek in-call helper; this phone is Unisoc
+/system/priv-app/DeviceAsWebcam              # USB webcam mode; Android 15 feature not needed

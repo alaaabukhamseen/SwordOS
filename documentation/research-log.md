@@ -112,3 +112,17 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 - **[V] The external WD drive dropped off USB at 14:53:33,** 1 s after the phone. Lost writes left 3 damaged MFT records (`r=4a822..4a824`) in `benchmarks/results/stock-261110V1375-20261213-145139/`, and the NTFS volume is dirty. `git fsck` is clean. **Pending:** chkdsk or ntfsfix by you.
 - **[V] Tier 1 applied** (8 packages, state file `backups/debloat/state-20261213-151821.tsv` + `-153413.tsv`). Result: idle "Used RAM" −92 MB and swap −94 MB; no measurable change in boot or launch. See `documentation/tier1-results.md`.
 - **[V] PackageManager persists state lazily.** An `adb reboot` 8 s after `pm disable-user` lost the change, so the tool now waits and verifies.
+
+## 2026-12-13 — SwordOS build track started
+
+- **Base chosen:** TrebleDroid `ci-20250415`, `system-td-arm32_binder64-ab-vanilla.img.xz` (android-15.0.0_r26), SHA-256 `9363ef43…8a1e` (computed locally; the release publishes no digest). See `documentation/architecture.md`.
+  - Contents: raw ext4, 1.47 GB, `shared_blocks`.
+  - Build: `treble_a64_bvS-userdebug`, test-keys.
+  - **Security patch 2025-03-05.** That's about 19 months older than stock 261110V1375 (2026-10-05), a known cost of this base.
+- **Build pipeline without root works:** `resize2fs` then `e2fsck -E unshare_blocks` removes `shared_blocks`, and `debugfs` edits the image (rm/mkdir/write/set_inode_field/ea_set).
+- **`scripts/build/build_system.sh` produces `builds/system/swordos-system-0.1.0.img`** (1.46 GB, fsck clean, SHA-256 `54183f4f…5f3e`), built in 40 s. Verified inside the image:
+  - 10 apps from `android/gsi/remove.txt` are gone.
+  - SwordLauncher is in `/system/product/app` with uid 0, mode 0644 and label `u:object_r:system_file:s0`, byte-identical to the built APK.
+  - SwordOS props were appended.
+- **SwordLauncher 0.1.0** (`interface/launcher`, 25 KB) builds with aapt2/javac/d8/apksigner. Signed with a dev key in `builds/keys/`; the key isn't committed.
+- **Not yet tested on any device.** Installing on the phone needs the official unlock (around 2026-12-26) and your approval.
