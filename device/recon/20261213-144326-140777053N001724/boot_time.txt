@@ -1,0 +1,11 @@
+# $ adb shell getprop | grep -E "boottime|boot_completed|sys.boot"
+
+[persist.sys.boot.reason]: []
+[persist.sys.boot.reason.history]: [reboot,ota,1797162147
+[persist.sys.bootanim.type]: [1]
+[sys.boot.reason]: [reboot,ota]
+[sys.boot.reason.last]: [reboot,shell]
+[sys.boot_completed]: [1]
+[sys.bootstat.first_boot_completed]: [1]
+
+# exit=0

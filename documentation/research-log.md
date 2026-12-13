@@ -105,3 +105,10 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 - **[V] Default role holders:** dialer = `com.sh.smart.caller` (labelled "Phone"), SMS = Google Messages, home = itel launcher, browser = Chrome, emergency = Safety Hub, gallery = Photos Go. These are added to the tool's protected list.
 - Wrote `documentation/debloat-review.md` and three profiles: tier 1 (8 packages, recommended), tier 2 (9, one at a time), tier 3 (optional, all commented out).
 - Wrote `debloat.sh` (plan/apply/restore, state file, protected list). Its `plan` output was verified on the device for tiers 1 and 2, and protected packages were confirmed to be refused. **Nothing has been applied.**
+
+## 2026-12-13 — OTA, drive incident, Tier 1 applied
+
+- **[V] OTA applied during a benchmark reboot.** The build went from 260320V1338 to **261110V1375** (system patch 2026-10-05, vendor 2026-07-05, kernel 5.15.197). The active slot is now `_a`; the phone is still locked and green. The update had been staged in the background by itel's updater. The kernel config is unchanged apart from `CONFIG_BLOCK_LEGACY_AUTOLOAD`. After that I ran `cmd package bg-dexopt-job` (8 min) so the measurements would be stable.
+- **[V] The external WD drive dropped off USB at 14:53:33,** 1 s after the phone. Lost writes left 3 damaged MFT records (`r=4a822..4a824`) in `benchmarks/results/stock-261110V1375-20261213-145139/`, and the NTFS volume is dirty. `git fsck` is clean. **Pending:** chkdsk or ntfsfix by you.
+- **[V] Tier 1 applied** (8 packages, state file `backups/debloat/state-20261213-151821.tsv` + `-153413.tsv`). Result: idle "Used RAM" −92 MB and swap −94 MB; no measurable change in boot or launch. See `documentation/tier1-results.md`.
+- **[V] PackageManager persists state lazily.** An `adb reboot` 8 s after `pm disable-user` lost the change, so the tool now waits and verifies.

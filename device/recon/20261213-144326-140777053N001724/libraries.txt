@@ -1,0 +1,32 @@
+# $ adb shell pm list libraries
+
+library:android.ext.shared
+library:android.hidl.base-V1.0-java
+library:android.hidl.manager-V1.0-java
+library:android.net.ipsec.ike
+library:android.test.base
+library:android.test.mock
+library:android.test.runner
+library:androidx.camera.extensions.impl
+library:com.android.cts.ctsshim.shared_library
+library:com.android.future.usb.accessory
+library:com.android.location.provider
+library:com.android.media.remotedisplay
+library:com.android.mediadrm.signer
+library:com.google.android.trichromelibrary
+library:com.transsion.tranfacsdk
+library:com.unisoc.sdk.common
+library:javax.obex
+library:libBokeh2Frames.so
+library:libOpenCL.so
+library:libOpenCL.so.1
+library:libOpenCL.so.1.1
+library:libOpenCL.so.1.2
+library:libSegLite.so
+library:libbokeh_gaussian_cap.so
+library:libjpeg_hw_sprd.so
+library:libsprdbokeh.so
+library:org.apache.http.legacy
+library:smartlink_sdk
+
+# exit=0

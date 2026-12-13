@@ -1,0 +1,12 @@
+package:android.autoinstalls.config.transsion.device
+package:com.android.nfc
+package:com.facebook.appmanager
+package:com.facebook.services
+package:com.facebook.system
+package:com.google.android.devicelockcontroller
+package:com.google.android.gms.supervision
+package:com.idea.questionnaire
+package:com.scorpio.securitycom
+package:com.talpa.hibrowser
+package:com.transsion.plat.appupdate
+package:com.transsnet.store

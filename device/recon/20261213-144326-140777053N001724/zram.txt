@@ -1,0 +1,12 @@
+# $ adb shell for z in /sys/block/zram*; do echo "== $z"; for f in disksize comp_algorithm mm_stat max_comp_streams backing_dev writeback_limit_enable; do printf "%s: " $f; cat $z/$f 2>&1; done; done; cat /proc/swaps
+
+== /sys/block/zram0
+disksize: cat: /sys/block/zram0/disksize: Permission denied
+comp_algorithm: cat: /sys/block/zram0/comp_algorithm: Permission denied
+mm_stat: cat: /sys/block/zram0/mm_stat: Permission denied
+max_comp_streams: cat: /sys/block/zram0/max_comp_streams: Permission denied
+backing_dev: cat: /sys/block/zram0/backing_dev: Permission denied
+writeback_limit_enable: cat: /sys/block/zram0/writeback_limit_enable: Permission denied
+cat: /proc/swaps: Permission denied
+
+# exit=1

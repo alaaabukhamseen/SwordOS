@@ -1,0 +1,85 @@
+# $ adb shell dumpsys SurfaceFlinger | head -80
+
+Build configuration: [sf PRESENT_TIME_OFFSET=0 FORCE_HWC_FOR_RBG_TO_YUV=0 MAX_VIRT_DISPLAY_DIM=0 RUNNING_WITHOUT_SYNC_FRAMEWORK=0 NUM_FRAMEBUFFER_SURFACE_BUFFERS=3]
+
+Display identification data:
+Display 4619827259835644672 (HWC display 2958507968): port=0 pnpId=GGL displayName="EMU_display_0"
+
+Wide-Color information:
+Device supports wide color: 0
+Device uses color management: 1
+DisplayColorSetting: Managed
+Display 4619827259835644672 color modes:
+    ColorMode::NATIVE (0)
+    Current color mode: ColorMode::NATIVE (0)
+
+Sync configuration: [using: EGL_ANDROID_native_fence_sync EGL_KHR_wait_sync]
+
+Scheduler:
+Features
+    PresentFences=true
+    KernelIdleTimer=false
+    ContentDetection=true
+
+Policy
+    pacesetterDisplayId=4619827259835644672
+    layerHistory={size=83, active=0}
+    touchTimer=200.000 ms
+    displayPowerTimer=1000.000 ms
+
+FrameRateOverrides=none
+
+debugDisplayModeSetByBackdoor=false
+
+ScreenOff: 0d00:00:22.464
+60.00 Hz: 0d00:01:38.605
+
+           app phase:      1000000 ns	         SF phase:      1000000 ns
+           app duration:  16666667 ns	         SF duration:  15666667 ns
+     early app phase:      1000000 ns	   early SF phase:      1000000 ns
+     early app duration:  16666667 ns	   early SF duration:  15666667 ns
+  GL early app phase:      1000000 ns	GL early SF phase:      1000000 ns
+  GL early app duration:  16666667 ns	GL early SF duration:  15666667 ns
+       HWC min duration:         0 ns
+         present offset:         0 ns	        VSYNC period:  16666667 ns
+
+app: state=Idle VSyncState={displayId=4619827259835644672, count=693, synthetic}
+mWorkDuration=16.67 mReadyDuration=15.67 last vsync time -24583.35ms relative to now
+  pending events (count=0):
+  connections (count=25):
+    Connection{0xb0123570, VSyncRequest::None}
+    Connection{0xae4ca8f0, VSyncRequest::None}
+    Connection{0xae4caff0, VSyncRequest::None}
+    Connection{0xae4cb140, VSyncRequest::None}
+    Connection{0xae4cb1b0, VSyncRequest::None}
+    Connection{0xae4cb220, VSyncRequest::None}
+    Connection{0xae4cb290, VSyncRequest::None}
+    Connection{0xae4cb450, VSyncRequest::None}
+    Connection{0xae4cb4c0, VSyncRequest::None}
+    Connection{0xae4cb530, VSyncRequest::None}
+    Connection{0xae4cb5a0, VSyncRequest::None}
+    Connection{0xae4cbe60, VSyncRequest::None}
+    Connection{0xae4cbf40, VSyncRequest::None}
+    Connection{0xae4cbd10, VSyncRequest::None}
+    Connection{0xae4cc1e0, VSyncRequest::None}
+    Connection{0xae4cb8b0, VSyncRequest::None}
+    Connection{0xae4cbc30, VSyncRequest::None}
+    Connection{0xae4ccb80, VSyncRequest::None}
+    Connection{0xae4ce780, VSyncRequest::None}
+    Connection{0xb01237a0, VSyncRequest::None}
+    Connection{0xae4cc100, VSyncRequest::None}
+    Connection{0xae4cc640, VSyncRequest::None}
+    Connection{0xb0125480, VSyncRequest::None}
+    Connection{0xae4ccc60, VSyncRequest::None}
+    Connection{0xae4cccd0, VSyncRequest::None}
+
+VsyncSchedule for pacesetter 4619827259835644672:
+hwVsyncState=Disallowed
+pendingHwVsyncState=Disabled
+
+VsyncController:
+VsyncReactor in use
+Has 0 unfired fences
+Failed to write while dumping service SurfaceFlinger: Broken pipe
+
+# exit=0

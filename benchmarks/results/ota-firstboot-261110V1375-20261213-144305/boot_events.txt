@@ -1,0 +1,13 @@
+12-13 14:41:30.152   843   843 I boot_progress_start: 59952
+12-13 14:41:30.879   843   843 I boot_progress_preload_start: 60679
+12-13 14:41:34.539   843   843 I boot_progress_preload_end: 64339
+12-13 14:41:35.168  1280  1280 I boot_progress_system_run: 64967
+12-13 14:41:36.589  1280  1280 I boot_progress_pms_start: 66389
+12-13 14:41:37.827  1280  1280 I boot_progress_pms_system_scan_start: 67626
+12-13 14:41:46.847  1280  1280 I boot_progress_pms_data_scan_start: 76646
+12-13 14:41:55.078  1280  1280 I boot_progress_pms_scan_end: 84877
+12-13 14:41:57.708  1280  1280 I boot_progress_pms_ready: 87508
+12-13 14:42:13.610  1280  1280 I boot_progress_ams_ready: 103410
+12-13 14:42:20.780  1280  1316 I boot_progress_enable_screen: 110580
+12-13 14:42:26.776   916  2356 I sf_stop_bootanim: 116576
+12-13 14:42:26.780  1280  1316 I wm_boot_animation_done: 116579

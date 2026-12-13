@@ -1,0 +1,9 @@
+[15:09:21] label=stock-261110V1375 battery=100% out=/media/mohd-hp/3lawi hard disk/SwordOS/benchmarks/results/stock-261110V1375-20261213-150921
+[15:09:21] Rebooting for boot-time measurement
+[15:10:13] boot_completed after 51.142399395 s
+[15:10:13] Waiting for the phone to be unlocked (unlock it on screen if prompted)...
+[15:10:34] Idling 180s on the home screen (do not touch the phone)
+[15:13:41] App launches: 7 apps x 5 runs (process-cold, -S)
+[15:17:29] Scroll smoothness test (Settings)
+[15:17:53] Storage I/O test (writes ~2.5 GB of temp data to /data/local/tmp)
+[15:18:15] Done. Summarising.

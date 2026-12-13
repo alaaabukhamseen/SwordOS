@@ -1,0 +1,46 @@
+# $ adb shell cat /proc/meminfo
+
+MemTotal:        1914960 kB
+MemFree:           45112 kB
+MemAvailable:     874988 kB
+Buffers:            1936 kB
+Cached:           925720 kB
+SwapCached:        18864 kB
+Active:           542100 kB
+Inactive:         713044 kB
+Active(anon):      82888 kB
+Inactive(anon):   250448 kB
+Active(file):     459212 kB
+Inactive(file):   462596 kB
+Unevictable:        4012 kB
+Mlocked:            4012 kB
+HighTotal:       1316256 kB
+HighFree:           1288 kB
+LowTotal:         598704 kB
+LowFree:           43824 kB
+SwapTotal:       1436216 kB
+SwapFree:         826724 kB
+Dirty:               476 kB
+Writeback:             4 kB
+AnonPages:        330088 kB
+Mapped:           514476 kB
+Shmem:              2832 kB
+KReclaimable:      44888 kB
+Slab:             158208 kB
+SReclaimable:      44888 kB
+SUnreclaim:       113320 kB
+KernelStack:       21376 kB
+PageTables:        43936 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     2393696 kB
+Committed_AS:   27996048 kB
+VmallocTotal:     311296 kB
+VmallocUsed:       43724 kB
+VmallocChunk:          0 kB
+Percpu:             8576 kB
+CmaTotal:          32768 kB
+CmaFree:               0 kB
+
+# exit=0

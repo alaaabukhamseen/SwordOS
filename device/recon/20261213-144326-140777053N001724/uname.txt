@@ -1,0 +1,5 @@
+# $ adb shell uname -a
+
+Linux localhost 5.15.197-android13-8-835610-g64950d3c112d-dirty-ab1296 #1 SMP PREEMPT Thu Oct 29 17:19:23 CST 2026 armv7l Toybox
+
+# exit=0

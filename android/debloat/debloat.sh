@@ -50,6 +50,17 @@ case "$cmd" in
       fi
     done
     echo "$cmd: $n package(s)"
+    if [[ "$cmd" == apply && $n -gt 0 ]]; then
+      # PackageManager persists enabled-state to disk asynchronously; an
+      # immediate `adb reboot` loses it (observed 2026-12-13). Wait, then verify.
+      echo "waiting 45 s for the package state to be written to disk..."; sleep 45
+      bad=0
+      for p in $(grep -vE '^#' "$state" | cut -f1); do
+        st=$(s dumpsys package "$p" | grep -m1 -oE 'User 0:.*enabled=[0-9]+' | grep -oE '[0-9]+$')
+        [[ "$st" == 3 ]] || { echo "NOT DISABLED   $p (state $st)"; bad=1; }
+      done
+      (( bad )) && echo "WARNING: some packages are not disabled" || echo "verified: all disabled (state 3)"
+    fi
     if [[ -n "$state" ]]; then echo "state saved: $state (restore with: $0 restore $state)"; fi
     ;;
   restore)

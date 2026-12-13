@@ -1,0 +1,6 @@
+# $ adb shell uptime; cat /proc/uptime
+
+ 14:44:06 up 3 min,  0 users,  load average: 32.55, 14.13, 5.41
+216.05 647.51
+
+# exit=0

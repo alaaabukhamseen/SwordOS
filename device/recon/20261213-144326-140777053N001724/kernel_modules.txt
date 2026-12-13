@@ -1,0 +1,273 @@
+# $ adb shell lsmod 2>&1; cat /proc/modules 2>&1 | head -200; ls /vendor/lib/modules /vendor_dlkm/lib/modules /system_dlkm/lib/modules 2>&1
+
+Module                  Size  Used by
+pvrsrvkm             1257472  182 
+tranbootprof           20480  0 
+tnek                   16384  1 
+transsion_resmonitor    16384  0 
+galaxycore_gc7272     147456  0 
+tlsc6x                 90112  0 
+omnivision_td4160     802816  0 
+chipone_icnl99xx      262144  0 
+adaptive_ts            45056  4 galaxycore_gc7272,tlsc6x,omnivision_td4160,chipone_icnl99xx
+sprd_uid               16384  0 
+sprd_coresight_replicator    16384  0 
+sprd_coresight_funnel    16384  0 
+sprd_coresight_tmc     24576  0 
+sprd_coresight         53248  3 sprd_coresight_replicator,sprd_coresight_funnel,sprd_coresight_tmc
+s9863a_serdes          16384  0 
+mipiserdes_base        16384  1 s9863a_serdes
+jpg                    32768  0 
+sprd_cpp               73728  0 
+sprd_camera           946176  1 sprd_cpp
+sprd_sensor            73728  1 sprd_camera
+sprd_flash_drv         53248  1 sprd_camera
+vpu                    36864  0 
+sprd_vsp_pw_domain     16384  0 
+sprd_camsys_pw_domain    53248  4 jpg,sprd_cpp,sprd_camera,sprd_sensor
+focaltech_fp           57344  2 
+fpsensor_fp            28672  0 
+silead_fp              32768  0 
+goodix_fp              28672  0 
+sprd_drm              671744  6 adaptive_ts,silead_fp,goodix_fp
+sprd_gsp              192512  1 sprd_drm
+sprd_disp_pm_domain_sharkl3    16384  0 
+sprd_dmabuf            28672  2 sprd_cpp,sprd_camera
+sprd_fm                90112  0 
+sprdbt_tty             53248  2 
+sprd_wlan_combo       507904  0 
+unisoc_gnss_pmnotify_ctl    16384  1 
+unisoc_gnss_dbg        16384  1 
+unisoc_gnss_common_ctl_all    24576  1 unisoc_gnss_pmnotify_ctl
+unisoc_wcn_bsp        458752  4 sprd_fm,sprdbt_tty,sprd_wlan_combo,unisoc_gnss_common_ctl_all
+system_heap            20480  64 [permanent]
+unisoc_iommu           61440  7 jpg,sprd_cpp,sprd_camera,vpu,sprd_drm,sprd_gsp,system_heap
+sprd_2stage_dmaengine_pcm    49152  2 
+snd_soc_sprd_i2s_card    16384  0 [permanent]
+sprd_cpu_cooling       20480  0 
+sprd_i2s               24576  3 sprd_2stage_dmaengine_pcm,snd_soc_sprd_i2s_card
+snd_soc_sprd_dummy_codec    16384  0 
+snd_soc_sprd_codec_sc2721_power_dev    20480  0 [permanent]
+snd_soc_sprd_codec_sc2721_power    16384  16 
+snd_soc_sprd_codec_sc2721   135168  1 [permanent]
+snd_soc_sprd_vbc_r1p0v3   102400  3 sprd_2stage_dmaengine_pcm,snd_soc_sprd_codec_sc2721,[permanent]
+snd_soc_sprd_vaudio    16384  2 snd_soc_sprd_vbc_r1p0v3
+snd_soc_sprd_card      49152  8 sprd_2stage_dmaengine_pcm,snd_soc_sprd_i2s_card,sprd_i2s,snd_soc_sprd_codec_sc2721_power,snd_soc_sprd_codec_sc2721,snd_soc_sprd_vbc_r1p0v3,snd_soc_sprd_vaudio,[permanent]
+sprd_ddr_dvfs          32768  0 
+saudio                 32768  1 
+sprd_apipe             16384  3 
+audio_mem              28672  1 sprd_2stage_dmaengine_pcm
+ims_bridge             69632  0 
+trusty_tui             16384  0 
+sdcard_debug           16384  0 
+sprd_cache_print       16384  0 
+sensorhub              45056  4 adaptive_ts
+kfifo_buf              16384  1 sensorhub
+trusty_log             16384  0 
+regmap_hook            16384  0 
+pvrsrvkm 1257472 182 - Live 0x00000000 (O)
+tranbootprof 20480 0 - Live 0x00000000
+tnek 16384 1 - Live 0x00000000
+transsion_resmonitor 16384 0 - Live 0x00000000
+galaxycore_gc7272 147456 0 - Live 0x00000000 (O)
+tlsc6x 90112 0 - Live 0x00000000 (O)
+omnivision_td4160 802816 0 - Live 0x00000000 (O)
+chipone_icnl99xx 262144 0 - Live 0x00000000 (O)
+adaptive_ts 45056 4 galaxycore_gc7272,tlsc6x,omnivision_td4160,chipone_icnl99xx, Live 0x00000000 (O)
+sprd_uid 16384 0 - Live 0x00000000
+sprd_coresight_replicator 16384 0 - Live 0x00000000
+sprd_coresight_funnel 16384 0 - Live 0x00000000
+sprd_coresight_tmc 24576 0 - Live 0x00000000
+sprd_coresight 53248 3 sprd_coresight_replicator,sprd_coresight_funnel,sprd_coresight_tmc, Live 0x00000000
+s9863a_serdes 16384 0 - Live 0x00000000
+mipiserdes_base 16384 1 s9863a_serdes, Live 0x00000000
+jpg 32768 0 - Live 0x00000000 (O)
+sprd_cpp 73728 0 - Live 0x00000000 (O)
+sprd_camera 946176 1 sprd_cpp, Live 0x00000000 (O)
+sprd_sensor 73728 1 sprd_camera, Live 0x00000000 (O)
+sprd_flash_drv 53248 1 sprd_camera, Live 0x00000000 (O)
+vpu 36864 0 - Live 0x00000000 (O)
+sprd_vsp_pw_domain 16384 0 - Live 0x00000000 (O)
+sprd_camsys_pw_domain 53248 4 jpg,sprd_cpp,sprd_camera,sprd_sensor, Live 0x00000000 (O)
+focaltech_fp 57344 2 - Live 0x00000000 (O)
+fpsensor_fp 28672 0 - Live 0x00000000 (O)
+silead_fp 32768 0 - Live 0x00000000 (O)
+goodix_fp 28672 0 - Live 0x00000000 (O)
+sprd_drm 671744 6 adaptive_ts,silead_fp,goodix_fp, Live 0x00000000 (O)
+sprd_gsp 192512 1 sprd_drm, Live 0x00000000 (O)
+sprd_disp_pm_domain_sharkl3 16384 0 - Live 0x00000000
+sprd_dmabuf 28672 2 sprd_cpp,sprd_camera, Live 0x00000000 (O)
+sprd_fm 90112 0 - Live 0x00000000 (O)
+sprdbt_tty 53248 2 - Live 0x00000000 (O)
+sprd_wlan_combo 507904 0 - Live 0x00000000 (O)
+unisoc_gnss_pmnotify_ctl 16384 1 - Live 0x00000000 (O)
+unisoc_gnss_dbg 16384 1 - Live 0x00000000 (O)
+unisoc_gnss_common_ctl_all 24576 1 unisoc_gnss_pmnotify_ctl, Live 0x00000000 (O)
+unisoc_wcn_bsp 458752 4 sprd_fm,sprdbt_tty,sprd_wlan_combo,unisoc_gnss_common_ctl_all, Live 0x00000000 (O)
+system_heap 20480 64 [permanent], Live 0x00000000
+unisoc_iommu 61440 7 jpg,sprd_cpp,sprd_camera,vpu,sprd_drm,sprd_gsp,system_heap, Live 0x00000000
+sprd_2stage_dmaengine_pcm 49152 2 - Live 0x00000000 (O)
+snd_soc_sprd_i2s_card 16384 0 [permanent], Live 0x00000000 (O)
+sprd_cpu_cooling 20480 0 - Live 0x00000000
+sprd_i2s 24576 3 sprd_2stage_dmaengine_pcm,snd_soc_sprd_i2s_card, Live 0x00000000 (O)
+snd_soc_sprd_dummy_codec 16384 0 - Live 0x00000000 (O)
+snd_soc_sprd_codec_sc2721_power_dev 20480 0 [permanent], Live 0x00000000 (O)
+snd_soc_sprd_codec_sc2721_power 16384 16 - Live 0x00000000 (O)
+snd_soc_sprd_codec_sc2721 135168 1 [permanent], Live 0x00000000 (O)
+snd_soc_sprd_vbc_r1p0v3 102400 3 sprd_2stage_dmaengine_pcm,snd_soc_sprd_codec_sc2721,[permanent], Live 0x00000000 (O)
+snd_soc_sprd_vaudio 16384 2 snd_soc_sprd_vbc_r1p0v3, Live 0x00000000 (O)
+snd_soc_sprd_card 49152 8 sprd_2stage_dmaengine_pcm,snd_soc_sprd_i2s_card,sprd_i2s,snd_soc_sprd_codec_sc2721_power,snd_soc_sprd_codec_sc2721,snd_soc_sprd_vbc_r1p0v3,snd_soc_sprd_vaudio,[permanent], Live 0x00000000 (O)
+sprd_ddr_dvfs 32768 0 - Live 0x00000000
+saudio 32768 1 - Live 0x00000000 (O)
+sprd_apipe 16384 3 - Live 0x00000000 (O)
+audio_mem 28672 1 sprd_2stage_dmaengine_pcm, Live 0x00000000 (O)
+ims_bridge 69632 0 - Live 0x00000000
+trusty_tui 16384 0 - Live 0x00000000
+sdcard_debug 16384 0 - Live 0x00000000
+sprd_cache_print 16384 0 - Live 0x00000000
+sensorhub 45056 4 adaptive_ts, Live 0x00000000
+kfifo_buf 16384 1 sensorhub, Live 0x00000000
+trusty_log 16384 0 - Live 0x00000000
+regmap_hook 16384 0 - Live 0x00000000
+ls: /system_dlkm/lib/modules: Permission denied
+/vendor/lib/modules:
+adaptive-ts.ko
+audio_mem.ko
+chipone_icnl99xx.ko
+flash_ic_ocp8137.ko
+focaltech_fp.ko
+fpsensor_fp.ko
+galaxycore_gc7272.ko
+goodix_fp.ko
+ims_bridge.ko
+init.insmod.cfg
+jpg.ko
+kprobe_block.ko
+mipiserdes_base.ko
+modules.alias
+modules.dep
+modules.load
+modules.load.cali
+modules.load.charger
+modules.softdep
+omnivision_td4160.ko
+pvrsrvkm.ko
+s9863a_serdes.ko
+saudio.ko
+sdcard_debug.ko
+silead_fp.ko
+snd-soc-sprd-card.ko
+snd-soc-sprd-codec-sc2721-power-dev.ko
+snd-soc-sprd-codec-sc2721-power.ko
+snd-soc-sprd-codec-sc2721.ko
+snd-soc-sprd-dummy-codec.ko
+snd-soc-sprd-i2s-card.ko
+snd-soc-sprd-vaudio.ko
+snd-soc-sprd-vbc-r1p0v3.ko
+sprd-2stage-dmaengine-pcm.ko
+sprd-dmabuf.ko
+sprd-drm.ko
+sprd-gsp.ko
+sprd-i2s.ko
+sprd-vsp-pw-domain.ko
+sprd_apipe.ko
+sprd_camera.ko
+sprd_camsys_pw_domain.ko
+sprd_coresight-funnel.ko
+sprd_coresight-replicator.ko
+sprd_coresight-tmc.ko
+sprd_coresight.ko
+sprd_cpp.ko
+sprd_cpu_cooling.ko
+sprd_ddr_dvfs.ko
+sprd_disp_pm_domain_sharkl3.ko
+sprd_flash_drv.ko
+sprd_fm.ko
+sprd_sensor.ko
+sprd_uid.ko
+sprd_wlan_combo.ko
+sprdbt_tty.ko
+system_heap.ko
+tlsc6x.ko
+tnek.ko
+tranbootprof.ko
+transsion_resmonitor.ko
+trusty-tui.ko
+unisoc-iommu.ko
+unisoc_gnss_common_ctl_all.ko
+unisoc_gnss_dbg.ko
+unisoc_gnss_pmnotify_ctl.ko
+unisoc_wcn_bsp.ko
+vpu.ko
+
+/vendor_dlkm/lib/modules:
+adaptive-ts.ko
+audio_mem.ko
+chipone_icnl99xx.ko
+flash_ic_ocp8137.ko
+focaltech_fp.ko
+fpsensor_fp.ko
+galaxycore_gc7272.ko
+goodix_fp.ko
+ims_bridge.ko
+init.insmod.cfg
+jpg.ko
+kprobe_block.ko
+mipiserdes_base.ko
+modules.alias
+modules.dep
+modules.load
+modules.load.cali
+modules.load.charger
+modules.softdep
+omnivision_td4160.ko
+pvrsrvkm.ko
+s9863a_serdes.ko
+saudio.ko
+sdcard_debug.ko
+silead_fp.ko
+snd-soc-sprd-card.ko
+snd-soc-sprd-codec-sc2721-power-dev.ko
+snd-soc-sprd-codec-sc2721-power.ko
+snd-soc-sprd-codec-sc2721.ko
+snd-soc-sprd-dummy-codec.ko
+snd-soc-sprd-i2s-card.ko
+snd-soc-sprd-vaudio.ko
+snd-soc-sprd-vbc-r1p0v3.ko
+sprd-2stage-dmaengine-pcm.ko
+sprd-dmabuf.ko
+sprd-drm.ko
+sprd-gsp.ko
+sprd-i2s.ko
+sprd-vsp-pw-domain.ko
+sprd_apipe.ko
+sprd_camera.ko
+sprd_camsys_pw_domain.ko
+sprd_coresight-funnel.ko
+sprd_coresight-replicator.ko
+sprd_coresight-tmc.ko
+sprd_coresight.ko
+sprd_cpp.ko
+sprd_cpu_cooling.ko
+sprd_ddr_dvfs.ko
+sprd_disp_pm_domain_sharkl3.ko
+sprd_flash_drv.ko
+sprd_fm.ko
+sprd_sensor.ko
+sprd_uid.ko
+sprd_wlan_combo.ko
+sprdbt_tty.ko
+system_heap.ko
+tlsc6x.ko
+tnek.ko
+tranbootprof.ko
+transsion_resmonitor.ko
+trusty-tui.ko
+unisoc-iommu.ko
+unisoc_gnss_common_ctl_all.ko
+unisoc_gnss_dbg.ko
+unisoc_gnss_pmnotify_ctl.ko
+unisoc_wcn_bsp.ko
+vpu.ko
+
+# exit=1

@@ -1,0 +1,10 @@
+[15:35:13] label=tier1-261110V1375 battery=100% out=/media/mohd-hp/3lawi hard disk/SwordOS/benchmarks/results/tier1-261110V1375-20261213-153512
+[15:35:13] Rebooting for boot-time measurement
+[15:36:05] boot_completed after 51.208544810 s
+[15:36:05] Waiting for the phone to be unlocked (unlock it on screen if prompted)...
+[15:36:25] disabled packages after boot: 12
+[15:36:26] Idling 180s on the home screen (do not touch the phone)
+[15:39:32] App launches: 7 apps x 5 runs (process-cold, -S)
+[15:43:20] Scroll smoothness test (Settings)
+[15:43:44] Storage I/O test (writes ~2.5 GB of temp data to /data/local/tmp)
+[15:44:11] Done. Summarising.

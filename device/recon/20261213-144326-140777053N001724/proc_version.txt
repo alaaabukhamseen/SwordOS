@@ -1,0 +1,5 @@
+# $ adb shell cat /proc/version
+
+Linux version 5.15.197-android13-8-835610-g64950d3c112d-dirty-ab1296 (build-user@build-host) (Android (8508608, based on r450784e) clang version 14.0.7 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6), LLD 14.0.7) #1 SMP PREEMPT Thu Oct 29 17:19:23 CST 2026
+
+# exit=0

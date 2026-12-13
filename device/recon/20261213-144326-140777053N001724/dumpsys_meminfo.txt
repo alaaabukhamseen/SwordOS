@@ -1,0 +1,10 @@
+# $ adb shell dumpsys meminfo
+
+
+*** SERVICE 'meminfo' DUMP TIMEOUT (10000ms) EXPIRED ***
+
+
+*** SERVICE 'meminfo' DUMP TIMEOUT (10000ms) EXPIRED ***
+
+
+# exit=0

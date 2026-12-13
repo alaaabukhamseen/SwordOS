@@ -1,0 +1,28 @@
+# $ adb shell pm list packages -3
+
+package:com.rlk.weathers
+package:com.google.android.apps.photos
+package:com.lemon.lvoverseas
+package:com.transsion.notebook
+package:water.sort.puzzle.game.color.sorting.free
+package:com.transsion.compass
+package:com.oakever.jigsawcard
+package:ball.sort.puzzle.color.sorting.bubble.games
+package:com.transsion.magicshow
+package:com.quran.quranaudio.online
+package:com.camerasideas.instashot
+package:com.google.android.safetycore
+package:com.transsion.calendar
+package:com.facebook.lite
+package:com.calculator.applock.photovault.hideapp.safe
+package:com.smartlife.nebula
+package:com.calculator.hideu
+package:sa.nhc.fusionsshr
+package:com.vitastudio.mahjong
+package:com.einnovation.temu
+package:com.freecash.app2
+package:com.transsion.calculator
+package:com.transsion.soundrecorder
+package:com.funbase.xradio
+
+# exit=0

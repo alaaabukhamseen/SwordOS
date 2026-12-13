@@ -84,6 +84,8 @@ fi
 
 sh_ settings put global stay_on_while_plugged_in 7
 wait_unlocked
+sh_ pm list packages -d | sort > "$OUT/disabled_packages.txt"
+log "disabled packages after boot: $(wc -l < "$OUT/disabled_packages.txt")"
 sh_ input keyevent KEYCODE_HOME
 
 # ---- 2. idle memory / cpu ---------------------------------------------------

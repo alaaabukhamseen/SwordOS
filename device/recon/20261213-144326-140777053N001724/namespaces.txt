@@ -1,0 +1,9 @@
+# $ adb shell ls -l /proc/self/ns
+
+total 0
+lrwxrwxrwx 1 shell shell 0 2026-12-13 14:43 cgroup -> cgroup:[4026531835]
+lrwxrwxrwx 1 shell shell 0 2026-12-13 14:43 mnt -> mnt:[4026532454]
+lrwxrwxrwx 1 shell shell 0 2026-12-13 14:43 net -> net:[4026531840]
+lrwxrwxrwx 1 shell shell 0 2026-12-13 14:43 uts -> uts:[4026531838]
+
+# exit=0

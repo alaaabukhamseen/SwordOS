@@ -1,0 +1,98 @@
+{
+  "dir": "stock-261110V1375-20261213-150921",
+  "fingerprint": "Itel/A669L-OP-F1/itel-A669L:14/UP1A.231005.007/261110V1375:user/release-keys",
+  "boot_wall_s": 51.1,
+  "boot_events_ms": {
+    "boot_progress_start": 8961,
+    "boot_progress_preload_start": 10496,
+    "boot_progress_preload_end": 13719,
+    "boot_progress_system_run": 14596,
+    "boot_progress_pms_start": 16022,
+    "boot_progress_pms_system_scan_start": 17214,
+    "boot_progress_pms_data_scan_start": 20896,
+    "boot_progress_pms_scan_end": 21567,
+    "boot_progress_pms_ready": 22338,
+    "boot_progress_ams_ready": 28120,
+    "boot_progress_enable_screen": 33351,
+    "sf_stop_bootanim": 38127,
+    "wm_boot_animation_done": 38129
+  },
+  "idle_mem_kb": {
+    "MemTotal": 1914960,
+    "MemFree": 80820,
+    "MemAvailable": 965116,
+    "Cached": 979672,
+    "AnonPages": 181480,
+    "SwapTotal": 1436216,
+    "SwapFree": 800644
+  },
+  "idle_dumpsys_kb": {
+    "Used RAM": 1197305,
+    "Free RAM": 930355,
+    "Lost RAM": 182219,
+    "zram_physical": 207756,
+    "swap_used": 613436
+  },
+  "idle_process_count": 623,
+  "idle_cpu_busy_pct": 7.13,
+  "launch_ms": {
+    "com.android.settings": {
+      "median": 729,
+      "min": 679,
+      "max": 1396,
+      "n": 5
+    },
+    "com.transsion.calculator": {
+      "median": 581,
+      "min": 558,
+      "max": 764,
+      "n": 5
+    },
+    "com.transsion.deskclock": {
+      "median": 961,
+      "min": 905,
+      "max": 1404,
+      "n": 5
+    },
+    "com.google.android.apps.messaging": {
+      "median": 798,
+      "min": 751,
+      "max": 1312,
+      "n": 5
+    },
+    "com.android.chrome": {
+      "median": 958,
+      "min": 846,
+      "max": 1268,
+      "n": 5
+    },
+    "com.transsion.camera": {
+      "median": 895,
+      "min": 849,
+      "max": 1205,
+      "n": 5
+    },
+    "com.android.vending": {
+      "median": 1134,
+      "min": 1074,
+      "max": 1613,
+      "n": 5
+    }
+  },
+  "launch_ms_median_all": 895,
+  "scroll_settings": {
+    "frames": 1138,
+    "janky": 10,
+    "janky_pct": 0.88,
+    "p50_ms": 18,
+    "p90_ms": 26,
+    "p95_ms": 29,
+    "p99_ms": 31
+  },
+  "io_seq_write_MBps": 196.9,
+  "io_seq_read_MBps": 159.1,
+  "battery_start_end": [
+    100,
+    100
+  ]
+}

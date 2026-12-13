@@ -1,0 +1,5 @@
+# $ adb shell getenforce
+
+Enforcing
+
+# exit=0

@@ -1,0 +1,242 @@
+# $ adb shell cat /vendor/etc/vintf/manifest.xml 2>&1; ls /vendor/etc/vintf/manifest 2>&1
+
+<!--
+    Input:
+        fpsensor_factory_manifest.xml
+        manifest_focaltech.xml
+        manifest_tranlog.xml
+        manifest_tranlogconfig.xml
+        manifest_trandatacenter.xml
+        manifest.xml
+        manifest_boot.xml
+        manifest_network.xml
+-->
+<manifest version="5.0" type="device" target-level="7">
+    <hal format="hidl">
+        <name>android.hardware.audio</name>
+        <transport>hwbinder</transport>
+        <version>7.1</version>
+        <interface>
+            <name>IDevicesFactory</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@7.1::IDevicesFactory/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.audio.effect</name>
+        <transport>hwbinder</transport>
+        <version>7.0</version>
+        <interface>
+            <name>IEffectsFactory</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@7.0::IEffectsFactory/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.bluetooth</name>
+        <transport>hwbinder</transport>
+        <version>1.1</version>
+        <interface>
+            <name>IBluetoothHci</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.1::IBluetoothHci/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.boot</name>
+        <transport>hwbinder</transport>
+        <version>1.2</version>
+        <interface>
+            <name>IBootControl</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.2::IBootControl/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.broadcastradio</name>
+        <transport>hwbinder</transport>
+        <version>2.0</version>
+        <interface>
+            <name>IBroadcastRadio</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@2.0::IBroadcastRadio/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.camera.provider</name>
+        <transport>hwbinder</transport>
+        <version>2.4</version>
+        <interface>
+            <name>ICameraProvider</name>
+            <instance>legacy/0</instance>
+        </interface>
+        <fqname>@2.4::ICameraProvider/legacy/0</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.graphics.allocator</name>
+        <transport>hwbinder</transport>
+        <version>4.0</version>
+        <interface>
+            <name>IAllocator</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@4.0::IAllocator/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.graphics.composer</name>
+        <transport>hwbinder</transport>
+        <version>2.4</version>
+        <interface>
+            <name>IComposer</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@2.4::IComposer/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.graphics.mapper</name>
+        <transport arch="32+64">passthrough</transport>
+        <version>4.0</version>
+        <interface>
+            <name>IMapper</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@4.0::IMapper/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.media.omx</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IOmx</name>
+            <instance>default</instance>
+        </interface>
+        <interface>
+            <name>IOmxStore</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::IOmx/default</fqname>
+        <fqname>@1.0::IOmxStore/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.renderscript</name>
+        <transport arch="32+64">passthrough</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IDevice</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::IDevice/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.focaltech.fingerprint</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IFocalFingerprintService</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::IFocalFingerprintService/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.fpsensor.hardware.fpsensorhidlsvc</name>
+        <transport>hwbinder</transport>
+        <version>2.0</version>
+        <interface>
+            <name>IFpsensorHidlSvc</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@2.0::IFpsensorHidlSvc/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.sprd.hardware.connmgr</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IConnmgr</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::IConnmgr/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.sprd.hardware.enhance</name>
+        <interface>
+            <name>IEnhance</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>IEnhance/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.sprd.hardware.network</name>
+        <fqname>INetworkControl/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.transsion.hardware.trandatacenter</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>ITranDataCenter</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::ITranDataCenter/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.transsion.hardware.tranlog</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>ITranLog</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::ITranLog/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.transsion.hardware.tranlogconfig</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>ITranLogConfig</name>
+            <instance>default</instance>
+        </interface>
+        <fqname>@1.0::ITranLogConfig/default</fqname>
+    </hal>
+    <sepolicy>
+        <version>33.0</version>
+    </sepolicy>
+</manifest>
+android.hardware.biometrics.fingerprint@2.1-service.xml
+android.hardware.cas@1.2-service-lazy.xml
+android.hardware.drm-service.clearkey.xml
+android.hardware.gatekeeper@1.0-service.trusty.xml
+android.hardware.health-service.example.xml
+android.hardware.security.keymint@2.0-unisoc.service.trusty.xml
+android.hardware.sensors-multihal.xml
+android.hardware.usb-service.unisoc.xml
+android.hardware.wifi.hostapd.xml
+android.hardware.wifi.supplicant.xml
+android.hardware.wifi@1.0-service.xml
+bluetooth_audio.xml
+combinedservice.xml
+cplog_svc-default.xml
+enhance-default.xml
+face-default.xml
+identity-default.xml
+ifaa-default.xml
+manifest_android.hardware.drm-service.widevine.xml
+manifest_dualsim.xml
+manifest_media_c2_V1_1_unisoc.xml
+manifest_tneengine.xml
+network-default.xml
+power.stats-default.xml
+soter_default.xml
+trusty-default.xml
+tui-default.xml
+unionpnp_service-default.xml
+vendor-fingerprintmmi-default.xml
+vendor-power-default.xml
+vendor-tool-default.xml
+vendor.sprd.gnss-default.xml
+vendor.sprd.hardware.boot@1.2.xml
+vendor.transsion.hardware.security.trancriticalparavfy@1.0-service.xml
+vendor.transsion.hardware.tranfacaidl-service.xml
+
+# exit=0

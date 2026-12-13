@@ -1,0 +1,5 @@
+[14:40:16] label=stock-clean battery=100% out=/media/mohd-hp/3lawi hard disk/SwordOS/benchmarks/results/stock-clean-20261213-144016
+[14:40:16] Rebooting for boot-time measurement
+[14:42:27] boot_completed after 130.130430913 s
+[14:42:27] Waiting for the phone to be unlocked (unlock it on screen if prompted)...
+[14:42:38] Idling 180s on the home screen (do not touch the phone)

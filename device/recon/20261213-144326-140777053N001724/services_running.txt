@@ -1,0 +1,117 @@
+# $ adb shell dumpsys activity services 2>&1 | grep -E "ServiceRecord" | head -200
+
+  * ServiceRecord{e423754 u0 com.google.android.gms/.nearby.presence.service.LifeCycleService}
+  * ServiceRecord{d1f8073 u0 com.google.android.gms/.play.integrity.api.service.IntegrityApiPersistentService}
+  * ServiceRecord{41d7c39 u0 com.google.android.gms/.chimera.PersistentInternalBoundBrokerService}
+  * ServiceRecord{fb97664 u0 com.google.android.gms/.ads.identifier.service.AdvertisingIdService}
+  * ServiceRecord{654c29b u0 com.google.android.networkstack.tethering/com.android.networkstack.tethering.TetheringService}
+  * ServiceRecord{165f8bf u0 com.google.android.gms/.nearby.sharing.ReceiveSurfaceService}
+  * ServiceRecord{12d257d u0 com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain}
+  * ServiceRecord{430931c u0 com.transsion.overlaysuw/.ConfigService}
+  * ServiceRecord{8d38ed8 u0 com.android.unisoc.telephony.server/.RadioInteractorService}
+  * ServiceRecord{e004de2 u0 com.hoffnung/.TPMSService}
+  * ServiceRecord{10f5064 u0 com.transsnet.store/com.transsnet.launcherlib.services.DistributeService}
+  * ServiceRecord{90b65a2 u0 com.android.systemui/.keyguard.KeyguardService}
+  * ServiceRecord{12bb00a u0 com.google.android.gms/.measurement.service.MeasurementBrokerService}
+  * ServiceRecord{5213e18 u0 com.google.android.gms/.droidguard.DroidGuardService}
+  * ServiceRecord{173952a u0 com.android.bluetooth/.btservice.AdapterService}
+  * ServiceRecord{ae9c8eb u0 com.android.vending/com.google.android.finsky.developergroupidinfo.DeveloperGroupIdInfoService}
+  * ServiceRecord{1e66755 u0 com.transsion.plat.appupdate/com.transsion.osupdate.service.OSDownLoadService}
+  * ServiceRecord{84a298 u0 com.google.android.gms/.auth.setup.devicesignals.LockScreenService}
+  * ServiceRecord{8b84758 u0 com.google.android.gms/.gcm.GcmService}
+  * ServiceRecord{b719b3f u0 com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps}
+  * ServiceRecord{30b9590 u0 com.android.bluetooth/.bas.BatteryService}
+  * ServiceRecord{cbe3453 u0 com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService}
+  * ServiceRecord{68fb6aa u0 com.google.android.go.networkstack/com.android.server.NetworkStackService}
+  * ServiceRecord{75585f3 u0 com.google.android.gms/.stats.eastworld.EastworldService}
+  * ServiceRecord{3b92e65 u0 com.google.android.gms/.chimera.PersistentApiService}
+  * ServiceRecord{fa4c549 u0 com.android.systemui/.wallpapers.ImageWallpaper}
+  * ServiceRecord{ab71286 u0 com.google.android.gms/.location.geocode.GeocodeService}
+  * ServiceRecord{3242601 u0 com.android.phone/com.android.internal.telephony.CellularNetworkService}
+  * ServiceRecord{4ea5138 u0 com.transsion.camera/.persistent.CameraAppService}
+  * ServiceRecord{36c7fc0 u0 com.google.android.gms/.chimera.PersistentBoundBrokerService}
+  * ServiceRecord{f217b2e u0 com.google.android.gms/.statementservice.OperationService}
+  * ServiceRecord{3e6518 u0 com.android.bluetooth/.gatt.GattService}
+  * ServiceRecord{44e7464 u0 com.google.android.gms/.chimera.GmsBoundBrokerService}
+  * ServiceRecord{450905c u0 com.google.android.gms/.chimera.GmsApiService}
+  * ServiceRecord{f3c286b u0 com.transsion.sru/.service.SRUService}
+  * ServiceRecord{67c02bd u0 com.google.android.gms/.findmydevice.spot.bleadvertising.OfflineBeaconService_Persistent}
+  * ServiceRecord{76b86e u0 com.calculator.applock.photovault.hideapp.safe/com.google.firebase.sessions.SessionLifecycleService}
+  * ServiceRecord{a6a0376 u0 com.unisoc.wifi/.UniWifiService}
+  * ServiceRecord{e887a90 u0 com.google.android.gms/.nearby.sharing.SendSurfaceService}
+  * ServiceRecord{884071c u0 com.android.bluetooth/.pbap.BluetoothPbapService}
+  * ServiceRecord{8e92fc6 u0 com.google.android.gms/com.google.android.location.fused.FusedLocationService}
+  * ServiceRecord{8410e90 u0 com.google.android.gms/.phenotype.service.sync.PhenotypeConfigurator}
+  * ServiceRecord{bdf7a89 u0 com.google.android.gms/.gcm.nts.SchedulerService}
+  * ServiceRecord{67f5f70 u0 com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+  * ServiceRecord{5a3b309 u0 com.hoffnung/com.transsion.aibox.service.AiBoxService}
+  * ServiceRecord{99ecec4 u0 com.google.android.gms/.auth.api.proxy.AuthService}
+  * ServiceRecord{2f05a9b u0 com.android.vending/com.google.frameworks.client.data.android.server.play.BackgroundProcessEndpointService}
+  * ServiceRecord{65ee30c u0 com.spreadtrum.ims/.IwlanQualifiedNetworksService}
+  * ServiceRecord{53bb1d5 u0 com.android.bluetooth/.a2dp.A2dpService}
+  * ServiceRecord{c97bc09 u0 com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+  * ServiceRecord{e06a505 u0 com.android.phone/com.android.internal.telephony.data.CellularDataService}
+  * ServiceRecord{7be2463 u0 com.google.android.apps.photos/.jobqueue.PhotosJobQueueJobsService}
+  * ServiceRecord{6f0669f u0 com.transsion.uxdetector/.AiService}
+  * ServiceRecord{a45f48c u0 com.google.android.gms/.thunderbird.EmergencyPersistentService}
+  * ServiceRecord{d618b56 u0 com.spreadtrum.ims/.IwlanNetworkService}
+  * ServiceRecord{7de9731 u0 com.android.systemui/.SystemUIService}
+  * ServiceRecord{8ea6225 u0 android/.hardware.location.GeofenceHardwareService}
+  * ServiceRecord{301efe1 u0 com.google.android.gms/.chimera.GmsIntentOperationService}
+  * ServiceRecord{407ed53 u0 com.google.android.gms/.chimera.PersistentDirectBootAwareApiService}
+  * ServiceRecord{63486a8 u0 com.android.bluetooth/.hid.HidDeviceService}
+  * ServiceRecord{def9d4f u0 com.google.android.ext.services/android.ext.services.notification.Assistant}
+  * ServiceRecord{e85b546 u0 com.transsion.itel.launcher/com.transsion.xlauncher.popup.NotificationListener}
+  * ServiceRecord{2eceb0c u0 com.google.android.gms/.auth.trustagent.GoogleTrustAgent}
+  * ServiceRecord{bf77cd6 u0 com.google.android.gms/.location.persistent.LocationPersistentService}
+  * ServiceRecord{616e038 u0 com.google.android.gms/.nearby.discovery.service.DiscoveryService}
+  * ServiceRecord{272b64d u0 com.google.android.gms/com.google.android.location.internal.PendingIntentCallbackService}
+  * ServiceRecord{956cfd8 u0 com.google.android.gms/.fido.authenticator.service.AuthenticatorService}
+  * ServiceRecord{d3ba156 u0 com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskJobService}
+  * ServiceRecord{1917812 u0 com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService}
+  * ServiceRecord{3e22b00 u0 com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService}
+  * ServiceRecord{c47a7fb u0 com.android.phone/com.transsion.phone.network.DeviceLockQueryService}
+  * ServiceRecord{51a7935 u0 com.android.systemui/.dump.SystemUIAuxiliaryDumpService}
+  * ServiceRecord{16b7ad5 u0 com.google.android.gms/com.google.android.location.network.NetworkLocationService}
+  * ServiceRecord{5d7dfd2 u0 com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService}
+  * ServiceRecord{b602b38 u0 com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME}
+  * ServiceRecord{1f3a53b u0 com.transsion.itel.launcher/com.android.quickstep.src.com.android.quickstep.TouchInteractionService}
+  * ServiceRecord{fe9a2e9 u0 com.android.server.telecom/.components.TelecomService}
+  * ServiceRecord{1f2c2db u0 com.facebook.lite/com.facebook.rti.push.service.FbnsService}
+  * ServiceRecord{2d983b8 u0 com.transsion.batterylab/.BatteryLabService}
+  * ServiceRecord{68eacca u0 com.google.android.gms/.nearby.sharing.SharingTileService}
+  * ServiceRecord{634fecb u0 com.android.bluetooth/.hfp.HeadsetService}
+  * ServiceRecord{2ed62b8 u0 com.spreadtrum.ims/.ImsAdapterService}
+  * ServiceRecord{87d14cc u0 com.facebook.services/com.facebook.oxygen.services.fbns.PreloadedFbnsService}
+  * ServiceRecord{151db0e u0 com.transsion.plat.appupdate/com.transsion.attribution.service.AttributionService}
+  * ServiceRecord{dc5f1bc u0 com.transsion.trancare/.frameworks.cloudengine.CloudEngineService}
+  * ServiceRecord{3781a8c u0 com.google.android.apps.photos/.jobqueue.PhotosOfflineJobQueueJobsService}
+  * ServiceRecord{b313714 u0 com.transsion.plat.appupdate/com.transsion.appupdate.service.CoreService}
+  * ServiceRecord{19554a9 u0 com.android.ons/.OpportunisticNetworkService}
+  * ServiceRecord{aad17b2 u0 com.google.android.gms/.common.stats.GmsCoreStatsService}
+  * ServiceRecord{c4b76c5 u0 com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService}
+  * ServiceRecord{e9685d0 u0 com.google.android.gms/.chimera.GmsInternalBoundBrokerService}
+  * ServiceRecord{97df115 u0 com.google.android.gms/.chimera.UnstableInternalBoundBrokerService}
+  * ServiceRecord{c82aea3 u0 com.transsion.trancare/.MainService}
+  * ServiceRecord{eea30a u0 com.transsion.tabe/.services.TabeMainService}
+  * ServiceRecord{c6abeb5 u0 com.android.bluetooth/.map.BluetoothMapService}
+  * ServiceRecord{faefd15 u0 com.transsion.tranengine/.EngineService}
+  * ServiceRecord{e3a8867 u0 com.scorpio.securitycom/com.scorpio.service.KeepAliveService}
+  * ServiceRecord{958b510 u0 com.unisoc.phone/.UniPhoneService}
+  * ServiceRecord{415843c u0 com.android.phone/.TelephonyDebugService}
+  * ServiceRecord{bf95bf9 u0 com.android.bluetooth/.hid.HidHostService}
+  * ServiceRecord{486c88c u0 com.android.vending/com.google.android.finsky.services.LicensingService}
+  * ServiceRecord{526386a u0 com.spreadtrum.ims/.IwlanDataService}
+  * ServiceRecord{ba0b6bd u0 com.spreadtrum.ims/.n3am.vowifi.WFCStateMonitorService}
+  * ServiceRecord{c559131 u0 com.android.bluetooth/.opp.BluetoothOppService}
+  * ServiceRecord{4911bf0 u0 com.android.bluetooth/.pan.PanService}
+  * ServiceRecord{d929651 u0 com.android.bluetooth/.avrcp.AvrcpTargetService}
+  * ServiceRecord{506e97e u0 com.google.android.cellbroadcastservice/com.android.cellbroadcastservice.DefaultCellBroadcastService}
+  * Starting bg ServiceRecord{faefd15 u0 com.transsion.tranengine/.EngineService}
+  * Starting bg ServiceRecord{2d983b8 u0 com.transsion.batterylab/.BatteryLabService}
+  * Starting bg ServiceRecord{6f0669f u0 com.transsion.uxdetector/.AiService}
+  * Starting bg ServiceRecord{1f2c2db u0 com.facebook.lite/com.facebook.rti.push.service.FbnsService}
+  * Restarting ServiceRecord{faefd15 u0 com.transsion.tranengine/.EngineService}
+  * Restarting ServiceRecord{f3c286b u0 com.transsion.sru/.service.SRUService}
+
+# exit=0
