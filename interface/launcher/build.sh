@@ -17,7 +17,7 @@ mkdir -p "$W"/{res,gen,classes,dex} "$OUT"
 "$BT/aapt2" compile --dir "$HERE/res" -o "$W/res/res.zip"
 "$BT/aapt2" link -I "$JAR" --manifest "$HERE/AndroidManifest.xml" \
     --java "$W/gen" --min-sdk-version 34 --target-sdk-version 35 \
-    --version-code 2 --version-name 0.1.1 \
+    --version-code 3 --version-name 0.2.0 \
     -o "$W/unsigned.apk" "$W/res/res.zip"
 
 find "$HERE/src" "$W/gen" -name '*.java' | sed 's/.*/"&"/' > "$W/sources.txt"

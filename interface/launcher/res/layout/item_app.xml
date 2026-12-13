@@ -4,8 +4,8 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center_horizontal"
-    android:paddingTop="10dp"
-    android:paddingBottom="8dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="6dp"
     android:background="@android:drawable/list_selector_background">
 
     <ImageView
@@ -17,18 +17,14 @@
 
     <TextView
         android:id="@+id/label"
+        style="@style/Sword.Text.Primary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="5dp"
         android:paddingLeft="2dp"
         android:paddingRight="2dp"
         android:gravity="center"
         android:singleLine="true"
         android:ellipsize="end"
-        android:textColor="@color/text_primary"
-        android:shadowColor="@color/text_shadow"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="3"
         android:textSize="12sp" />
 </LinearLayout>

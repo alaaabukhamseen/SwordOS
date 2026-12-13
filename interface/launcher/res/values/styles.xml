@@ -13,18 +13,53 @@
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
+    <style name="Sword" />
+    <style name="Sword.Text" />
+    <style name="Sword.Text.Primary">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:shadowColor">@color/text_shadow</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">3</item>
+    </style>
+    <style name="Sword.Text.Secondary" parent="Sword.Text.Primary">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Sword.Text.Clock" parent="Sword.Text.Primary">
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="android:textSize">56sp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Sword.Text.Section" parent="Sword.Text.Primary">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:layout_marginLeft">6dp</item>
+    </style>
+
     <color name="accent">#FF8AB4FF</color>
     <color name="text_primary">#F2FFFFFF</color>
-    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_secondary">#C8FFFFFF</color>
     <color name="glass_fill_top">#3A1A2030</color>
     <color name="glass_fill_bottom">#59101420</color>
     <color name="glass_stroke">#4DFFFFFF</color>
-    <color name="scrim">#66000000</color>
+    <color name="drawer_top">#D90E121A</color>
+    <color name="drawer_bottom">#F20A0D13</color>
     <color name="text_shadow">#99000000</color>
 
     <string name="app_name">SwordOS</string>
     <string name="search_hint">Search apps</string>
-    <string name="app_info">App info</string>
+    <string name="section_recent">Recent</string>
+    <string name="section_all">All apps</string>
+    <string name="home_hint">Your home screen is empty.\nSwipe up, then long-press an app to add it here.</string>
+    <string name="swipe_hint">Swipe up for apps</string>
+    <string name="recent_enable">Tap to show recently used apps here (allow Usage access for SwordOS)</string>
+    <string name="new_folder">New folder…</string>
+    <string name="folder_name">Folder name</string>
 
     <dimen name="glass_radius">22dp</dimen>
     <dimen name="icon_size">48dp</dimen>

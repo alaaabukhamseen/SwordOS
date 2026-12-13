@@ -149,3 +149,20 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
   - `/system/product/etc/swordos/swordos-linux.sh` is present.
   - Everything is labelled `system_file`, root-owned, mode 0644.
 - Untested on the device (blocked by the bootloader).
+
+## 2026-12-13 — SwordLauncher 0.2.0: home screen, folders, dock, swipe-up drawer
+
+- **Your request:** a normal home screen with folders, and swipe up for Recent and All apps; all apps should not always be shown.
+- **Implemented:**
+  - Home: clock/date, up to 4×5 user-placed apps and folders, reorderable with Move left/right.
+  - Dock: up to 5 apps, seeded on first run with the default dialer, SMS, camera and browser.
+  - Folders: named, 2×2 preview icon, open as a glass panel.
+  - Swipe-up drawer: search, **Recent** and **All apps** A–Z. Recent uses UsageStats once you grant Usage access, and falls back to SwordOS's own launch history.
+  - Long-press menus everywhere.
+  - Model saved as JSON in SharedPreferences.
+- **[V] On the phone** (stock build, as a normal app):
+  - Swipe up opens the drawer, Back closes it, and the grid scrolls.
+  - Long-press → Add to home and → Add to folder → New folder ("Google") both work. Adding a second app to the folder works, the home screen shows the folder preview, and tapping opens the folder panel.
+  - Crash buffer empty throughout. PSS 34.5 MB after the session.
+- **Limitation:** the live task switcher (recent tasks with previews) is system UI. It's provided by the default launcher's QuickStep, and a normal app can't supply it. To be addressed once SwordOS owns the system image.
+- Rebuilt `swordos-system-0.2.0.img` with launcher 0.2.0.
