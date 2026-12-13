@@ -18,7 +18,7 @@ final class FolderDrawable extends Drawable {
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rect = new RectF();
 
-    FolderDrawable(List<Drawable> source) {
+    FolderDrawable(List<Drawable> source, int color) {
         // Private copies once, so setBounds() never disturbs the shared cached icons.
         this.icons = new java.util.ArrayList<>();
         for (int i = 0; i < source.size() && i < 4; i++) {
@@ -26,7 +26,8 @@ final class FolderDrawable extends Drawable {
             Drawable.ConstantState cs = d.getConstantState();
             icons.add(cs != null ? cs.newDrawable().mutate() : d);
         }
-        fill.setColor(0x66FFFFFF);
+        // Folder colour keeps ~40% opacity so it still reads as glass.
+        fill.setColor(color == 0 ? 0x66FFFFFF : (color & 0x00FFFFFF) | 0x80000000);
         stroke.setStyle(Paint.Style.STROKE);
         stroke.setStrokeWidth(2f);
         stroke.setColor(0x80FFFFFF);

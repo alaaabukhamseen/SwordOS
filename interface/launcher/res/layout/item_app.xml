@@ -8,12 +8,26 @@
     android:paddingBottom="6dp"
     android:background="@android:drawable/list_selector_background">
 
-    <ImageView
-        android:id="@+id/icon"
-        android:layout_width="@dimen/icon_size"
-        android:layout_height="@dimen/icon_size"
-        android:scaleType="fitCenter"
-        android:importantForAccessibility="no" />
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="@dimen/icon_size"
+            android:layout_height="@dimen/icon_size"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no" />
+
+        <!-- Notification dot (#9) -->
+        <View
+            android:id="@+id/badge"
+            android:layout_width="11dp"
+            android:layout_height="11dp"
+            android:layout_gravity="top|end"
+            android:background="@drawable/badge_dot"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/label"
@@ -21,8 +35,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:paddingLeft="2dp"
-        android:paddingRight="2dp"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
         android:gravity="center"
         android:singleLine="true"
         android:ellipsize="end"

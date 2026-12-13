@@ -72,13 +72,42 @@ public final class SettingsActivity extends Activity {
         row(R.string.s_columns, String.valueOf(prefs.columns()), v -> choose(R.string.s_columns, cols, prefs.columns() - 4, i -> prefs.setColumns(i + 4)));
         String[] sizes = {getString(R.string.s_small), getString(R.string.s_medium), getString(R.string.s_large)};
         row(R.string.s_icon_size, sizes[prefs.iconSize()], v -> choose(R.string.s_icon_size, sizes, prefs.iconSize(), i -> prefs.setIconSize(i)));
+        java.util.Map<String, String> packs = IconPack.installed(this);
+        String current = prefs.iconPack();
+        String packLabel = current.isEmpty() ? getString(R.string.s_icon_pack_none)
+                : packs.containsKey(current) ? packs.get(current) : getString(R.string.s_icon_pack_none);
+        row(R.string.s_icon_pack, packs.isEmpty() ? getString(R.string.s_icon_pack_get) : packLabel, v -> {
+            if (packs.isEmpty()) {
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=icon%20pack"))); }
+                catch (RuntimeException e) { /* no store */ }
+                return;
+            }
+            List<String> keys = new ArrayList<>(); keys.add("");
+            List<String> names = new ArrayList<>(); names.add(getString(R.string.s_icon_pack_none));
+            for (java.util.Map.Entry<String, String> e : packs.entrySet()) { keys.add(e.getKey()); names.add(e.getValue()); }
+            choose(R.string.s_icon_pack, names.toArray(new String[0]), Math.max(0, keys.indexOf(current)),
+                    i -> prefs.setIconPack(keys.get(i)));
+        });
 
         section(R.string.s_home);
         row(R.string.s_hijri, getString(prefs.hijri() ? R.string.on : R.string.off), v -> { prefs.setHijri(!prefs.hijri()); build(); });
         String[] swipe = {getString(R.string.s_swipe_notifications), getString(R.string.s_swipe_nothing)};
         row(R.string.s_swipe_down, swipe[prefs.swipeDown()], v -> choose(R.string.s_swipe_down, swipe, prefs.swipeDown(), i -> prefs.setSwipeDown(i)));
 
+        section(R.string.s_gestures);
+        String[] actions = {getString(R.string.a_none), getString(R.string.a_flashlight), getString(R.string.a_camera),
+                getString(R.string.a_search), getString(R.string.a_notifications), getString(R.string.a_quick_settings),
+                getString(R.string.a_sword_settings)};
+        gestureRow(R.string.s_g_double, Prefs.G_DOUBLE_TAP, actions);
+        gestureRow(R.string.s_g_two_up, Prefs.G_TWO_UP, actions);
+        gestureRow(R.string.s_g_two_down, Prefs.G_TWO_DOWN, actions);
+
         section(R.string.s_apps);
+        boolean listening = hasNotificationAccess();
+        row(R.string.s_badges, listening ? getString(prefs.badges() ? R.string.on : R.string.off) : getString(R.string.s_badges_off), v -> {
+            if (!listening) startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+            else { prefs.setBadges(!prefs.badges()); build(); }
+        });
         Set<String> hidden = prefs.hidden();
         row(R.string.s_hidden_apps, hidden.isEmpty() ? getString(R.string.s_hidden_none)
                 : getString(R.string.s_hidden_count, hidden.size()), v -> unhideDialog());
@@ -105,6 +134,16 @@ public final class SettingsActivity extends Activity {
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
         catch (PackageManager.NameNotFoundException ignored) { }
         list.addView(text(getString(R.string.s_version, ver), 13, R.color.settings_sub));
+    }
+
+    private void gestureRow(int title, String gesture, String[] actions) {
+        int cur = Math.max(0, Math.min(actions.length - 1, prefs.gesture(gesture)));
+        row(title, actions[cur], v -> choose(title, actions, cur, i -> prefs.setGesture(gesture, i)));
+    }
+
+    private boolean hasNotificationAccess() {
+        String flat = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
+        return flat != null && flat.contains(getPackageName() + "/");
     }
 
     // ------------------------------------------------------------ dialogs

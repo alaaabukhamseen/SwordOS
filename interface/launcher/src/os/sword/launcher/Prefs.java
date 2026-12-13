@@ -38,6 +38,10 @@ final class Prefs {
     int iconSize()     { return sp.getInt("icon_size", 1); }
     boolean hijri()    { return sp.getBoolean("hijri", true); }
     int swipeDown()    { return sp.getInt("swipe_down", SWIPE_NOTIFICATIONS); }
+    String iconPack()  { return sp.getString("icon_pack", ""); }
+    /** Gesture -> action; see ACTION_* constants. */
+    int gesture(String g) { return sp.getInt("g_" + g, ACTION_NONE); }
+    boolean badges()   { return sp.getBoolean("badges", true); }
 
     void setTheme(int v)     { sp.edit().putInt("theme", v).apply(); bump(); }
     void setAccent(int v)    { sp.edit().putInt("accent", v).apply(); bump(); }
@@ -45,6 +49,13 @@ final class Prefs {
     void setIconSize(int v)  { sp.edit().putInt("icon_size", v).apply(); bump(); }
     void setHijri(boolean v) { sp.edit().putBoolean("hijri", v).apply(); bump(); }
     void setSwipeDown(int v) { sp.edit().putInt("swipe_down", v).apply(); }
+    void setIconPack(String v) { sp.edit().putString("icon_pack", v).apply(); bump(); }
+    void setGesture(String g, int a) { sp.edit().putInt("g_" + g, a).apply(); }
+    void setBadges(boolean v) { sp.edit().putBoolean("badges", v).apply(); bump(); }
+
+    static final String G_DOUBLE_TAP = "double_tap", G_TWO_UP = "two_up", G_TWO_DOWN = "two_down";
+    static final int ACTION_NONE = 0, ACTION_FLASHLIGHT = 1, ACTION_CAMERA = 2, ACTION_SEARCH = 3,
+            ACTION_NOTIFICATIONS = 4, ACTION_QUICK_SETTINGS = 5, ACTION_SWORD_SETTINGS = 6;
 
     /** Increments whenever something changes that needs the home screen rebuilt. */
     int generation() { return sp.getInt("gen", 0); }

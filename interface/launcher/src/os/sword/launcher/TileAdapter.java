@@ -18,6 +18,9 @@ import java.util.Locale;
  */
 final class TileAdapter extends BaseAdapter implements SectionIndexer {
 
+    /** Set by HomeActivity from Prefs.badges(). */
+    static boolean showBadges = true;
+
     private final LayoutInflater inflater;
     private final Apps apps;
     private final int iconPx;
@@ -89,16 +92,24 @@ final class TileAdapter extends BaseAdapter implements SectionIndexer {
         TextView label = v.findViewById(R.id.label);
         ViewGroup.LayoutParams lp = icon.getLayoutParams();
         if (lp.width != iconPx) { lp.width = iconPx; lp.height = iconPx; icon.setLayoutParams(lp); }
+        View badge = v.findViewById(R.id.badge);
+        int count = 0;
         if (item instanceof HomeStore.Folder) {
             HomeStore.Folder f = (HomeStore.Folder) item;
             label.setText(f.name);
             v.setContentDescription(f.name);
             apps.bindFolderIcon(f, icon);
+            if (showBadges) for (String k : f.keys) {
+                Apps.App a = apps.byKey(k);
+                if (a != null) count += Badges.count(a.pkg);
+            }
         } else {
             Apps.App a = (Apps.App) item;
             label.setText(a.label);
-            v.setContentDescription(a.label);
+            if (showBadges) count = Badges.count(a.pkg);
+            v.setContentDescription(count > 0 ? a.label + ", " + count + " notifications" : a.label);
             apps.bindIcon(a, icon);
         }
+        if (badge != null) badge.setVisibility(count > 0 ? View.VISIBLE : View.GONE);
     }
 }

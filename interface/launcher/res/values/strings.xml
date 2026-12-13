@@ -77,4 +77,45 @@
     <string name="s_version">SwordOS launcher %1$s</string>
     <string name="on">On</string>
     <string name="off">Off</string>
+
+    <!-- batch 2 -->
+    <string name="folder_default_name">Folder</string>
+    <string name="m_folder_colour">Folder colour</string>
+    <string name="m_add_widget">Add widget</string>
+    <string name="m_remove_widget">Remove widget</string>
+    <string name="m_add_page">Add page</string>
+    <string name="m_wallpaper">Change wallpaper</string>
+    <string name="t_dock_apps_only">Only apps can go in the dock</string>
+    <string name="t_widgets_full">You can have up to 3 widgets</string>
+    <string name="t_widget_failed">That couldn\'t be opened</string>
+    <string name="t_shortcut_failed">Shortcut unavailable</string>
+    <string name="t_copied">Copied</string>
+    <string name="t_no_flash">No flashlight on this phone</string>
+    <string name="r_calc_copy">Tap to copy</string>
+    <string name="r_contacts_allow">Search contacts too — tap to allow</string>
+    <string name="cat_all">All</string>
+    <string name="cat_games">Games</string>
+    <string name="cat_social">Social</string>
+    <string name="cat_media">Media</string>
+    <string name="cat_productivity">Productivity</string>
+    <string name="cat_news">News</string>
+    <string name="cat_maps">Maps</string>
+    <string name="cat_other">Other</string>
+    <string name="s_icon_pack">Icon pack</string>
+    <string name="s_icon_pack_none">System icons</string>
+    <string name="s_icon_pack_get">No icon packs installed — get one from Play Store</string>
+    <string name="s_badges">Notification dots</string>
+    <string name="s_badges_off">Off — tap to allow Notification access</string>
+    <string name="s_gestures">Gestures</string>
+    <string name="s_g_double">Double-tap on home</string>
+    <string name="s_g_two_up">Two-finger swipe up</string>
+    <string name="s_g_two_down">Two-finger swipe down</string>
+    <string name="a_none">Nothing</string>
+    <string name="a_flashlight">Flashlight on/off</string>
+    <string name="a_camera">Open camera</string>
+    <string name="a_search">Search apps</string>
+    <string name="a_notifications">Notifications</string>
+    <string name="a_quick_settings">Quick settings</string>
+    <string name="a_sword_settings">SwordOS settings</string>
+    <string name="badge_service">SwordOS notification dots</string>
 </resources>

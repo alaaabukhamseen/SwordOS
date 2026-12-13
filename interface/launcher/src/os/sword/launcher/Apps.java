@@ -26,7 +26,9 @@ final class Apps {
         final LauncherActivityInfo info;
         final String label, original, key, pkg, search;
         final boolean hidden;
+        final int category;   // ApplicationInfo.CATEGORY_*
         App(LauncherActivityInfo info, String rename, boolean hidden) {
+            this.category = info.getApplicationInfo().category;
             this.info = info;
             this.original = info.getLabel().toString();
             this.label = rename != null ? rename : original;
@@ -49,6 +51,8 @@ final class Apps {
     private volatile List<App> visible = new ArrayList<>();  // drawer list
     private volatile Map<String, App> byKey = new HashMap<>();
     private volatile Map<String, App> byPkg = new HashMap<>();
+    private volatile IconPack pack;
+    private volatile String packPkg = "";
 
     Apps(Context ctx, ExecutorService worker, Handler main) {
         this.ctx = ctx;
@@ -68,7 +72,13 @@ final class Apps {
     void reload(Prefs prefs, Runnable done) {
         final Map<String, String> renames = prefs.renames();
         final Set<String> hidden = prefs.hidden();
+        final String wantPack = prefs.iconPack();
         worker.execute(() -> {
+            if (!wantPack.equals(packPkg)) {           // icon pack changed: reload mapping, drop cache
+                pack = wantPack.isEmpty() ? null : IconPack.load(ctx, wantPack);
+                packPkg = wantPack;
+                icons.evictAll();
+            }
             List<App> list = new ArrayList<>(), vis = new ArrayList<>();
             Map<String, App> k = new HashMap<>(), p = new HashMap<>();
             for (LauncherActivityInfo info : launcherApps.getActivityList(null, Process.myUserHandle())) {
@@ -93,7 +103,9 @@ final class Apps {
     Drawable loadIconBlocking(App a) {
         Drawable d = icons.get(a.key);
         if (d == null) {
-            d = a.info.getBadgedIcon(density);
+            IconPack p = pack;
+            if (p != null) d = p.iconFor(a.info.getComponentName(), density);
+            if (d == null) d = a.info.getBadgedIcon(density);
             icons.put(a.key, d);
         }
         return d;
@@ -112,7 +124,7 @@ final class Apps {
     }
 
     void bindFolderIcon(HomeStore.Folder f, ImageView v) {
-        final String tag = "folder:" + f.name + ":" + f.keys;
+        final String tag = "folder:" + f.name + ":" + f.color + ":" + f.keys;
         v.setTag(tag);
         v.setImageDrawable(null);
         final List<App> members = new ArrayList<>();
@@ -120,7 +132,7 @@ final class Apps {
         worker.execute(() -> {
             List<Drawable> ds = new ArrayList<>();
             for (int i = 0; i < members.size() && i < 4; i++) ds.add(loadIconBlocking(members.get(i)));
-            Drawable folder = new FolderDrawable(ds);
+            Drawable folder = new FolderDrawable(ds, f.color);
             main.post(() -> { if (tag.equals(v.getTag())) v.setImageDrawable(folder); });
         });
     }

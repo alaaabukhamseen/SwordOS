@@ -41,6 +41,14 @@
             android:textSize="13sp"
             android:visibility="gone" />
 
+        <!-- Widgets (#10), page 1 only -->
+        <LinearLayout
+            android:id="@+id/widgets"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -68,6 +76,13 @@
                 android:padding="24dp"
                 android:text="@string/home_hint" />
         </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/page_dots"
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:gravity="center"
+            android:orientation="horizontal" />
 
         <TextView
             android:id="@+id/swipe_hint"
@@ -158,6 +173,30 @@
                 android:text="⚙"
                 android:textSize="20sp" />
         </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/cat_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:id="@+id/categories"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/glass_panel"
+            android:orientation="vertical"
+            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/usage_sections"
