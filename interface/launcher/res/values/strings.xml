@@ -119,4 +119,13 @@
     <string name="a_sword_settings">SwordOS settings</string>
     <string name="badge_service">SwordOS notification dots</string>
     <string name="s_theme_clear">Clear glass</string>
+    <string name="s_liquid">Liquid Glass</string>
+    <string name="s_liquid_on">On — glass refracts your wallpaper. Tap to change wallpaper</string>
+    <string name="s_liquid_off">Tap to choose your wallpaper and turn on refraction</string>
+    <string name="s_wall_where">Use this wallpaper on</string>
+    <string name="s_wall_home">Home screen</string>
+    <string name="s_wall_both">Home and lock screen</string>
+    <string name="t_wall_working">Setting wallpaper…</string>
+    <string name="t_wall_ok">Wallpaper set — Liquid Glass is on</string>
+    <string name="t_wall_bad">Couldn\'t use that image</string>
 </resources>

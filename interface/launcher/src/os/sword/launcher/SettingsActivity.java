@@ -33,7 +33,8 @@ import java.util.Set;
 /** SwordOS launcher settings. Plain views built in code: no preference library. */
 public final class SettingsActivity extends Activity {
 
-    private static final int REQ_EXPORT = 1, REQ_IMPORT = 2;
+    static final String EXTRA_PICK_WALLPAPER = "pick_wallpaper";
+    private static final int REQ_EXPORT = 1, REQ_IMPORT = 2, REQ_WALLPAPER = 3;
 
     private Prefs prefs;
     private LinearLayout list;
@@ -50,6 +51,12 @@ public final class SettingsActivity extends Activity {
         list.setPadding(p, p, p, p * 2);
         scroll.addView(list);
         setContentView(scroll);
+        if (state == null && getIntent().getBooleanExtra(EXTRA_PICK_WALLPAPER, false)) pickWallpaper();
+    }
+
+    private void pickWallpaper() {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+        startActivityForResult(i, REQ_WALLPAPER);
     }
 
     @Override
@@ -65,6 +72,8 @@ public final class SettingsActivity extends Activity {
         list.addView(title);
 
         section(R.string.s_appearance);
+        boolean glass = LiquidGlass.backdrop() != null;
+        row(R.string.s_liquid, getString(glass ? R.string.s_liquid_on : R.string.s_liquid_off), v -> pickWallpaper());
         String[] themes = {getString(R.string.s_theme_auto), getString(R.string.s_theme_dark), getString(R.string.s_theme_light), getString(R.string.s_theme_clear)};
         row(R.string.s_theme, themes[prefs.theme()], v -> choose(R.string.s_theme, themes, prefs.theme(), i -> prefs.setTheme(i)));
         row(R.string.s_accent, null, v -> chooseAccent()).addView(swatch(prefs.accent()));
@@ -200,6 +209,22 @@ public final class SettingsActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (res != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
+        if (req == REQ_WALLPAPER) {
+            new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle(R.string.s_wall_where)
+                    .setItems(new String[]{getString(R.string.s_wall_home), getString(R.string.s_wall_both)}, (d, which) -> {
+                        toast(R.string.t_wall_working);
+                        new Thread(() -> {
+                            boolean ok = LiquidGlass.applyWallpaper(getApplicationContext(), uri, which == 1);
+                            runOnUiThread(() -> {
+                                toast(ok ? R.string.t_wall_ok : R.string.t_wall_bad);
+                                build();
+                                if (ok && getIntent().getBooleanExtra(EXTRA_PICK_WALLPAPER, false)) finish();
+                            });
+                        }, "sword-wallpaper").start();
+                    }).show();
+            return;
+        }
         try {
             if (req == REQ_EXPORT) {
                 try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {

@@ -115,4 +115,13 @@
     <string name="a_sword_settings">إعدادات SwordOS</string>
     <string name="badge_service">نقاط إشعارات SwordOS</string>
     <string name="s_theme_clear">زجاج شفاف</string>
+    <string name="s_liquid">الزجاج السائل</string>
+    <string name="s_liquid_on">مفعّل — الزجاج يعكس خلفيتك. اضغط لتغيير الخلفية</string>
+    <string name="s_liquid_off">اضغط لاختيار خلفيتك وتفعيل الانكسار</string>
+    <string name="s_wall_where">استخدام هذه الخلفية في</string>
+    <string name="s_wall_home">الشاشة الرئيسية</string>
+    <string name="s_wall_both">الشاشة الرئيسية وشاشة القفل</string>
+    <string name="t_wall_working">جارٍ تعيين الخلفية…</string>
+    <string name="t_wall_ok">تم تعيين الخلفية — الزجاج السائل مفعّل</string>
+    <string name="t_wall_bad">تعذّر استخدام هذه الصورة</string>
 </resources>

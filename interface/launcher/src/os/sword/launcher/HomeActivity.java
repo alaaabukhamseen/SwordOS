@@ -88,7 +88,7 @@ import java.util.concurrent.Executors;
  * ACTION_TIME_TICK), loading off the main thread, bounded icon cache, no blur,
  * only translation/alpha animations.
  */
-public final class HomeActivity extends Activity implements Badges.Listener {
+public final class HomeActivity extends Activity implements Badges.Listener, LiquidGlass.Listener {
 
     private static final int ROW_COUNT = 4;          // icons per Recent / Most used row
     private static final int ROWS_PER_PAGE = 5;
@@ -188,6 +188,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
         homeGrid.setAdapter(homeAdapter);
         allGrid.setAdapter(allAdapter);
         applyAccent();
+        applyGlass();
         findViewById(R.id.btn_settings).setOnClickListener(v -> openSettings());
         findViewById(R.id.btn_linux).setOnClickListener(v -> openLinux());
 
@@ -264,6 +265,8 @@ public final class HomeActivity extends Activity implements Badges.Listener {
 
         apps.launcherApps().registerCallback(pkgCallback, main);
         Badges.setListener(this);
+        LiquidGlass.setListener(this);
+        worker.execute(() -> LiquidGlass.load(getApplicationContext()));
         CameraManager cm = getSystemService(CameraManager.class);
         if (cm != null) cm.registerTorchCallback(torchCallback, main);
         reload();
@@ -351,6 +354,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
     protected void onDestroy() {
         apps.launcherApps().unregisterCallback(pkgCallback);
         Badges.setListener(null);
+        LiquidGlass.setListener(null);
         CameraManager cm = getSystemService(CameraManager.class);
         if (cm != null) cm.unregisterTorchCallback(torchCallback);
         dismissFolder();
@@ -362,6 +366,22 @@ public final class HomeActivity extends Activity implements Badges.Listener {
     public void onTrimMemory(int level) {
         super.onTrimMemory(level);
         if (level >= TRIM_MEMORY_BACKGROUND) apps.trim();
+    }
+
+    @Override
+    public void onGlassChanged() {
+        GlassDrawable.invalidateAll(findViewById(R.id.root));
+    }
+
+    /** Liquid Glass on every glass surface + springy touch on tappable ones. */
+    private void applyGlass() {
+        int[] panels = {R.id.search, R.id.recent_row, R.id.most_row, R.id.recent_enable, R.id.results, R.id.all_grid, R.id.dock};
+        for (int id : panels) GlassDrawable.apply(findViewById(id), 22);
+        for (int id : new int[]{R.id.btn_linux, R.id.btn_settings}) {
+            View v = findViewById(id);
+            GlassDrawable.apply(v, 23);
+            Springs.press(v);
+        }
     }
 
     @Override
@@ -472,6 +492,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
             lp.gravity = Gravity.CENTER_VERTICAL;
             v.setLayoutParams(lp);
             TileAdapter.bind(v, a, apps, iconPx);
+            Springs.press(v);
             v.setOnClickListener(x -> launch(a));
             v.setOnLongClickListener(x -> {
                 startDrag(x, new DragInfo(DragInfo.FROM_DOCK, -1, store.dock.indexOf(a.key), a.key));
@@ -786,7 +807,8 @@ public final class HomeActivity extends Activity implements Badges.Listener {
         chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         chip.setGravity(Gravity.CENTER);
         chip.setPadding(dp(14), 0, dp(14), 0);
-        chip.setBackgroundResource(R.drawable.chip);
+        GlassDrawable.apply(chip, 17);
+        Springs.press(chip);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
         lp.setMarginEnd(dp(6));
         chip.setLayoutParams(lp);
@@ -953,6 +975,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
             View v = inf.inflate(R.layout.item_app, row, false);
             v.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TileAdapter.bind(v, a, apps, iconPx);
+            Springs.press(v);
             v.setOnClickListener(x -> launch(a));
             v.setOnLongClickListener(x -> { drawerMenu(x, a); return true; });
             row.addView(v);
@@ -977,7 +1000,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
         drawer.setAlpha(0f);
         drawer.animate().translationY(0).alpha(1f).setDuration(200)
                 .setInterpolator(new DecelerateInterpolator()).withLayer()
-                .withEndAction(() -> homeLayer.setVisibility(View.INVISIBLE)).start();
+                .withEndAction(() -> { homeLayer.setVisibility(View.INVISIBLE); GlassDrawable.invalidateAll(drawer); }).start();
     }
 
     private void closeDrawer() {
@@ -989,7 +1012,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
         homeLayer.setVisibility(View.VISIBLE);
         drawer.animate().translationY(homeLayer.getHeight() * 0.35f).alpha(0f).setDuration(160)
                 .setInterpolator(new DecelerateInterpolator()).withLayer()
-                .withEndAction(() -> drawer.setVisibility(View.GONE)).start();
+                .withEndAction(() -> { drawer.setVisibility(View.GONE); GlassDrawable.invalidateAll(homeLayer); }).start();
     }
 
     // ================================================================== menus (+ app shortcuts #21)
@@ -1121,10 +1144,8 @@ public final class HomeActivity extends Activity implements Badges.Listener {
             actions.add(() -> { store.pages.add(new ArrayList<>()); store.save(); renderDots(); showPage(store.pages.size() - 1, true); });
         }
         labels.add(getString(R.string.m_wallpaper));
-        actions.add(() -> {
-            try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SET_WALLPAPER), getString(R.string.m_wallpaper))); }
-            catch (RuntimeException e) { toast(getString(R.string.t_widget_failed)); }
-        });
+        actions.add(() -> startActivity(new Intent(this, SettingsActivity.class)
+                .putExtra(SettingsActivity.EXTRA_PICK_WALLPAPER, true)));
         labels.add(getString(R.string.m_sword_settings)); actions.add(this::openSettings);
         dialog().setItems(labels.toArray(new String[0]), (d, w) -> actions.get(w).run()).show();
     }
@@ -1260,6 +1281,7 @@ public final class HomeActivity extends Activity implements Badges.Listener {
         dismissFolder();
         View content = getLayoutInflater().inflate(R.layout.folder_view, null);
         ((TextView) content.findViewById(R.id.folder_title)).setText(f.name);
+        GlassDrawable.apply(content, 28);
         GridView grid = content.findViewById(R.id.folder_grid);
         grid.setNumColumns(prefs.columns());
         TileAdapter adapter = new TileAdapter(getLayoutInflater(), apps, iconPx);
