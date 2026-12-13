@@ -16,10 +16,11 @@
     <color name="accent">#FF8AB4FF</color>
     <color name="text_primary">#F2FFFFFF</color>
     <color name="text_secondary">#B3FFFFFF</color>
-    <color name="glass_fill_top">#38FFFFFF</color>
-    <color name="glass_fill_bottom">#1AFFFFFF</color>
-    <color name="glass_stroke">#40FFFFFF</color>
+    <color name="glass_fill_top">#3A1A2030</color>
+    <color name="glass_fill_bottom">#59101420</color>
+    <color name="glass_stroke">#4DFFFFFF</color>
     <color name="scrim">#66000000</color>
+    <color name="text_shadow">#99000000</color>
 
     <string name="app_name">SwordOS</string>
     <string name="search_hint">Search apps</string>

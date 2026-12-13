@@ -126,3 +126,10 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
   - SwordOS props were appended.
 - **SwordLauncher 0.1.0** (`interface/launcher`, 25 KB) builds with aapt2/javac/d8/apksigner. Signed with a dev key in `builds/keys/`; the key isn't committed.
 - **Not yet tested on any device.** Installing on the phone needs the official unlock (around 2026-12-26) and your approval.
+
+## 2026-12-13 — SwordLauncher tested on the phone (stock 261110V1375, as a normal app)
+
+- Installed `os.sword.launcher` 0.1.0 with `adb install`, then updated to 0.1.1. Removable with `adb uninstall os.sword.launcher` or from Settings.
+- **[V]** Runs with no crashes (crash buffer empty). Process-cold start: 659–913 ms (3 runs).
+- **[V]** Memory in the foreground once settled: about 33–40 MB PSS (native heap 18 MB, mostly icon bitmaps; Java heap 4 MB). Startup peak was 132 MB. For reference, the itel launcher showed 149 MB PSS, 115 MB of it swapped out while in the background, so this is not a like-for-like comparison. To be measured with `run_baseline.sh` once SwordOS is set as home.
+- **[V] 0.1.1 fix:** white labels were unreadable on a light wallpaper. Added a dark tint to the glass and a static text shadow, which adds no per-frame cost.
