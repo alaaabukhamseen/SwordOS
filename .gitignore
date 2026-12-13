@@ -8,3 +8,5 @@ firmware/**/*.bin
 tools/
 *.apk
 benchmarks/results/**/swb_*
+firmware/**/*.xz
+firmware/**/*.raw

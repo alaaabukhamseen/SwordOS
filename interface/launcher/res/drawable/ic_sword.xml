@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SwordOS mark: a simple vertical blade with crossguard. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FF10131A"
+        android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:fillColor="#FF8AB4FF"
+        android:pathData="M24,7 L27,12 L27,30 L21,30 L21,12 Z" />
+    <path android:fillColor="#FFE8EEFF"
+        android:pathData="M15,30 L33,30 L33,33 L15,33 Z" />
+    <path android:fillColor="#FFE8EEFF"
+        android:pathData="M22.5,33 L25.5,33 L25.5,40 L22.5,40 Z" />
+</vector>

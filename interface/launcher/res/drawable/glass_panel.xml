@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Liquid glass" look without blur: a static translucent gradient plus a
+     hairline highlight stroke. Costs one cached drawable, no per-frame work. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/glass_radius" />
+    <gradient
+        android:angle="270"
+        android:startColor="@color/glass_fill_top"
+        android:endColor="@color/glass_fill_bottom" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/glass_stroke" />
+</shape>

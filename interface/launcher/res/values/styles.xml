@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wallpaper shows through; no window background to draw = less overdraw. -->
+    <style name="Theme.Sword" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <color name="accent">#FF8AB4FF</color>
+    <color name="text_primary">#F2FFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="glass_fill_top">#38FFFFFF</color>
+    <color name="glass_fill_bottom">#1AFFFFFF</color>
+    <color name="glass_stroke">#40FFFFFF</color>
+    <color name="scrim">#66000000</color>
+
+    <string name="app_name">SwordOS</string>
+    <string name="search_hint">Search apps</string>
+    <string name="app_info">App info</string>
+
+    <dimen name="glass_radius">22dp</dimen>
+    <dimen name="icon_size">48dp</dimen>
+</resources>
