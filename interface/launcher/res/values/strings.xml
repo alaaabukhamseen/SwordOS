@@ -143,4 +143,7 @@
     <string name="linux_setup">Open your shell, or copy this setup command and paste it into Termux for Git, Python, Clang, Make, SSH, and a projects folder.\n\n%1$s</string>
     <string name="home_search">Search</string>
     <string name="app_library">App Library</string>
+    <string name="recents_swipe">Swipe up for recent apps</string>
+    <string name="recents_swipe_desc">Swipe up from just above the bottom line to see recent apps. SwordOS does not read your screen.</string>
+    <string name="recents_swipe_setup">Turn on in Accessibility settings</string>
 </resources>

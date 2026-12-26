@@ -9,7 +9,6 @@ import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -40,8 +39,7 @@ final class GlassDrawable extends Drawable {
     private final Paint tint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint light = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Matrix m = new Matrix();
-    private final RectF rect = new RectF(), inner = new RectF();
-    private final Path ring = new Path();
+    private final RectF rect = new RectF();
     private final int[] loc = new int[2];
     private BitmapShader shader;
     private Bitmap shaderBitmap;
@@ -83,14 +81,6 @@ final class GlassDrawable extends Drawable {
     protected void onBoundsChange(Rect b) {
         rect.set(b);
         float r = Math.min(radius, Math.min(rect.width(), rect.height()) / 2f);
-        inner.set(rect);
-        inner.inset(rim, rim);
-        ring.reset();
-        ring.addRoundRect(rect, r, r, Path.Direction.CW);
-        if (inner.width() > 0 && inner.height() > 0) {
-            float ri = Math.max(0, r - rim);
-            ring.addRoundRect(inner, ri, ri, Path.Direction.CCW);
-        }
         tint.setShader(new LinearGradient(b.left, b.top, b.left + Math.min(b.width(), b.height()), b.bottom, tintTop, tintBottom, Shader.TileMode.CLAMP));
         // Specular: bright top rim, fading, then a softer catch-light at the bottom.
         int top = (edge & 0x00FFFFFF) | 0xE6000000, mid = (edge & 0x00FFFFFF) | 0x14000000,
@@ -127,10 +117,11 @@ final class GlassDrawable extends Drawable {
             m.postTranslate(-loc[0], -loc[1]);
             m.postScale(1.14f, 1.14f, cx, cy);
             shader.setLocalMatrix(m);
-            c.save();
-            c.clipPath(ring);
-            c.drawRoundRect(rect, r, r, body);
-            c.restore();
+            body.setStyle(Paint.Style.STROKE);
+            body.setStrokeWidth(rim);
+            float in = rim / 2f, ri = Math.max(0, r - in);
+            c.drawRoundRect(rect.left + in, rect.top + in, rect.right - in, rect.bottom - in, ri, ri, body);
+            body.setStyle(Paint.Style.FILL);
         } else if (shaderBitmap != null) {
             body.setShader(null);
             shader = null;

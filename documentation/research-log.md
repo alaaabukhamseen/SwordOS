@@ -224,3 +224,16 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
   - badges: Notification access
   - shortcuts: SwordOS set as the default home
   - icon packs: install a pack
+
+## 2026-12-26 — Local copy lost and recovered; unlock preparation
+
+- **[V] The 3lawi drive was reformatted (btrfs, created 2026-12-21).** The local project, the SDK, the built images, the debloat undo files and the old launcher signing key are gone. GitHub had everything up to `a84ae3f` (2026-12-13).
+- **[V]** The unpushed work (launcher performance fixes, recents gestures, `launcher_perf.sh`) was rebuilt by replaying the source edits from the old session log on a fresh clone. It compiles, and its `classes.dex`, manifest, resources and home layout are byte-identical to the build installed on the phone (tested 2026-12-13). The `benchmarks/results/launcher-*` raw results were not recovered.
+- **New signing key:** builds from today can't update the launcher already on the phone. It must be uninstalled first, which loses its settings.
+- **Debloat undo:** the state files are lost. Tier 1 disabled these 8 packages; undo with `pm enable`: com.transsnet.store, com.transsion.plat.appupdate, com.idea.questionnaire, com.facebook.appmanager, com.facebook.services, com.facebook.system, com.talpa.hibrowser, android.autoinstalls.config.transsion.device.
+- **[O] Stock firmware for `261110V1375` was not found.** Third-party mirrors only, with older builds and no checksums. The full-flash recovery path is therefore not available yet.
+- **[PROPOSED] First boot through DSU** (Dynamic System Updates) instead of flashing: the image goes beside the stock system, which is not overwritten. Google documents that GSIs need an unlocked bootloader. Not verified on the A669L.
+- **[O]** Whether this bootloader accepts `fastboot flashing unlock`, or wants a Unisoc identifier token, is still unknown.
+- **[V]** `swordos-system-0.2.0.img` was rebuilt from the pinned base (1.6 GB, sha256 `64ad02c4…1e5b`, fsck clean). It has never been booted on hardware.
+- **[V, from you]** itel's server still refuses OEM unlocking (account under 2 weeks old). Retry from 2026-12-27. The phone's clock was a day ahead with automatic time off.
+- **[V]** `gsi_tool` and `com.android.dynsystem` are present on the phone, so DSU looks possible after an unlock.

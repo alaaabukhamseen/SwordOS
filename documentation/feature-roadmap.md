@@ -79,7 +79,7 @@
 | 52 | System-wide theme | ☐ |
 | 53 | Boot animation | ☐ |
 | 54 | SwordOS Settings | ☐ |
-| 55 | Gesture navigation | ☐ |
+| 55 | Navigation: hideable three-button bar, and smooth iPhone-style gestures with live recents (requested 2026-12-13) | ☐ |
 | 60 | Remove Transsion tracking | ☐ |
 
 ## Dropped

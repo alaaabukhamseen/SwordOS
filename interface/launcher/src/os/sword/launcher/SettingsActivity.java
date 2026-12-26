@@ -89,6 +89,8 @@ public final class SettingsActivity extends Activity {
                             prefs.setActionEnabled(options[i], checked))
                     .setPositiveButton(android.R.string.ok, null).show();
         });
+        row(R.string.recents_swipe, getString(R.string.recents_swipe_setup),
+                v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
         section(R.string.s_appearance);
         boolean glass = LiquidGlass.backdrop() != null;
         row(R.string.s_liquid, getString(glass ? R.string.s_liquid_on : R.string.s_liquid_off), v -> pickWallpaper());

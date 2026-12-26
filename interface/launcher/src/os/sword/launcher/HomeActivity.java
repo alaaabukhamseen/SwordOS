@@ -32,6 +32,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Process;
+import android.os.SystemClock;
 import android.os.UserHandle;
 import android.provider.MediaStore;
 import android.provider.Settings;
@@ -72,7 +73,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 /**
  * SwordOS home screen.
@@ -98,11 +101,14 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     private static final int CAT_ALL = Integer.MIN_VALUE, CAT_MEDIA = 1000, CAT_OTHER = 1001;
 
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> {
+    /** One background thread. Late work after onDestroy is dropped, not thrown: a
+     *  rebuilt home screen (e.g. navigation mode change) can still get callbacks. */
+    private final ExecutorService worker = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
+            new LinkedBlockingQueue<>(), r -> {
         Thread t = new Thread(r, "sword-loader");
         t.setPriority(Thread.MIN_PRIORITY + 1);
         return t;
-    });
+    }, new ThreadPoolExecutor.DiscardPolicy());
 
     private Apps apps;
     private HomeStore store;
@@ -120,13 +126,27 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     private final SimpleDateFormat dateFmt = new SimpleDateFormat("EEEE, d MMMM", Locale.getDefault());
     private GestureDetector gestures;
     private boolean drawerOpen, torchOn;
-    private Dialog appLibrary;
+    /** App Library overlay; built on first use and kept until the app list changes. */
+    private View libraryView;
+    private boolean libraryOpen;
     private FolderDialog openFolder;
     private AppWidgetHost widgetHost;
     private AppWidgetManager widgetManager;
     private int pendingWidgetId = -1;
     private AppWidgetProviderInfo pendingWidgetInfo;
     private float downRawX, downRawY, twoStartY;
+    private long focusLostAt;
+    private boolean stopped;
+    private int recentsTries;
+    private long recentsAskedAt;
+    /** Ask for Recents, and ask again if we still hold focus afterwards: the
+     *  home transition sometimes swallows the request, and how long it takes varies. */
+    private final Runnable recentsFromBottomEdge = new Runnable() {
+        @Override public void run() {
+            if (recentsTries > 0 && (stopped || !hasWindowFocus())) return;   // it opened
+            if (recentsTries++ < 3 && RecentsSwipeService.openRecents()) main.postDelayed(this, 400);
+        }
+    };
     private boolean twoFinger;
 
     private final BroadcastReceiver timeReceiver = new BroadcastReceiver() {
@@ -235,6 +255,14 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
             public boolean onFling(MotionEvent e1, MotionEvent e2, float vx, float vy) {
                 if (e1 == null || twoFinger) return false;
                 float dy = e2.getY() - e1.getY(), dx = e2.getX() - e1.getX();
+                if (libraryOpen) {
+                    boolean rtl = homeLayer.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > dp(70) && Math.abs(vx) > 500 && (dx > 0) != rtl) {
+                        hideLibrary();
+                        return true;
+                    }
+                    return false;
+                }
                 if (Math.abs(dx) > Math.abs(dy)) {
                     if (!drawerOpen && Math.abs(dx) > dp(70) && Math.abs(vx) > 500) {
                         boolean rtl = homeLayer.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
@@ -261,14 +289,14 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
             @Override
             public boolean onDoubleTap(MotionEvent e) {
                 int action = prefs.gesture(Prefs.G_DOUBLE_TAP);
-                if (drawerOpen || action == Prefs.ACTION_NONE || overHomeItem(e.getRawX(), e.getRawY())) return false;
+                if (drawerOpen || libraryOpen || action == Prefs.ACTION_NONE || overHomeItem(e.getRawX(), e.getRawY())) return false;
                 perform(action);
                 return true;
             }
 
             @Override
             public void onLongPress(MotionEvent e) {
-                if (drawerOpen || openFolder != null || overHomeItem(e.getRawX(), e.getRawY())) return;
+                if (drawerOpen || libraryOpen || openFolder != null || overHomeItem(e.getRawX(), e.getRawY())) return;
                 if (isOver(dock, e.getRawX(), e.getRawY()) || isOver(widgetsBox, e.getRawX(), e.getRawY())) return;
                 emptyHomeMenu();
             }
@@ -284,11 +312,29 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus) focusLostAt = SystemClock.uptimeMillis();
+    }
+
+    @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
             downRawX = ev.getRawX(); downRawY = ev.getRawY(); twoFinger = false;
         }
-        if (!drawerOpen && openFolder == null) trackTwoFinger(ev);
+        if (!drawerOpen && !libraryOpen && openFolder == null) trackTwoFinger(ev);
+        // A swipe that starts below the dock opens Recents as soon as it moves up.
+        if (!drawerOpen && !libraryOpen && openFolder == null && !twoFinger
+                && ev.getActionMasked() == MotionEvent.ACTION_MOVE && belowDock(downRawY)
+                && downRawY - ev.getRawY() > dp(16) && RecentsSwipeService.openRecents()) {
+            downRawY = -1;   // once per touch
+            MotionEvent cancel = MotionEvent.obtain(ev);
+            cancel.setAction(MotionEvent.ACTION_CANCEL);
+            super.dispatchTouchEvent(cancel);
+            gestures.onTouchEvent(cancel);
+            cancel.recycle();
+            return true;
+        }
         if (openFolder == null && gestures.onTouchEvent(ev)) {
             MotionEvent cancel = MotionEvent.obtain(ev);
             cancel.setAction(MotionEvent.ACTION_CANCEL);
@@ -326,19 +372,35 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     @Override
     protected void onStop() {
         super.onStop();
+        stopped = true;
         try { widgetHost.stopListening(); } catch (RuntimeException ignored) { }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        stopped = false;
         if (prefs.generation() != seenGen) { recreate(); return; }
         IntentFilter f = new IntentFilter(Intent.ACTION_TIME_TICK);
         f.addAction(Intent.ACTION_TIME_CHANGED);
         f.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         registerReceiver(timeReceiver, f);
         updateClock();
-        if (drawerOpen) refreshRecent();
+        refreshRecent();   // ready before the drawer is opened
+        clearRecentsStrip();
+    }
+
+    /** Lift the dock while the swipe-for-recents strip sits under it (gesture mode only). */
+    private void clearRecentsStrip() {
+        String on = Settings.Secure.getString(getContentResolver(), "enabled_accessibility_services");
+        boolean strip = on != null && on.contains("RecentsSwipeService")
+                && Settings.Secure.getInt(getContentResolver(), "navigation_mode", 0) == 2;
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) dock.getLayoutParams();
+        int margin = strip ? dp(52) : 0;
+        if (lp.bottomMargin != margin) {
+            lp.bottomMargin = margin;
+            dock.setLayoutParams(lp);
+        }
     }
 
     @Override
@@ -351,7 +413,25 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (appLibrary != null) appLibrary.dismiss();
+        // Swiping up from the very bottom sends "go home". If the plain home
+        // screen is already in front, that gesture opens Recents instead.
+        // Coming from an app we are stopped here. On the home screen we are only
+        // paused, and the swipe itself has just taken window focus. An app
+        // merely asking for home keeps focus; a shade took it much earlier.
+        boolean alreadyHome = !stopped && !drawerOpen && !libraryOpen && openFolder == null && page == 0
+                && !hasWindowFocus() && SystemClock.uptimeMillis() - focusLostAt < 1500;
+        long now = SystemClock.uptimeMillis();
+        if (now - recentsAskedAt < 1000) return;   // repeat of the same swipe
+        if (alreadyHome) {
+            recentsAskedAt = now;
+            // One swipe can deliver "go home" twice, and Recents asked for while
+            // the home transition runs gets overridden: wait, then ask once.
+            main.removeCallbacks(recentsFromBottomEdge);
+            recentsTries = 0;
+            main.postDelayed(recentsFromBottomEdge, 100);
+            return;
+        }
+        hideLibrary();
         dismissFolder();
         if (drawerOpen) closeDrawer();
         else if (page != 0) showPage(0, false);
@@ -360,12 +440,12 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     @Override
     public void onBackPressed() {
         if (openFolder != null) openFolder.close();
+        else if (libraryOpen) hideLibrary();
         else if (drawerOpen) closeDrawer();
     }
 
     @Override
     protected void onDestroy() {
-        if (appLibrary != null) appLibrary.dismiss();
         apps.launcherApps().unregisterCallback(pkgCallback);
         Badges.setListener(null);
         LiquidGlass.setListener(null);
@@ -410,12 +490,14 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
 
     private void reload() {
         apps.reload(prefs, () -> {
+            if (isDestroyed()) return;
             if (!store.initialized) seedDefaults();
             refreshHome();
             renderWidgets();
             buildCategories();
             refreshAllApps();
-            if (drawerOpen) refreshRecent();
+            discardLibrary();
+            refreshRecent();
         });
     }
 
@@ -782,10 +864,36 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
 
     /** The library groups visible apps using the same categories as drawer search. */
     private void showLibrary() {
-        if (appLibrary != null) return;
-        Dialog dialog = new Dialog(this, prefs.themeRes(this));
-        appLibrary = dialog;
-        dialog.setOnDismissListener(d -> appLibrary = null);
+        if (libraryView == null) {
+            libraryView = buildLibrary();
+            ((ViewGroup) findViewById(R.id.root)).addView(libraryView, -1, -1);
+            libraryView.requestApplyInsets();
+        }
+        libraryOpen = true;
+        ((android.widget.ScrollView) libraryView).scrollTo(0, 0);
+        libraryView.setVisibility(View.VISIBLE);
+        homeLayer.setVisibility(View.INVISIBLE);
+        GlassDrawable.invalidateAll(libraryView);
+    }
+
+    private void hideLibrary() {
+        if (!libraryOpen) return;
+        libraryOpen = false;
+        libraryView.setVisibility(View.INVISIBLE);
+        homeLayer.setVisibility(View.VISIBLE);
+    }
+
+    /** Drop the cached library after the app list changed. */
+    private void discardLibrary() {
+        if (libraryView == null) return;
+        boolean reopen = libraryOpen;
+        hideLibrary();
+        ((ViewGroup) findViewById(R.id.root)).removeView(libraryView);
+        libraryView = null;
+        if (reopen) showLibrary();
+    }
+
+    private View buildLibrary() {
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.setFitsSystemWindows(true);
         scroll.setBackgroundResource(R.drawable.drawer_bg);
@@ -802,7 +910,7 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         searchButton.setAllCaps(false);
         GlassDrawable.apply(searchButton, 24);
         searchButton.setTextColor(heading.getCurrentTextColor());
-        searchButton.setOnClickListener(v -> { dialog.dismiss(); perform(Prefs.ACTION_SEARCH); });
+        searchButton.setOnClickListener(v -> { hideLibrary(); perform(Prefs.ACTION_SEARCH); });
         column.addView(searchButton);
         Map<Integer,List<Apps.App>> groups = new LinkedHashMap<>();
         for (Apps.App a : apps.visible())
@@ -839,16 +947,14 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
             card.setContentDescription(catName(category));
             card.setFocusable(true);
             card.setOnClickListener(v -> {
-                dialog.dismiss();
+                hideLibrary();
                 catFilter = category;
                 styleChips();
                 refreshAllApps();
                 openDrawer();
             });
         }
-        dialog.setContentView(scroll);
-        dialog.show();
-        dialog.getWindow().setLayout(-1, -1);
+        return scroll;
     }
 
     private void buildCategories() {
@@ -1065,6 +1171,10 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     private void showRow(LinearLayout row, List<Apps.App> list) {
+        StringBuilder sig = new StringBuilder("r");
+        for (Apps.App a : list) sig.append(System.identityHashCode(a)).append(':').append(Badges.count(a.pkg)).append(',');
+        if (sig.toString().equals(row.getTag())) return;
+        row.setTag(sig.toString());
         row.removeAllViews();
         LayoutInflater inf = getLayoutInflater();
         for (Apps.App a : list) {
@@ -1089,14 +1199,16 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     private void openDrawer() {
         if (drawerOpen) return;
         drawerOpen = true;
-        refreshRecent();
-        allGrid.setSelection(0);
         drawer.setVisibility(View.VISIBLE);
         drawer.setTranslationY(homeLayer.getHeight() * 0.35f);
         drawer.setAlpha(0f);
         drawer.animate().translationY(0).alpha(1f).setDuration(prefs.fastDrawer() ? 0 : 200)
                 .setInterpolator(new DecelerateInterpolator()).withLayer()
-                .withEndAction(() -> { homeLayer.setVisibility(View.INVISIBLE); GlassDrawable.invalidateAll(drawer); }).start();
+                .withEndAction(() -> {
+                    homeLayer.setVisibility(View.INVISIBLE);
+                    if (LiquidGlass.backdrop() != null) GlassDrawable.invalidateAll(drawer);
+                    refreshRecent();
+                }).start();
     }
 
     private void closeDrawer() {
@@ -1108,7 +1220,11 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
         homeLayer.setVisibility(View.VISIBLE);
         drawer.animate().translationY(homeLayer.getHeight() * 0.35f).alpha(0f).setDuration(prefs.fastDrawer() ? 0 : 160)
                 .setInterpolator(new DecelerateInterpolator()).withLayer()
-                .withEndAction(() -> { drawer.setVisibility(View.GONE); GlassDrawable.invalidateAll(homeLayer); }).start();
+                .withEndAction(() -> {
+                    drawer.setVisibility(View.INVISIBLE);
+                    allGrid.setSelection(0);
+                    if (LiquidGlass.backdrop() != null) GlassDrawable.invalidateAll(homeLayer);
+                }).start();
     }
 
     // ================================================================== menus (+ app shortcuts #21)
@@ -1522,6 +1638,13 @@ public final class HomeActivity extends Activity implements Badges.Listener, Liq
     }
 
     // ================================================================== helpers
+
+    private boolean belowDock(float rawY) {
+        if (rawY < 0 || dock.getVisibility() != View.VISIBLE) return false;
+        int[] l = new int[2];
+        dock.getLocationOnScreen(l);
+        return rawY >= l[1] + dock.getHeight();
+    }
 
     private boolean isOver(View v, float rawX, float rawY) {
         if (v.getVisibility() != View.VISIBLE) return false;
