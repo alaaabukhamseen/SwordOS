@@ -1,0 +1,29 @@
+== getvar all
+all: 
+Finished. Total time: 0.000s
+product: 
+Finished. Total time: 0.004s
+unlocked: 
+Finished. Total time: 0.000s
+secure: 
+Finished. Total time: 0.000s
+version-bootloader: 
+Finished. Total time: 0.000s
+is-userspace: no
+Finished. Total time: 0.000s
+current-slot: a
+Finished. Total time: 0.001s
+slot-count: 2
+Finished. Total time: 0.001s
+max-download-size: 0x8000000
+Finished. Total time: 0.000s
+battery-voltage: 
+Finished. Total time: 0.000s
+battery-soc-ok: 
+Finished. Total time: 0.000s
+== get_unlock_ability
+FAILED (remote: 'Not implement.')
+fastboot: error: Command failed
+== device-info
+FAILED (remote: 'unknown cmd.')
+fastboot: error: Command failed

@@ -237,3 +237,22 @@ Status markers: **[VERIFIED]** observed directly · **[SOURCED]** from a cited e
 - **[V]** `swordos-system-0.2.0.img` was rebuilt from the pinned base (1.6 GB, sha256 `64ad02c4…1e5b`, fsck clean). It has never been booted on hardware.
 - **[V, from you]** itel's server still refuses OEM unlocking (account under 2 weeks old). Retry from 2026-12-27. The phone's clock was a day ahead with automatic time off.
 - **[V]** `gsi_tool` and `com.android.dynsystem` are present on the phone, so DSU looks possible after an unlock.
+
+## 2026-12-27 — OEM unlocking on; bootloader queried (read-only)
+
+- **[V]** `sys.oem_unlock_allowed=1`. The bootloader is still locked and AVB is green.
+- **[V]** Bootloader fastboot works on this host. `flashing get_unlock_ability` answers `Not implement.` and `oem device-info` answers `unknown cmd.`; most getvars are blank. Current slot `a`, 2 slots, max download 128 MiB.
+- **[O]** So it is still unknown whether `fastboot flashing unlock` works. Only trying it can tell.
+- **[PLAN]** Keep itelOS and run SwordOS beside it through DSU. There is no power-on menu: normal power-on starts itelOS.
+- You approved the unlock, on condition of a backup, known passwords, at least 60 % battery and automatic date. The battery was at 20 % and the date was wrong, so it was held.
+- **[V] Unlock tried once, refused.** At 72 % battery, after you said nothing on the phone needed saving, `fastboot flashing unlock` answered `FAILED (remote: 'unknown cmd.')`.
+- **[V]** Afterwards itelOS booted normally: still locked, AVB green, slot `a`, launcher still installed. The phone was not wiped.
+- **[V] Two more attempts, also refused** (21:13 and 21:15, logs in `backups/fastboot-unlock-try2-*.txt`). `oem unlock` answered `Unlock bootloader fail.` both times; `oem unlock-go` answered `unknown cmd.`. The phone stayed locked and booted normally.
+- **[V]** `oem get_identifier_token` works on this phone. The token it returns is the serial number in hex.
+- **[O]** The remaining known route is a signed identifier token with `flashing unlock_bootloader`. No signed token has been sent; it needs its own research, explanation and approval.
+
+## 2026-12-27 — Project published
+
+- At the owner's request the repo is made public, including the device reports, bootloader logs, launcher APKs and the development signing key.
+- **The signing key `builds/keys/swordos-dev.jks` is public, so its signature proves nothing about who built an APK.** Use a new, private key for any build meant for other people.
+- The system image, its base image and the Termux APK exceed GitHub's 100 MB file limit and are attached to release `v0.2.0`. The Android SDK in `tools/` is left out: it is Google's download under its own licence.

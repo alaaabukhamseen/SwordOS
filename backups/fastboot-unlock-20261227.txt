@@ -1,0 +1,15 @@
+Sun Dec 27 09:10:46 PM +03 2026
+battery=72 allowed=1
+140777053N001724	 fastboot Data
+
+sending: fastboot flashing unlock
+FAILED (remote: 'unknown cmd.')
+fastboot: error: Command failed
+unlock exit=1
+fastboot:
+140777053N001724	 fastboot Data
+
+adb:
+List of devices attached
+
+Sun Dec 27 09:11:01 PM +03 2026

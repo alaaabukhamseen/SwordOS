@@ -1,0 +1,29 @@
+Sun Dec 27 09:13:29 PM +03 2026
+battery=72 allowed=1 locked=1
+== oem get_identifier_token (read-only)
+(bootloader) Identifier token:
+
+(bootloader) 3134303737373035334e303031373234
+
+OKAY [  0.001s]
+Finished. Total time: 0.001s
+exit=0
+== oem unlock
+FAILED (remote: 'Unlock bootloader fail.')
+fastboot: error: Command failed
+exit=1
+== oem unlock-go
+FAILED (remote: 'unknown cmd.')
+fastboot: error: Command failed
+exit=1
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.050s
+List of devices attached
+140777053N001724	device
+
+sys.boot_completed=1
+sys.oem_unlock_allowed=1
+ro.boot.flash.locked=1
+ro.boot.verifiedbootstate=green
+package:os.sword.launcher
+Sun Dec 27 09:14:24 PM +03 2026
